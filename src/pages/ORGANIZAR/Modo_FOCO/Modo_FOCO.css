@@ -1,0 +1,726 @@
+.paginaModoFoco {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.videoFundoFoco {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transform: scale(1.02);
+}
+
+.overlayFoco {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 30, 20, 0.2);
+  z-index: 1;
+}
+
+.camadaParticulasFoco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  visibility: visible;
+  opacity: 1;
+}
+
+.particulaFolha {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 6px rgba(15, 38, 20, 0.2));
+}
+.particulaLuz {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 195, 0.95) 0%,
+    rgba(197, 247, 134, 0.45) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.wrapperBotaoFoco {
+  position: absolute;
+  top: 2rem;
+  left: 2.5rem;
+  height: 7.6rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+
+.wrapperBotaoFoco .containerBotaoVoltar {
+  position: relative;
+}
+
+.layoutCentralFoco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  width: 100%;
+  max-width: 1280px;
+  padding: 2rem;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+.painelLateralFoco {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 340px;
+}
+.painelMeioFoco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  flex-shrink: 0;
+}
+
+.transicaoSuave {
+  transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+.cardTarefaFoco,
+.cardMusicaFoco,
+.trilhaCiclosFoco,
+.btnPausarSessao {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+  backdrop-filter: blur(28px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.2) !important;
+}
+
+.cardTarefaFoco {
+  width: 100%;
+  border-radius: 28px !important;
+  padding: 1.6rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  box-sizing: border-box;
+}
+.cabecalhoCardFoco {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--textoEscuro, #1a2e20);
+  font-size: 1.25rem;
+  -webkit-text-stroke: 1.1px var(--textoEscuro, #1a2e20);
+}
+
+.containerAnimacaoTarefa {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+.textosTarefaFoco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.textosTarefaFoco h3 {
+  font-size: 1.35rem;
+  color: var(--textoEscuro, #1a2e20);
+  -webkit-text-stroke: 1px var(--textoEscuro, #1a2e20);
+  margin: 0;
+  position: relative;
+  display: inline-block;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.textosTarefaFoco h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 2.5px;
+  width: 0%;
+  background: #1e4620;
+  border-radius: 2px;
+  transition: width 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.textosTarefaFoco h3.tarefaRiscada {
+  opacity: 0.6;
+}
+.textosTarefaFoco h3.tarefaRiscada::after {
+  width: 100%;
+}
+.textosTarefaFoco p {
+  font-size: 0.95rem;
+  color: var(--cinza, #556257);
+  -webkit-text-stroke: 0.4px var(--cinza, #556257);
+  margin: 0;
+  transition: opacity 0.3s ease;
+}
+.btnConcluirTarefa {
+  width: 100%;
+  padding: 0.85rem;
+  border-radius: 14px !important;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-size: 1.05rem;
+  color: var(--branco, #ffffff);
+  -webkit-text-stroke: 0.8px var(--branco, #ffffff);
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.btnConcluirTarefa:disabled {
+  opacity: 0.8;
+  cursor: default;
+}
+
+.btnCriarNova {
+  color: var(--textoEscuro, #1a2e20) !important;
+  -webkit-text-stroke: 0.8px var(--textoEscuro, #1a2e20) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+}
+
+.iconeCheckCirculoBranco {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btnConcluirTarefa:disabled .iconeCheckCirculoBranco svg {
+  stroke: var(--textoEscuro, #1a2e20) !important;
+}
+
+.containerRelogioFoco {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.haloAtmosfericoFoco {
+  position: absolute;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--haloDinamico, rgba(82, 183, 136, 0.25)) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.5s ease;
+}
+.haloAtmosfericoFoco.haloPausado {
+  animation: pulseHalo 3s infinite alternate ease-in-out;
+}
+@keyframes pulseHalo {
+  0% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+.circuloTimerFoco {
+  position: relative;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50% !important;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  z-index: 1;
+  transition:
+    opacity 0.5s ease,
+    filter 0.5s ease;
+  background: rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(24px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.2) !important;
+}
+.circuloTimerFoco.relogioPausado {
+  opacity: 0.85;
+  filter: grayscale(20%);
+}
+
+.svgProgressoAnelFoco {
+  position: absolute;
+  inset: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+.circuloFundoAnelFoco {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 6px;
+}
+
+.trilhaCipoFoco {
+  opacity: 0.9;
+}
+.circuloProgressoAnelFoco {
+  fill: none;
+  stroke-width: 8px;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 190px 190px;
+}
+
+.anelInternoTimerFoco {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 4px 20px rgba(255, 255, 255, 0.6),
+    0 8px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  z-index: 2;
+}
+.svgMarcacoesInternasFoco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.75;
+}
+.iconeTopoTimerFoco {
+  margin-bottom: 0.8rem;
+  z-index: 2;
+  width: 2.6rem;
+  height: 2.6rem;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  padding: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.tempoFoco {
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--textoDinamico, #14331e);
+  -webkit-text-stroke: 2.5px var(--textoDinamico, #14331e);
+  margin: 0 0 1.5rem 0;
+  letter-spacing: -3px;
+  z-index: 2;
+  text-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
+}
+
+.barraProgressoFoco {
+  width: 55%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+  z-index: 2;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.progressoPreenchidoFoco {
+  height: 100%;
+  border-radius: 20px;
+}
+.textoCicloFoco {
+  font-size: 1.15rem;
+  color: var(--textoDinamico, #14331e);
+  -webkit-text-stroke: 0.8px var(--textoDinamico, #14331e);
+  opacity: 0.85;
+  z-index: 2;
+  transition: color 1s ease;
+}
+.trilhaCiclosFoco {
+  width: 21rem;
+  padding: 1.2rem 2.8rem;
+  border-radius: 24px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  box-sizing: border-box;
+  position: relative;
+}
+.iconeFolhaTrilha {
+  position: absolute;
+  left: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.6rem;
+  height: 1.6rem;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: brightness(0.2);
+  opacity: 0.9;
+}
+
+.conteudoDireitaTrilhaFoco {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 2rem;
+  width: 100%;
+}
+.trilhaCiclosLinhaWrapper {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.2rem;
+}
+.linhaCiclosFundoFoco {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  right: 6px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-50%);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.linhaCiclosProgressoFoco {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  height: 5px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  z-index: 2;
+}
+
+.wrapperEtapasTimelineFoco {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+}
+.grupoPontoTimelineFoco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bolinhaCicloFoco {
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.bolinhaCicloFoco.concluida {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid rgba(255, 255, 255, 1);
+}
+.pontoBrancoInicioFoco {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.bolinhaCicloFoco.comBorda {
+  width: 16px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(255, 255, 255, 1);
+}
+.bolinhaCicloFoco.comBorda.passado {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.bolinhaIndicadoraInternaFoco {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+.bolinhaIndicadoraInternaFoco.descansoRapido {
+  background: linear-gradient(135deg, #ffe07d, #c9962c);
+}
+.bolinhaIndicadoraInternaFoco.descansoLongo {
+  background: linear-gradient(135deg, #ff9494, #c94040);
+}
+
+.preenchimentoPausaLiquidoFoco {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+.preenchimentoPausaLiquidoFoco.descansoRapido {
+  background: linear-gradient(0deg, #c9962c, #ffe89e);
+}
+.preenchimentoPausaLiquidoFoco.descansoLongo {
+  background: linear-gradient(0deg, #c94040, #ffb3b3);
+}
+
+.preenchimentoPassadoFoco {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.containerTextoStatusCiclo {
+  height: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.textoStatusCiclo {
+  font-size: 0.95rem;
+  color: var(--textoEscuro, #1a2e20);
+  -webkit-text-stroke: 0.5px var(--textoEscuro, #1a2e20);
+}
+
+.btnPausarSessao {
+  min-width: 15rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: 999px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  color: var(--textoEscuro, #1a2e20);
+  font-size: 1.05rem;
+  -webkit-text-stroke: 0.8px var(--textoEscuro, #1a2e20);
+}
+.iconePausaContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+.textoBotaoPausaWrapper {
+  height: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.containerTextoStatusCiclo {
+  height: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.cardMusicaFoco {
+  width: 100%;
+  border-radius: 28px !important;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  box-sizing: border-box;
+}
+.topoMusicaFoco {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.capaMusicaFoco {
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.colunaDireitaMusicaFoco {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.textosMusicaFoco {
+  display: flex;
+  flex-direction: column;
+}
+.textosMusicaFoco h4 {
+  font-size: 1.25rem;
+  color: var(--textoEscuro, #1a2e20);
+  -webkit-text-stroke: 1.1px var(--textoEscuro, #1a2e20);
+  margin: 0 0 0.1rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.textosMusicaFoco p {
+  font-size: 0.95rem;
+  color: var(--cinza, #556257);
+  -webkit-text-stroke: 0.4px var(--cinza, #556257);
+  margin: 0;
+}
+
+.controlesMidiaFoco {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+.btnControleFoco {
+  background: transparent;
+  border: none;
+  color: var(--textoEscuro, #1a2e20);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+}
+.anelPlayMusicaFoco {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btnPlayFoco {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50% !important;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--branco, #ffffff);
+  cursor: pointer;
+  padding: 0;
+}
+.btnPlayFoco svg {
+  margin-left: 2px;
+}
+
+.controleProgressoFoco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  opacity: 0.9;
+}
+
+.temposMusicaFoco {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--cinza, #556257);
+  -webkit-text-stroke: 0.4px var(--cinza, #556257);
+  padding: 0 0.2rem;
+}
+
+.barraProgressoMusicaFoco {
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.progressoMusicaPreenchidoFoco {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.2s linear;
+}
+
+.decoracaoAnelFoco,
+.pontaProgressoFoco {
+  pointer-events: none;
+}
+
+.svgProgressoAnelFoco .grupoPontaGuiaFoco {
+  transition: transform 0.95s linear;
+}
+.svgProgressoAnelFoco .trilhaCipoFoco {
+  transition: stroke-dashoffset 0.95s linear, stroke 1s ease;
+}
+.svgProgressoAnelFoco .decoracaoAnelFoco {
+  pointer-events: none;
+}

@@ -1,0 +1,88 @@
+.containerPerfil {
+  width: 33vw;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0px 1.5rem;
+}
+
+.containerPerfilDados {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5.5% 0px;
+}
+
+.itemPerfilContainer {
+  display: flex;
+  width: 100%;
+  gap: 4%;
+}
+
+.itemPerfilContainer.hora {
+  align-items: center;
+}
+
+.itemPerfil h1 {
+  color: var(--verde);
+  font-size: 1.7rem;
+  -webkit-text-stroke: 0.3px var(--verde);
+}
+
+.itemPerfil p {
+  color: var(--cinza);
+  -webkit-text-stroke: 0.5px var(--cinza);
+}
+
+.iconeFotoPerfil {
+  border-radius: 100%;
+  width: 8rem;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.iconeFotoPerfil img {
+  width: 85%;
+  border-radius: 100%;
+  border: 2.5px solid var(--branco);
+}
+
+.statusUserContainer {
+  width: 1.4rem;
+  border-radius: 100%;
+  aspect-ratio: 1/1;
+  position: absolute;
+  bottom: 9%;
+  right: 5%;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(135deg, #3a9d6c93 0%, #3a9d6c 100%) padding-box,
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.952) 0%,
+        rgba(255, 255, 255, 0.1) 100%
+      )
+      border-box;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow:
+    inset 2px 6px 10px rgba(255, 255, 255, 0.575),
+    0px 30px 60px rgba(0, 0, 0, 0.05),
+    4px 22px 45px rgba(0, 0, 0, 0.1);
+}
+
+/* Avatar sem foto: duas iniciais do perfil conectado, sem imagens quebradas. */
+.iniciaisFotoPerfil {
+  width: 85%; aspect-ratio: 1; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #497351, #254931);
+  color: white; border: 2.5px solid var(--branco);
+  font-size: clamp(1.6rem, 2.2vw, 3rem); font-weight: 800;
+  letter-spacing: .04em; text-shadow: 0 1px 4px #13281b70;
+}
+.iconeFotoPerfil img { aspect-ratio: 1; object-fit: cover; }

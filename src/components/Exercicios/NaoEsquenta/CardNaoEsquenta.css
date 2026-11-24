@@ -1,0 +1,711 @@
+.cardNaoEsquenta {
+  position: relative;
+  width: min(92vw, 46rem);
+  height: min(45rem, calc(100vh - 3rem));
+  padding: 1.9rem 2.75rem 2.05rem;
+  border-radius: 30px !important;
+  background: rgba(255, 255, 255, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+  backdrop-filter: blur(28px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.2) !important;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  overflow: hidden;
+}
+
+.auraTransicaoNaoEsquenta {
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle at 50% 44%,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(216, 245, 224, 0.24) 44%,
+    transparent 74%
+  );
+  filter: blur(30px);
+  will-change: transform, opacity;
+}
+
+.topoProgressoNaoEsquenta,
+.cabecalhoEtapaNaoEsquenta,
+.areaCentralNaoEsquenta,
+.wrapperDicaAnimadaNaoEsquenta,
+.rodapeEtapaNaoEsquenta {
+  position: relative;
+  z-index: 1;
+}
+
+.topoProgressoNaoEsquenta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  height: 2.35rem;
+  margin-bottom: 0.9rem;
+  flex-shrink: 0;
+}
+
+.grupoEsquerdaTopoNaoEsquenta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.badgeEtapaNaoEsquenta {
+  position: relative;
+  min-width: 8.6rem;
+  height: 2.25rem;
+  padding: 0 1.25rem;
+  border-radius: 999px !important;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 0.96rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.45px var(--branco);
+  white-space: nowrap;
+}
+
+.textoAnimadoInlineNaoEsquenta {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.botaoEtapaAnteriorNaoEsquenta {
+  height: 2.25rem;
+  padding: 0 1.15rem;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.94rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.5px var(--textoEscuro);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.trilhaEtapasNaoEsquenta {
+  display: flex;
+  align-items: center;
+  gap: 0.34rem;
+  flex: 1;
+  max-width: 15.5rem;
+}
+
+.segmentoEtapaNaoEsquenta {
+  position: relative;
+  flex: 1;
+  height: 0.46rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.segmentoEtapaNaoEsquenta--ativa {
+  flex: 1.85;
+}
+
+.preenchimentoSegmentoNaoEsquenta {
+  position: absolute;
+  inset: 0;
+  right: auto;
+  height: 100%;
+  border-radius: 999px !important;
+}
+
+.cabecalhoEtapaNaoEsquenta {
+  height: 6rem;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
+}
+
+.textosCabecalhoNaoEsquenta {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  will-change: transform, opacity, filter;
+}
+
+.tituloEtapaNaoEsquenta {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.88vw, 1.86rem);
+  line-height: 1.18;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.95px var(--textoEscuro);
+}
+
+.subtituloEtapaNaoEsquenta {
+  margin: 0;
+  font-size: clamp(0.96rem, 1.08vw, 1.08rem);
+  line-height: 1.32;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.42px var(--cinza);
+}
+
+.areaCentralNaoEsquenta {
+  flex: 1;
+  min-height: 0;
+  margin-bottom: 0.95rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: visible;
+}
+
+.palcoVisualNaoEsquenta {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  overflow: visible;
+  will-change: transform, opacity, filter;
+}
+
+.haloVisualNaoEsquenta {
+  position: absolute;
+  width: 72%;
+  height: clamp(10rem, 21vh, 13.5rem);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(210, 240, 218, 0.28) 48%,
+    transparent 74%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.fundoCaixaVisualNaoEsquenta {
+  position: absolute;
+  width: 100%;
+  height: clamp(9.2rem, 19vh, 11.4rem);
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.veoLuzVisualNaoEsquenta {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    112deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.54) 50%,
+    transparent 78%
+  );
+  filter: blur(20px);
+  will-change: transform, opacity;
+}
+
+.wrapperMidiaNaoEsquenta {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.midiaEtapaNaoEsquenta {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.midiaEtapaNaoEsquenta--intro {
+  max-width: 88%;
+  height: clamp(12.2rem, 25.5vh, 15.4rem);
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) opacity(0.82);
+}
+
+.midiaEtapaNaoEsquenta--gif {
+  max-width: 86%;
+  height: clamp(11.6rem, 24vh, 14.8rem);
+  max-height: 98%;
+  width: auto;
+  object-fit: contain;
+  border-radius: 18px;
+}
+
+.midiaEtapaNaoEsquenta--agua {
+  height: clamp(12rem, 25vh, 15rem);
+  max-height: 98%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+}
+
+.midiaEtapaNaoEsquenta--final {
+  height: clamp(12rem, 25vh, 15rem);
+  max-height: 98%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+}
+
+.gradePosturaNaoEsquenta {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  will-change: transform, opacity, filter;
+}
+
+.cartaoPosturaNaoEsquenta {
+  height: 100%;
+  min-height: 0;
+  padding: 0.75rem 0.85rem 0.85rem;
+  border-radius: 22px !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.rotuloPosturaNaoEsquenta {
+  font-size: 1rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+  flex-shrink: 0;
+}
+
+.molduraFotoPostura {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.imagemPosturaIndividual {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
+}
+
+.painelChecklistNaoEsquenta {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 1.25rem 1.45rem;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  overflow-y: auto;
+  will-change: transform, opacity, filter;
+}
+
+.topoListaNaoEsquenta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.rotuloListaNaoEsquenta {
+  font-size: 1.06rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+}
+
+.wrapperContadorListaNaoEsquenta {
+  position: relative;
+  height: 1.45rem;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  overflow: hidden;
+}
+
+.contadorListaNaoEsquenta {
+  grid-area: 1 / 1;
+  font-size: 0.95rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.45px var(--cinza);
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.listaOpcoesNaoEsquenta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.itemChecklistNaoEsquenta {
+  width: 100%;
+  min-height: 3.4rem;
+  padding: 0.68rem 1.05rem;
+  border-radius: 18px !important;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.35s ease;
+}
+
+.itemChecklistNaoEsquenta--marcado .textoOpcaoNaoEsquenta {
+  opacity: 0.76;
+}
+
+.caixaCheckNaoEsquenta {
+  position: relative;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 10px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.mascaraFundoCheckNaoEsquenta {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.fundoMarcadoCheckNaoEsquenta {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px !important;
+}
+
+.iconeCheckOpcaoNaoEsquenta {
+  position: relative;
+  z-index: 2;
+  width: 0.95rem;
+  height: 0.95rem;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.textoOpcaoNaoEsquenta {
+  font-size: 1rem;
+  line-height: 1.32;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.42px var(--textoEscuro);
+  transition: opacity 0.35s ease;
+}
+
+.painelPontosNaoEsquenta {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 1.35rem 1.5rem;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  overflow-y: auto;
+  will-change: transform, opacity, filter;
+}
+
+.cabecalhoPontosNaoEsquenta {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.rotuloPontosNaoEsquenta {
+  font-size: 1.08rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+}
+
+.listaTopicosNaoEsquenta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.itemTopicoNaoEsquenta {
+  width: 100%;
+  padding: 1.05rem 1.25rem;
+  border-radius: 18px !important;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.bulletTopicoNaoEsquenta {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50% !important;
+  flex-shrink: 0;
+  margin-top: 0.34rem;
+}
+
+.textoTopicoNaoEsquenta {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.38;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.4px var(--textoEscuro);
+}
+
+.painelInputsNaoEsquenta {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 1.25rem 1.45rem;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  will-change: transform, opacity, filter;
+}
+
+.topoInputsNaoEsquenta {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.iconeTopoInputsNaoEsquenta {
+  flex-shrink: 0;
+}
+
+.textoInstrucaoInputsNaoEsquenta {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.34;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.38px var(--textoEscuro);
+}
+
+.listaInputsNaoEsquenta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.inputHipoteseNaoEsquenta {
+  width: 100%;
+  height: 3.15rem;
+  padding: 0 1.2rem;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  font-size: 1rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.4px var(--textoEscuro);
+  outline: none;
+}
+
+.inputHipoteseNaoEsquenta::placeholder {
+  color: var(--cinza);
+  opacity: 0.8;
+}
+
+.wrapperDicaAnimadaNaoEsquenta {
+  width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  will-change: height, opacity, filter;
+}
+
+.espacadorDicaNaoEsquenta {
+  padding-bottom: 1rem;
+}
+
+.caixaDicaNaoEsquenta {
+  width: 100%;
+  min-height: 5.1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 22px !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+}
+
+.conteudoDicaNaoEsquenta {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  will-change: transform, opacity, filter;
+}
+
+.iconeDicaNaoEsquenta {
+  flex-shrink: 0;
+}
+
+.textosDicaNaoEsquenta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.tituloDicaNaoEsquenta {
+  font-size: 1.04rem;
+  line-height: 1.2;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+}
+
+.descricaoDicaNaoEsquenta {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.3;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.35px var(--textoEscuro);
+}
+
+.rodapeEtapaNaoEsquenta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 3.4rem;
+  flex-shrink: 0;
+}
+
+.wrapperBotaoSecundarioNaoEsquenta {
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  will-change: width, margin-right, opacity, filter;
+}
+
+.botaoSecundarioNaoEsquenta {
+  width: 100%;
+  min-width: 16.5rem;
+  height: 100%;
+  padding: 0 1.4rem;
+  border-radius: 22px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.06rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.iconeBotaoCalmoNaoEsquenta {
+  width: 1.2rem;
+  height: 1.2rem;
+  object-fit: contain;
+  display: block;
+}
+
+.botaoProximoNaoEsquenta {
+  width: 19.5rem;
+  height: 100%;
+  padding: 0 2rem;
+  border-radius: 22px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.08rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.55px var(--branco);
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: opacity 0.45s ease, filter 0.45s ease;
+}
+
+.botaoProximoNaoEsquenta--bloqueado {
+  opacity: 0.45;
+  filter: saturate(0.45);
+  cursor: not-allowed;
+}
+
+.palcoTextoBotaoNaoEsquenta {
+  display: inline-grid;
+  place-items: center;
+}
+
+.conteudoInternoBotaoNaoEsquenta {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.setaProximoNaoEsquenta {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  display: block;
+}

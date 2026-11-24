@@ -1,0 +1,38 @@
+.paginaCalendario {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.containerConteudoCalendario {
+  flex: 1;
+  padding-top: 1.5rem;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 1.6vw;
+}
+
+.esquerdaCalendario {
+  flex: 0.93;
+  height: 100%;
+  border-radius: 30px !important;
+  padding: 1.45rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.direitaCalendario {
+  flex: 1.07;
+  height: 100%;
+  border-radius: 30px !important;
+  padding: 1.45rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+}

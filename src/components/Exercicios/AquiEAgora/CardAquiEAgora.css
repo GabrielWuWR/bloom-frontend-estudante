@@ -1,0 +1,554 @@
+.cardAquiEAgora {
+  position: relative;
+  width: min(92vw, 46rem);
+  height: min(45rem, calc(100vh - 3rem));
+  padding: 1.9rem 2.75rem 2.05rem;
+  border-radius: 30px !important;
+  background: rgba(255, 255, 255, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+  backdrop-filter: blur(28px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.2) !important;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  overflow: hidden;
+}
+
+.auraTransicaoAquiEAgora {
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle at 50% 44%,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(216, 245, 224, 0.24) 44%,
+    transparent 74%
+  );
+  filter: blur(30px);
+  will-change: transform, opacity;
+}
+
+.topoProgressoAquiEAgora,
+.cabecalhoEtapaAquiEAgora,
+.areaCentralAquiEAgora,
+.wrapperDicaAnimadaAquiEAgora,
+.rodapeEtapaAquiEAgora {
+  position: relative;
+  z-index: 1;
+}
+
+.topoProgressoAquiEAgora {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  height: 2.35rem;
+  margin-bottom: 0.9rem;
+  flex-shrink: 0;
+}
+
+.grupoEsquerdaTopoAquiEAgora {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.badgeEtapaAquiEAgora {
+  position: relative;
+  min-width: 8.8rem;
+  height: 2.25rem;
+  padding: 0 1.25rem;
+  border-radius: 999px !important;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 0.96rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.45px var(--branco);
+  white-space: nowrap;
+}
+
+.textoAnimadoInlineAquiEAgora {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.botaoEtapaAnteriorAquiEAgora {
+  height: 2.25rem;
+  padding: 0 1.15rem;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.94rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.5px var(--textoEscuro);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.trilhaEtapasAquiEAgora {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1;
+  max-width: 11.5rem;
+}
+
+.segmentoEtapaAquiEAgora {
+  position: relative;
+  flex: 1;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.segmentoEtapaAquiEAgora--ativa {
+  flex: 1.75;
+}
+
+.preenchimentoSegmentoAquiEAgora {
+  position: absolute;
+  inset: 0;
+  right: auto;
+  height: 100%;
+  border-radius: 999px !important;
+}
+
+.cabecalhoEtapaAquiEAgora {
+  height: 6rem;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
+}
+
+.textosCabecalhoAquiEAgora {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  will-change: transform, opacity, filter;
+}
+
+.tituloEtapaAquiEAgora {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.88vw, 1.86rem);
+  line-height: 1.18;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.95px var(--textoEscuro);
+}
+
+.subtituloEtapaAquiEAgora {
+  margin: 0;
+  font-size: clamp(0.96rem, 1.08vw, 1.08rem);
+  line-height: 1.32;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.42px var(--cinza);
+}
+
+.areaCentralAquiEAgora {
+  flex: 1;
+  min-height: 0;
+  margin-bottom: 0.95rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: visible;
+}
+
+.palcoVisualAquiEAgora {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  overflow: visible;
+  will-change: transform, opacity, filter;
+}
+
+.haloVisualAquiEAgora {
+  position: absolute;
+  width: 72%;
+  height: clamp(10rem, 21vh, 13.5rem);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(210, 240, 218, 0.28) 48%,
+    transparent 74%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.fundoCaixaVisualAquiEAgora {
+  position: absolute;
+  width: 100%;
+  height: clamp(9.2rem, 19vh, 11.4rem);
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.veoLuzVisualAquiEAgora {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    112deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.54) 50%,
+    transparent 78%
+  );
+  filter: blur(20px);
+  will-change: transform, opacity;
+}
+
+.wrapperMidiaAquiEAgora {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.midiaEtapaAquiEAgora {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.midiaEtapaAquiEAgora--lotus {
+  max-width: 84%;
+  height: clamp(11.4rem, 23.5vh, 14.2rem);
+  max-height: 98%;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) opacity(0.82);
+}
+
+.midiaEtapaAquiEAgora--final {
+  height: clamp(12rem, 25vh, 15rem);
+  max-height: 98%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+}
+
+.painelInfoAquiEAgora {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 1.15rem 1.35rem;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+  overflow-y: auto;
+  will-change: transform, opacity, filter;
+}
+
+.blocoInfoAquiEAgora {
+  width: 100%;
+  padding: 0.9rem 1.15rem;
+  border-radius: 18px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.tituloBlocoInfoAquiEAgora {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.2;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+}
+
+.textoBlocoInfoAquiEAgora {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.36;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.32px var(--textoEscuro);
+}
+
+.gradePraticasAquiEAgora {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+  will-change: transform, opacity, filter;
+}
+
+.cardPraticaAquiEAgora {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border-radius: 22px !important;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  cursor: pointer;
+}
+
+.imagemCardPraticaAquiEAgora {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.overlayCardPraticaAquiEAgora {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18, 34, 22, 0.72) 0%,
+    rgba(18, 34, 22, 0.16) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.tituloCardPraticaAquiEAgora {
+  position: relative;
+  z-index: 2;
+  padding: 0.85rem 1.15rem;
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: var(--branco);
+  -webkit-text-stroke: 0.55px var(--branco);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.palcoVideoAquiEAgora {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0.85rem;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.32) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.molduraVideoAquiEAgora {
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+  position: relative;
+}
+
+.iframeVideoAquiEAgora {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.placeholderVideoAquiEAgora {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.capaPlaceholderVideoAquiEAgora {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75);
+}
+
+.avisoPlaceholderVideoAquiEAgora {
+  position: relative;
+  z-index: 2;
+  padding: 0.75rem 1.2rem;
+  border-radius: 16px !important;
+  max-width: 82%;
+  text-align: center;
+  font-size: 0.94rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.42px var(--textoEscuro);
+}
+
+.wrapperDicaAnimadaAquiEAgora {
+  width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  will-change: height, opacity, filter;
+}
+
+.espacadorDicaAquiEAgora {
+  padding-bottom: 1rem;
+}
+
+.caixaDicaAquiEAgora {
+  width: 100%;
+  min-height: 5.1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 22px !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+}
+
+.conteudoDicaAquiEAgora {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  will-change: transform, opacity, filter;
+}
+
+.iconeDicaAquiEAgora {
+  flex-shrink: 0;
+}
+
+.textosDicaAquiEAgora {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.tituloDicaAquiEAgora {
+  font-size: 1.04rem;
+  line-height: 1.2;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+}
+
+.descricaoDicaAquiEAgora {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.3;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.35px var(--textoEscuro);
+}
+
+.rodapeEtapaAquiEAgora {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 3.4rem;
+  flex-shrink: 0;
+}
+
+.wrapperBotaoSecundarioAquiEAgora {
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  will-change: width, margin-right, opacity, filter;
+}
+
+.botaoSecundarioAquiEAgora {
+  width: 100%;
+  min-width: 17.5rem;
+  height: 100%;
+  padding: 0 1.4rem;
+  border-radius: 22px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.04rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.botaoProximoAquiEAgora {
+  width: 19.5rem;
+  height: 100%;
+  padding: 0 1.8rem;
+  border-radius: 22px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.06rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.55px var(--branco);
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.palcoTextoBotaoAquiEAgora {
+  display: inline-grid;
+  place-items: center;
+}
+
+.conteudoInternoBotaoAquiEAgora {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.setaProximoAquiEAgora {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  display: block;
+}

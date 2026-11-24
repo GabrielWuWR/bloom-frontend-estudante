@@ -1,0 +1,102 @@
+.cardInformacoesEventoAlinhado {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.5rem;
+}
+
+.cardInformacoesEvento {
+  width: 100%;
+  max-width: min(100%, 34.5rem);
+  border-radius: 28px !important;
+  padding: 1.8rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.cabecalhoCardInfoEvento {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.cabecalhoCardInfoEvento > :first-child {
+  flex-shrink: 0;
+}
+
+.textosCabecalhoInfoEvento {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.textosCabecalhoInfoEvento h2 {
+  margin: 0;
+  font-size: 1.42rem;
+  line-height: 1.15;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.8px var(--textoEscuro);
+}
+
+.textosCabecalhoInfoEvento p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  color: var(--verde);
+  -webkit-text-stroke: 0.38px var(--verde);
+}
+
+.listaItensInfoEvento {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.itemInfoEvento {
+  display: flex;
+  gap: 0.95rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 20px !important;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.itemInfoEvento > :first-child {
+  flex-shrink: 0;
+}
+
+.textosItemInfoEvento {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.rotuloItemInfo {
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--verde);
+  -webkit-text-stroke: 1px var(--verde);
+}
+
+.valorItemInfo {
+  font-size: 1.02rem;
+  line-height: 1.25;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: .7px var(--textoEscuro);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.valorItemInfo--bloco {
+  white-space: pre-line;
+  overflow: visible;
+  text-overflow: clip;
+}

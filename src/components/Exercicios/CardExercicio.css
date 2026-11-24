@@ -1,0 +1,342 @@
+.cardExercicioBase {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  border-radius: 30px !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(18px) saturate(1.22) brightness(1.05) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.22) brightness(1.05) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow:
+    inset 0 1px 14px rgba(255, 255, 255, 0.42),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 10px 28px rgba(0, 0, 0, 0.12) !important;
+  display: flex;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.cardExercicioBase:hover,
+.cardExercicioBase:active {
+  transform: none !important;
+  scale: none !important;
+}
+
+.camadaImagemCardExercicio {
+  position: absolute;
+  inset: 0.35rem;
+  border-radius: 24px;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.45) 0%,
+      #000000 4%,
+      #000000 96%,
+      rgba(0, 0, 0, 0.45) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.45) 0%,
+      #000000 5%,
+      #000000 95%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.45) 0%,
+      #000000 4%,
+      #000000 96%,
+      rgba(0, 0, 0, 0.45) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.45) 0%,
+      #000000 5%,
+      #000000 95%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+  mask-composite: intersect;
+}
+
+.imagemFundoCardExercicio {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  transform: scale(1.16);
+  opacity: 0.8;
+  filter: saturate(0.86) contrast(0.92) brightness(1.05);
+  display: block;
+}
+
+.suavizacaoTextoCardExercicio {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 32, 24, 0.16) 0%,
+    rgba(20, 32, 24, 0.06) 46%,
+    transparent 74%
+  );
+}
+
+.iconeExercicioCard {
+  flex-shrink: 0;
+  padding: 0.32rem !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  border: 1.2px solid rgba(255, 255, 255, 0.68) !important;
+  box-shadow:
+    inset 0 1px 6px rgba(255, 255, 255, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.14) !important;
+}
+
+.iconeExercicioCard .conteudoIcone {
+  border: 1px solid transparent !important;
+  box-shadow:
+    inset 2px 3px 7px rgba(255, 255, 255, 0.42),
+    0 3px 10px rgba(0, 0, 0, 0.18) !important;
+}
+
+.iconeExercicio--azul .conteudoIcone {
+  background:
+    linear-gradient(135deg, #3f7c9c 0%, #1d475e 100%) padding-box,
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.14) 100%) border-box !important;
+}
+
+.iconeExercicio--fogo .conteudoIcone {
+  background:
+    linear-gradient(135deg, #a86342 0%, #6e3922 100%) padding-box,
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.14) 100%) border-box !important;
+}
+
+.iconeExercicio--oliva .conteudoIcone {
+  background:
+    linear-gradient(135deg, #92ab44 0%, #5c7026 100%) padding-box,
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.14) 100%) border-box !important;
+}
+
+.iconeExercicio--agua .conteudoIcone {
+  background:
+    linear-gradient(135deg, #2aa6a6 0%, #0d6e6e 100%) padding-box,
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.14) 100%) border-box !important;
+}
+
+.iconeExercicio--verde .conteudoIcone {
+  background:
+    linear-gradient(135deg, #54964c 0%, #2d5a27 100%) padding-box,
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.14) 100%) border-box !important;
+}
+
+.conteudoCardDestaque {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  width: 100%;
+  padding: 2.2rem 2.7rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.badgeDestaqueExercicio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.85),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+  font-size: 1rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.55px var(--textoEscuro);
+}
+
+.iconeBadgeDestaque {
+  width: 1rem;
+  height: 1rem;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0) saturate(100%) opacity(0.75);
+}
+
+.cardExercicio--destacado .tituloCardExercicio {
+  margin: 0.25rem 0 0;
+  font-size: clamp(2.6rem, 3.3vw, 3.45rem);
+  line-height: 1.05;
+  color: #ffffff;
+  -webkit-text-stroke: 1.1px #ffffff;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.24);
+}
+
+.cardExercicio--destacado .descricaoCardExercicio {
+  margin: 0;
+  max-width: 22rem;
+  font-size: clamp(1.06rem, 1.18vw, 1.24rem);
+  line-height: 1.4;
+  color: #ffffff;
+  -webkit-text-stroke: 0.35px #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.botaoComecarExercicio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.35rem;
+  padding: 0.58rem 1.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.88),
+    0 6px 16px rgba(0, 0, 0, 0.12);
+  font-size: 1.04rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+}
+
+.setaComecarExercicio {
+  width: 1.35rem;
+  height: 1.35rem;
+  object-fit: contain;
+  display: block;
+}
+
+.conteudoCardPadrao {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.grupoInternoCardPadrao {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+}
+
+.colunaTextosCardExercicio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.cardExercicio--medio {
+  flex: 1;
+}
+
+.cardExercicio--medio .conteudoCardPadrao {
+  padding: 1.45rem 1.9rem;
+}
+
+.cardExercicio--medio .grupoInternoCardPadrao {
+  gap: 1.05rem;
+}
+
+.cardExercicio--medio .colunaTextosCardExercicio {
+  max-width: 60%;
+  gap: 0.45rem;
+}
+
+.cardExercicio--medio .tituloCardExercicio {
+  margin: 0;
+  font-size: clamp(1.52rem, 1.85vw, 1.95rem);
+  line-height: 1.14;
+  color: #ffffff;
+  -webkit-text-stroke: 0.78px #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.cardExercicio--medio .descricaoCardExercicio {
+  margin: 0;
+  font-size: clamp(0.96rem, 1.06vw, 1.1rem);
+  line-height: 1.36;
+  color: #ffffff;
+  -webkit-text-stroke: 0.28px #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.34);
+}
+
+.cardExercicio--pequeno .conteudoCardPadrao {
+  padding: 1.2rem 1.45rem;
+}
+
+.cardExercicio--pequeno .grupoInternoCardPadrao {
+  gap: 0.85rem;
+}
+
+.cardExercicio--pequeno .colunaTextosCardExercicio {
+  max-width: 72%;
+  gap: 0.38rem;
+}
+
+.cardExercicio--pequeno .tituloCardExercicio {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.62vw, 1.72rem);
+  line-height: 1.14;
+  color: #ffffff;
+  -webkit-text-stroke: 0.1px #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.cardExercicio--pequeno .descricaoCardExercicio {
+  margin: 0;
+  font-size: clamp(0.9rem, 0.98vw, 1.02rem);
+  line-height: 1.32;
+  color: #ffffff;
+  -webkit-text-stroke: 0.24px #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.36);
+}
+
+.pillTempoExercicio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding: 0.28rem 1.05rem 0.28rem 0.32rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.85),
+    0 3px 10px rgba(0, 0, 0, 0.08);
+  font-size: 1.1rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1px var(--textoEscuro);
+  white-space: nowrap;
+}
+
+.pillTempoExercicio--destaque {
+  padding: 0.34rem 1.25rem 0.34rem 0.38rem;
+  font-size: 1.45rem;
+  gap: 0.55rem;
+}
+
+.iconeRelogioExercicio {
+  padding: 0.14rem !important;
+  flex-shrink: 0;
+}

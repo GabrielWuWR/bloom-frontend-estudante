@@ -1,0 +1,584 @@
+.cardDesacelera {
+  position: relative;
+  width: min(92vw, 46rem);
+  height: min(45rem, calc(100vh - 3rem));
+  padding: 2rem 2.75rem 2.15rem;
+  border-radius: 30px !important;
+  background: rgba(255, 255, 255, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+  backdrop-filter: blur(28px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.2) !important;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  overflow: hidden;
+}
+
+.auraTransicaoDesacelera {
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle at 50% 44%,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(216, 245, 224, 0.24) 44%,
+    transparent 74%
+  );
+  filter: blur(30px);
+  will-change: transform, opacity;
+}
+
+.topoProgressoDesacelera,
+.cabecalhoEtapaDesacelera,
+.palcoVisualDesacelera,
+.wrapperContagemAnimada,
+.caixaDicaDesacelera,
+.rodapeEtapaDesacelera {
+  position: relative;
+  z-index: 1;
+}
+
+.topoProgressoDesacelera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  height: 2.35rem;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.grupoEsquerdaTopoDesacelera {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.badgeEtapaDesacelera {
+  position: relative;
+  min-width: 8.6rem;
+  height: 2.25rem;
+  padding: 0 1.25rem;
+  border-radius: 999px !important;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 0.96rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.45px var(--branco);
+  white-space: nowrap;
+}
+
+.textoAnimadoInline {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.botaoEtapaAnteriorDesacelera {
+  height: 2.25rem;
+  padding: 0 1.15rem;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.94rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.5px var(--textoEscuro);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.trilhaEtapasDesacelera {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex: 1;
+  max-width: 13.5rem;
+}
+
+.segmentoEtapaDesacelera {
+  position: relative;
+  flex: 1;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.segmentoEtapaDesacelera--ativa {
+  flex: 1.7;
+}
+
+.preenchimentoSegmentoEtapa {
+  position: absolute;
+  inset: 0;
+  right: auto;
+  height: 100%;
+  border-radius: 999px !important;
+}
+
+.cabecalhoEtapaDesacelera {
+  height: 5.4rem;
+  margin-bottom: 0.85rem;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
+  overflow: hidden;
+}
+
+.textosCabecalhoDesacelera {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  will-change: transform, opacity, filter;
+}
+
+.tituloEtapaDesacelera {
+  margin: 0;
+  font-size: clamp(1.72rem, 2.05vw, 2.05rem);
+  line-height: 1.16;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1px var(--textoEscuro);
+}
+
+.subtituloEtapaDesacelera {
+  margin: 0;
+  font-size: clamp(1.04rem, 1.18vw, 1.16rem);
+  line-height: 1.34;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.45px var(--cinza);
+}
+
+.palcoVisualDesacelera {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin-bottom: 0.95rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  overflow: visible;
+}
+
+.haloVisualDesacelera {
+  position: absolute;
+  width: 72%;
+  height: clamp(11rem, 23vh, 14rem);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(210, 240, 218, 0.28) 48%,
+    transparent 74%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.fundoCaixaVisualDesacelera {
+  position: absolute;
+  width: 100%;
+  height: clamp(9.5rem, 20vh, 11.8rem);
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.veoLuzVisualDesacelera {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    112deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.54) 50%,
+    transparent 78%
+  );
+  filter: blur(20px);
+  will-change: transform, opacity;
+}
+
+.wrapperMidiaDesacelera {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  will-change: transform, opacity, filter;
+}
+
+.midiaEtapaDesacelera {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.midiaEtapaDesacelera--gif {
+  max-width: 86%;
+  height: clamp(12.2rem, 25.5vh, 15.2rem);
+  max-height: 98%;
+  width: auto;
+  object-fit: contain;
+  border-radius: 18px;
+}
+
+.midiaEtapaDesacelera--ilustracao {
+  max-width: 88%;
+  height: clamp(12.6rem, 26.5vh, 15.8rem);
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.midiaEtapaDesacelera--final {
+  height: clamp(12.4rem, 26vh, 15.4rem);
+  max-height: 98%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+}
+
+.wrapperContagemAnimada {
+  width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  will-change: height, opacity, filter;
+}
+
+.espacadorContagemDesacelera {
+  padding-bottom: 1rem;
+}
+
+.barraContagemDesacelera {
+  width: 100%;
+  height: 3.65rem;
+  padding: 0 1.15rem;
+  border-radius: 20px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.palcoFichasContagem {
+  display: grid;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.listaFichasContagem {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.fichaContagemDesacelera {
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ondaFichaContagem {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 12px rgba(140, 210, 155, 0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mascaraFundoFicha {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.fundoMarcadoFicha {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% !important;
+}
+
+.conteudoFichaContagem {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.02rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+}
+
+.camadaFichaItem {
+  grid-area: 1 / 1;
+  will-change: transform, opacity, filter;
+}
+
+.iconeCheckFicha {
+  width: 1.05rem;
+  height: 1.05rem;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.wrapperTextoContagem {
+  position: relative;
+  flex: 1;
+  height: 1.5rem;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  overflow: hidden;
+}
+
+.textoContagemDesacelera {
+  grid-area: 1 / 1;
+  font-size: 1rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.45px var(--textoEscuro);
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.caixaDicaDesacelera {
+  width: 100%;
+  height: 5.2rem;
+  margin-bottom: 1.05rem;
+  flex-shrink: 0;
+  padding: 0 1.25rem;
+  border-radius: 22px !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+}
+
+.conteudoDicaDesacelera {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  will-change: transform, opacity, filter;
+}
+
+.iconeDicaDesacelera {
+  flex-shrink: 0;
+}
+
+.textosDicaDesacelera {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.tituloDicaDesacelera {
+  font-size: 1.06rem;
+  line-height: 1.2;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+}
+
+.descricaoDicaDesacelera {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.35px var(--textoEscuro);
+}
+
+.rodapeEtapaDesacelera {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 3.4rem;
+  flex-shrink: 0;
+}
+
+.wrapperBotaoSecundarioDesacelera {
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  will-change: width, margin-right, opacity, filter;
+}
+
+.palcoTextoBotao {
+  display: inline-grid;
+  place-items: center;
+}
+
+.conteudoInternoBotao {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.botaoEstouCalmoDesacelera {
+  width: 100%;
+  min-width: 16.5rem;
+  height: 100%;
+  padding: 0 1.4rem;
+  border-radius: 22px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.08rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.iconeBotaoCalmo {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+  display: block;
+}
+
+.botaoProximoDesacelera {
+  width: 19.5rem;
+  height: 100%;
+  padding: 0 2rem;
+  border-radius: 22px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.55px var(--branco);
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.setaProximoDesacelera {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  display: block;
+}
+
+.botaoEtapaAnteriorDesacelera:hover,
+.botaoEtapaAnteriorDesacelera:active,
+.fichaContagemDesacelera:hover,
+.fichaContagemDesacelera:active,
+.botaoEstouCalmoDesacelera:hover,
+.botaoEstouCalmoDesacelera:active,
+.botaoProximoDesacelera:hover,
+.botaoProximoDesacelera:active {
+  transform: none !important;
+  scale: none !important;
+}
+
+@media (max-width: 768px) {
+  .cardDesacelera {
+    height: auto;
+    min-height: min(42rem, calc(100vh - 2rem));
+    padding: 1.5rem 1.3rem 1.7rem;
+  }
+
+  .topoProgressoDesacelera {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trilhaEtapasDesacelera {
+    width: 100%;
+    max-width: none;
+  }
+
+  .cabecalhoEtapaDesacelera {
+    height: auto;
+    min-height: 5.2rem;
+  }
+
+  .palcoVisualDesacelera {
+    height: 14.5rem;
+    flex: none;
+  }
+
+  .fundoCaixaVisualDesacelera {
+    height: 10.2rem;
+  }
+
+  .barraContagemDesacelera {
+    height: auto;
+    padding: 0.7rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wrapperTextoContagem {
+    justify-items: start;
+    width: 100%;
+  }
+
+  .caixaDicaDesacelera {
+    height: auto;
+    min-height: 5rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .rodapeEtapaDesacelera {
+    height: auto;
+    flex-direction: column;
+  }
+
+  .botaoEstouCalmoDesacelera,
+  .botaoProximoDesacelera {
+    width: 100%;
+    max-width: none;
+    height: 3.3rem;
+  }
+}

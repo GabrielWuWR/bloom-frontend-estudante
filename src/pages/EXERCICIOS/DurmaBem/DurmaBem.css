@@ -1,0 +1,79 @@
+.paginaDurmaBem {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.videoFundoDurmaBem {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transform: scale(1.02);
+}
+
+.camadaParticulasDurmaBem {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.particulaFolhaDurmaBem {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 6px rgba(15, 38, 20, 0.2));
+}
+
+.particulaLuzDurmaBem {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 195, 0.95) 0%,
+    rgba(197, 247, 134, 0.45) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.wrapperBotaoDurmaBem {
+  position: absolute;
+  top: 2rem;
+  left: 2.5rem;
+  height: 7.6rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+
+.wrapperBotaoDurmaBem .containerBotaoVoltar {
+  position: relative;
+}
+
+.layoutCentralDurmaBem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+}

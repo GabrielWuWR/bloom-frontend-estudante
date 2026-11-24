@@ -1,0 +1,82 @@
+.cardEditarPomodoro {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.2rem 0.3rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.headerEditarPomodoro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+  flex-shrink: 0;
+}
+
+.esquerdaHeaderEditar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.btnVoltarEditar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  outline: none;
+}
+
+.textosHeaderEditar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.textosHeaderEditar h3 {
+  font-size: 1.5rem;
+  line-height: 1.05;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1.1px var(--textoEscuro);
+  margin: 0;
+}
+
+.textosHeaderEditar p {
+  font-size: 1rem;
+  line-height: 1.1;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.45px var(--cinza);
+  margin: 0;
+}
+
+.btnSalvarEditar {
+  height: 2.95rem;
+  min-width: 9.2rem;
+  padding: 0 2.2rem;
+  border-radius: 14px !important;
+  border: none;
+  font-size: 1.18rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.85px var(--branco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.listaOpcoesEditar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 2rem;
+  min-height: 0;
+}

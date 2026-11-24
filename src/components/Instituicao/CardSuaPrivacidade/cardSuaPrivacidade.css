@@ -1,0 +1,76 @@
+.card-privacidade {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 3.8vh 4vh;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-align: left;
+}
+
+.card-privacidade-topo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.4vh;
+}
+
+.card-privacidade-icone {
+    flex-shrink: 0;
+}
+
+.card-privacidade-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vh;
+}
+
+.card-privacidade-titulo {
+    font-size: 3.3vh;
+    line-height: 1.15;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 1.25px var(--textoEscuro);
+    margin: 0;
+}
+
+.card-privacidade-descricao {
+    font-size: 2.05vh;
+    line-height: 1.42;
+    color: var(--verde);
+    -webkit-text-stroke: 0.65px var(--verde);
+    opacity: 0.92;
+    margin: 0;
+}
+
+.card-privacidade-aviso {
+    display: flex;
+    align-items: center;
+    gap: 1.8vh;
+    padding: 1.8vh 2.2vh;
+    border-radius: 2.8vh !important;
+    flex-shrink: 0;
+}
+
+.card-privacidade-aviso-icone {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-privacidade-aviso-texto {
+    font-size: 1.75vh;
+    line-height: 1.35;
+    color: var(--verde);
+    -webkit-text-stroke: 0.6px var(--verde);
+    margin: 0;
+}
+
+.card-privacidade-aviso-texto strong {
+    font-weight: normal;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 1.05px var(--textoEscuro);
+}

@@ -1,0 +1,37 @@
+.oque-instituicao-ve {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.2vh;
+    width: 100%;
+    padding: 2.5vh 3vh;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.oque-instituicao-ve-icone {
+    flex-shrink: 0;
+}
+
+.oque-instituicao-ve-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4vh;
+    min-width: 0;
+}
+
+.oque-instituicao-ve-titulo {
+    font-size: 2.6vh;
+    line-height: 1.2;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 1.1px var(--textoEscuro);
+    margin: 0;
+}
+
+.oque-instituicao-ve-descricao {
+    font-size: 1.7vh;
+    line-height: 1.35;
+    color: var(--verde);
+    -webkit-text-stroke: 0.5px var(--verde);
+    margin: 0;
+}

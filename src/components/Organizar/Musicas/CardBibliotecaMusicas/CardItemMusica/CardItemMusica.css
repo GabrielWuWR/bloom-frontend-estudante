@@ -1,0 +1,207 @@
+.cardItemMusica {
+  width: 100%;
+  border-radius: 18px !important;
+  padding: 0.6rem 0.65rem 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.34) !important;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.cardItemMusica.tocandoAtivo {
+  background: rgba(255, 255, 255, 0.48) !important;
+}
+
+.areaArteMusica {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+}
+
+.wrapperCapaDisco {
+  position: relative;
+  width: 82%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+}
+
+.svgDiscoLateral {
+  position: absolute;
+  right: -24%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.22));
+  transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardItemMusica.tocandoAtivo .svgDiscoLateral {
+  right: -28%;
+}
+
+.girandoDisco {
+  animation: rolarVinilSuave 7s linear infinite;
+}
+
+@keyframes rolarVinilSuave {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+.molduraCapaMusica {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  z-index: 2;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagemCapaMusica {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.anelExternoPlayCapa {
+  position: absolute;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btnPlayCapaMusica {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50% !important;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--branco, #ffffff);
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+}
+
+.textosItemMusica {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  padding: 0 0.1rem;
+}
+
+.textosItemMusica h4 {
+  font-size: 1.02rem;
+  line-height: 1.15;
+  color: var(--textoEscuro, #1a2e20);
+  -webkit-text-stroke: 0.8px var(--textoEscuro, #1a2e20);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.textosItemMusica p {
+  font-size: 0.8rem;
+  line-height: 1.1;
+  color: var(--cinza, #556257);
+  -webkit-text-stroke: 0.3px var(--cinza, #556257);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rodapeItemMusica {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.1rem;
+}
+
+.duracaoItemMusica {
+  font-size: 0.78rem;
+  color: var(--textoEscuro, #1a2e20);
+  -webkit-text-stroke: 0.5px var(--textoEscuro, #1a2e20);
+}
+
+.btnFavoritoMusica {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 2px 5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--textoEscuro, #1a2e20);
+  padding: 0;
+  outline: none;
+}
+
+.btnFavoritoMusica svg {
+  width: 12px;
+  height: 12px;
+}
+
+.btnFavoritoMusica.ativo {
+  color: var(--textoEscuro, #1a2e20);
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(26, 46, 32, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.wrapperBotaoFavoritoAnimado {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.particulaCoracao {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  margin-left: -7px;
+  pointer-events: none;
+  z-index: 10;
+  filter: drop-shadow(0 2px 4px rgba(46, 125, 86, 0.4));
+}

@@ -1,0 +1,492 @@
+.containerPainelTarefasCalendario {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.headerPainelTarefasCalendario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  flex-shrink: 0;
+  view-transition-name: header-tarefas-calendario;
+}
+
+.esquerdaHeaderTarefasCalendario {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.textosHeaderTarefasCalendario {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.linhaTituloHeaderTarefas {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.textosHeaderTarefasCalendario h1 {
+  font-size: 1.55rem;
+  margin: 0;
+  line-height: 1.1;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.5px var(--textoEscuro);
+}
+
+.textosHeaderTarefasCalendario p {
+  font-size: 1.1rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.65px var(--cinza);
+  margin: 0.15rem 0 0 0;
+}
+
+.pilulaFeriadoTarefas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 100px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 236, 153, 0.48) 0%,
+    rgba(245, 159, 0, 0.2) 100%
+  );
+  border: 1px solid rgba(245, 159, 0, 0.38);
+  font-size: 0.8rem;
+  color: #66460d;
+  -webkit-text-stroke: 0.3px #66460d;
+  max-width: 14rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bolinhaFeriadoTarefas {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #ffe066 0%, #f59f00 100%);
+  box-shadow: 0 0 4px rgba(245, 159, 0, 0.8);
+}
+
+.botaoNovaTarefaCalendario {
+  border: none;
+  font-size: 1.2rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.5px var(--branco);
+  padding: 0.68rem 1.45rem;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.botaoNovaTarefaCalendario img {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.listaCardsTarefasCalendario {
+  flex: 1;
+  min-height: 0;
+  padding-top: 0.2rem;
+  padding-bottom: 1rem;
+  padding-right: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.cardItemTarefaCalendario {
+  width: 100%;
+  border-radius: 24px !important;
+  padding: 1.1rem 1.25rem 1.1rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  box-sizing: border-box;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.colunaMidiaTarefaCalendario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.badgeHumorTarefaCalendario {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem;
+  box-sizing: border-box;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  margin-top: 10px;
+  z-index: 2;
+}
+
+.badgeHumorTarefaCalendario img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.colunaConteudoTarefaCalendario {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.linhaSuperiorItemCalendario {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.blocoTextosTarefaCalendario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.tituloItemTarefaCalendario {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #294947;
+  -webkit-text-stroke: .5px #294947;
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tituloItemTarefaCalendario::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #162d1dde;
+  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: translateY(-50%);
+}
+
+.tituloItemTarefaCalendario.riscado::after {
+  width: 100%;
+}
+
+.subtituloHorarioEtapasCalendario {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.98rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.55px var(--cinza);
+}
+
+.pontoSeparadorMeta {
+  opacity: 0.75;
+}
+
+.grupoAcoesItemCalendario {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.pilulaStepperEtapas {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.25rem;
+  padding: 0 0.35rem;
+  border-radius: 100px !important;
+}
+
+.rotuloStepperEtapas {
+  font-size: 0.85rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.55px var(--textoEscuro);
+  padding: 0 0.15rem;
+}
+
+.btnPassoEtapa {
+  width: 1.7rem;
+  aspect-ratio: 1/1;
+  border-radius: 50% !important;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btnPassoEtapa.desativado {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.btnPassoEtapa img {
+  width: 0.8rem;
+}
+
+.wrapperCheckCircularCalendario {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  width: 2.3rem;
+  height: 2.3rem;
+  flex-shrink: 0;
+}
+
+.wrapperCheckCircularCalendario.mini {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.inputCheckInvisivelCalendario {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.boxCheckVirtualCalendario {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #949f98;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: border-color 0.3s ease-in-out 0.22s;
+}
+
+.boxCheckVirtualCalendario::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, #3a9d6c93 0%, #3a9d6c 100%) padding-box,
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.952) 0%,
+        rgba(255, 255, 255, 0.1) 100%
+      )
+      border-box;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow:
+    inset 2px 6px 10px rgba(255, 255, 255, 0.575),
+    0px 30px 60px rgba(0, 0, 0, 0.05),
+    4px 22px 45px rgba(0, 0, 0, 0.1);
+  border: 1px solid transparent;
+  z-index: -1;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.3s ease-in-out 0.22s,
+    transform 0.3s ease-in-out 0.22s;
+}
+
+.inputCheckInvisivelCalendario:checked ~ .boxCheckVirtualCalendario {
+  border-color: transparent;
+  transition: border-color 0.2s ease-out;
+}
+
+.inputCheckInvisivelCalendario:checked ~ .boxCheckVirtualCalendario::before {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+}
+
+.svgCheckDesenhadoCalendario {
+  width: 75%;
+  height: 75%;
+  fill: transparent !important;
+  stroke: white;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  z-index: 2;
+}
+
+.svgCheckDesenhadoCalendario path {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 0.18s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+
+.inputCheckInvisivelCalendario:checked
+  ~ .boxCheckVirtualCalendario
+  .svgCheckDesenhadoCalendario
+  path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s cubic-bezier(0.25, 1, 0.5, 1) 0.1s;
+}
+
+.pilulaConcluirDireto {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 0.9rem 0 0.4rem;
+  border-radius: 100px !important;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+}
+
+.linhaInferiorItemCalendario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pilulaStatusTarefaCalendario {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 1.9rem;
+  padding: 0 0.95rem;
+  border-radius: 100px !important;
+  font-size: 0.86rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+  flex-shrink: 0;
+}
+
+.pontoStatusTarefa {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #798a83;
+}
+
+.pilulaStatusTarefaCalendario.statusAndamento .pontoStatusTarefa {
+  background: #3a9d6c;
+  box-shadow: 0 0 5px rgba(58, 157, 108, 0.65);
+}
+
+.pilulaStatusTarefaCalendario.statusConcluida .pontoStatusTarefa {
+  background: #235c3f;
+}
+
+.areaProgressoItemCalendario {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.trilhaProgressoTarefaCalendario {
+  flex: 1;
+  height: 1.05rem;
+  border-radius: 200px !important;
+  overflow: hidden;
+}
+
+.preenchimentoProgressoTarefaCalendario {
+  height: 100%;
+  border-radius: 200px;
+  transition: width 0.3s ease-in-out;
+}
+
+.contadorPassosTarefaCalendario {
+  font-size: 1.15rem;
+  color: #294947;
+  -webkit-text-stroke: 0.3px #294947;
+  min-width: 2.1rem;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.btnAbrirDetalheTarefaCalendario {
+  background: transparent;
+  border: none;
+  padding: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btnAbrirDetalheTarefaCalendario img {
+  width: 0.6rem;
+  transform: rotate(180deg);
+}
+
+.estadoVazioTarefasCalendario {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.estadoVazioTarefasCalendario p {
+  color: #294947;
+  font-size: 1.3rem;
+  -webkit-text-stroke: 1px #294947;
+  margin: 0 0 0.5rem 0;
+}
+
+.estadoVazioTarefasCalendario span {
+  color: #798a83;
+  -webkit-text-stroke: 0.8px #798a83;
+  font-size: 1rem;
+}

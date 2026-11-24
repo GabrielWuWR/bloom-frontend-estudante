@@ -1,0 +1,361 @@
+.containerFormularioTarefaCalendario {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.headerFormularioTarefaCalendario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+  flex-shrink: 0;
+}
+
+.esquerdaHeaderFormularioTarefa {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.botaoVoltarFormularioTarefa {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.textosHeaderFormularioTarefa {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.textosHeaderFormularioTarefa h1 {
+  font-size: 1.55rem;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.textosHeaderFormularioTarefa p {
+  font-size: 1.05rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.6px var(--cinza);
+  margin: 0.15rem 0 0 0;
+}
+
+.botaoSalvarTarefaCalendario {
+  border: none;
+  font-size: 1.2rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.55px var(--branco);
+  padding: 0.68rem 2.1rem;
+  border-radius: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.corpoScrollFormularioTarefa {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.55rem;
+  padding-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.grupoCampoFormulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rotuloCampoFormulario {
+  font-size: 1.12rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.85px var(--textoEscuro);
+  margin-left: 0.25rem;
+}
+
+.gradeTopoFormularioTarefa {
+  display: grid;
+  grid-template-columns: 1fr 12.5rem;
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.colunaEsquerdaTopoFormulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  min-width: 0;
+}
+
+.colunaDireitaTopoFormulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.pilulaUploadIconeTarefa {
+  height: 4rem;
+  width: 100%;
+  border-radius: 22px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.pilulaUploadIconeTarefa img {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.indicadorImagemCarregada {
+  font-size: 0.92rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+}
+
+.wrapperInputDataCompacto .containerInputHorarioCard {
+  height: 4rem !important;
+  border-radius: 22px !important;
+  padding: 0.4rem 0.75rem 0.4rem 1rem !important;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.wrapperInputDataCompacto .containerInputHorarioCard > :first-child {
+  width: 2.8rem !important;
+  height: 2.8rem !important;
+}
+
+.wrapperInputDataCompacto .setaInputCardDireita {
+  display: none;
+}
+
+.pilulaInputHoraTarefa {
+  height: 4rem;
+  width: 100%;
+  border-radius: 22px !important;
+  padding: 0 0.9rem 0 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.inputTimeNativoTarefa {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 1.18rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.85px var(--textoEscuro);
+  cursor: pointer;
+}
+
+.inputTimeNativoTarefa::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.linhaEtapasFormularioTarefa {
+  display: grid;
+  grid-template-columns: 1fr 12.5rem;
+  gap: 1.15rem;
+  align-items: center;
+  min-height: 4.8rem;
+}
+
+.grupoSwitchEtapas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.switchLiquidEtapas {
+  width: 4.6rem;
+  height: 2.45rem;
+  border-radius: 999px !important;
+  border: none;
+  padding: 0.24rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.switchLiquidEtapas.ativo {
+  justify-content: flex-end;
+}
+
+.bolinhaSwitchEtapas {
+  width: 1.95rem;
+  height: 1.95rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+}
+
+.grupoNumeroEtapasDireita {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.pilulaNumeroEtapasTarefa {
+  height: 3.7rem;
+  width: 100%;
+  border-radius: 20px !important;
+  padding: 0 0.65rem 0 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.inputNumeroEtapasDireto {
+  width: 3.5rem;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 1.35rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1px var(--textoEscuro);
+}
+
+.inputNumeroEtapasDireto::-webkit-outer-spin-button,
+.inputNumeroEtapasDireto::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.botoesStepperNumeroEtapas {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.btnMiniStepperEtapa {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--textoEscuro);
+  font-size: 1.1rem;
+  -webkit-text-stroke: 0.8px var(--textoEscuro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btnMiniStepperEtapa:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.containerReservaEspacoEtapas {
+  width: 100%;
+  min-height: 5.2rem;
+  display: flex;
+  align-items: flex-end;
+}
+
+.wrapperNumeroEtapasAnimado {
+  width: 3.5rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.inputNumeroEtapasDireto {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 1.35rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1px var(--textoEscuro);
+  position: absolute;
+  padding: 0;
+}
+
+.inputNumeroEtapasDireto::-webkit-outer-spin-button,
+.inputNumeroEtapasDireto::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.secaoBlocoFormularioTarefa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.linhaOpcoesHumorFormulario {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  zoom: 0.84;
+}
+
+.wrapperPosTarefaFormulario {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-top: 0.35rem;
+}
+
+.bannerAvisoBloqueioPosTarefa {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-radius: 18px !important;
+  font-size: 1.1rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1px var(--textoEscuro);
+}
+
+.wrapperPosTarefaFormulario.bloqueadoTemporalmente .conteudoInternoPosTarefa {
+  opacity: 0.42;
+  filter: grayscale(35%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.conteudoInternoPosTarefa {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}

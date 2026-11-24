@@ -1,0 +1,40 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gradVinilBase" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#222623" />
+      <stop offset="72%" stop-color="#121412" />
+      <stop offset="95%" stop-color="#090a09" />
+      <stop offset="100%" stop-color="#2a2e2b" />
+    </radialGradient>
+    <linearGradient id="reflexoVinil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+      <stop offset="44%" stop-color="rgba(255,255,255,0.03)" />
+      <stop offset="50%" stop-color="rgba(255,255,255,0.16)" />
+      <stop offset="56%" stop-color="rgba(255,255,255,0.03)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+    </linearGradient>
+    <radialGradient id="seloCentralVerde" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#52b788" />
+      <stop offset="100%" stop-color="#235c3f" />
+    </radialGradient>
+  </defs>
+
+  <!-- Corpo do Disco -->
+  <circle cx="60" cy="60" r="58" fill="url(#gradVinilBase)" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+  <!-- Brilho diagonal do vinil -->
+  <circle cx="60" cy="60" r="57" fill="url(#reflexoVinil)" />
+
+  <!-- Sulcos (Grooves) do Disco -->
+  <circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+  <circle cx="60" cy="60" r="44" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" />
+  <circle cx="60" cy="60" r="38" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
+  <circle cx="60" cy="60" r="32" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" />
+  <circle cx="60" cy="60" r="26" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+
+  <!-- Selo Central -->
+  <circle cx="60" cy="60" r="18" fill="url(#seloCentralVerde)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" />
+
+  <!-- Furo Central -->
+  <circle cx="60" cy="60" r="5.5" fill="#121412" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
+</svg>

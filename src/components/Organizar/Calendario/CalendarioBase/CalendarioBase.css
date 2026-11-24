@@ -1,0 +1,432 @@
+.containerCalendarioExpandido {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.headerCalendarioTarefas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.headerUM {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.linhaTituloComFeriado {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.headerTextos h1 {
+  font-size: 1.55rem;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.headerTextos p {
+  font-size: 1.1rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.65px var(--cinza);
+  margin: 0.1rem 0 0 0;
+}
+
+.gatilhoIconeHoje {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.gatilhoIconeHoje.ocultoSuave {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.pilulaFeriado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  max-width: 14rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 100px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 236, 153, 0.45) 0%,
+    rgba(245, 159, 0, 0.18) 100%
+  );
+  border: 1px solid rgba(245, 159, 0, 0.35);
+}
+
+.bolinhaFeriado {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #ffe066 0%, #f59f00 100%);
+  box-shadow: 0 0 4px rgba(245, 159, 0, 0.8);
+}
+
+.pilulaFeriado p {
+  margin: 0 !important;
+  font-size: 0.8rem !important;
+  color: #66460d !important;
+  -webkit-text-stroke: 0.3px #66460d !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.linhaControlesMesCalendario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.05rem;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.pilulaMesAtualCalendario {
+  height: 2.65rem;
+  min-width: 10.8rem;
+  padding: 0 1.45rem;
+  border-radius: 100px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.08rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+  white-space: nowrap;
+}
+
+.grupoNavegacaoMesCalendario {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.gatilhoSetaMes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pilulaIndicadorDiaSelecionado {
+  height: 2.65rem;
+  min-width: 6.8rem;
+  padding: 0 1.35rem;
+  border-radius: 100px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+  white-space: nowrap;
+}
+
+.barraDiasSemanaCalendario {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: center;
+  text-align: center;
+  height: 2.9rem;
+  width: 95%;
+  margin: 0 auto;
+  border-radius: 14px !important;
+  padding: 0 0.35rem;
+  margin-bottom: 0.45rem;
+  flex-shrink: 0;
+}
+
+.itemDiaSemanaCalendario {
+  font-size: 1.1rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1px var(--textoEscuro);
+  letter-spacing: 0.3px;
+}
+
+.containerDiasExpandido {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.gradeDiasExpandida {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: 1fr;
+  height: 18.8rem;
+  width: 95%;
+  margin: 0 auto;
+  justify-content: center;
+  row-gap: 0.1rem;
+  column-gap: 0.15rem;
+  text-align: center;
+  align-items: center;
+}
+
+.gradeDiasExpandida.slide-avancar {
+  animation: deslizarEsquerda 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.gradeDiasExpandida.slide-voltar {
+  animation: deslizarDireita 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes deslizarEsquerda {
+  0% {
+    transform: translateX(30px) scale(0.96);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes deslizarDireita {
+  0% {
+    transform: translateX(-30px) scale(0.96);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.celulaDiaExpandido {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 2.95rem;
+  cursor: pointer;
+}
+
+.CirculoNumeroDia {
+  position: relative;
+  z-index: 1;
+  width: 2.3rem;
+  height: 2.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1.5px var(--textoEscuro);
+}
+
+.celulaDiaExpandido.mesOutro .CirculoNumeroDia {
+  color: var(--cinza);
+  -webkit-text-stroke: 1.5px var(--cinza);
+  opacity: 0.6;
+}
+
+.CirculoNumeroDia::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background:
+    linear-gradient(
+        135deg,
+        rgba(246, 244, 226, 0.72) 0%,
+        rgba(222, 220, 194, 0.48) 100%
+      )
+      padding-box,
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.2) 100%
+      )
+      border-box;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 2px 4px 8px rgba(255, 255, 255, 0.7),
+    0px 4px 10px rgba(0, 0, 0, 0.08);
+  border: 1.5px solid transparent;
+  z-index: -1;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.CirculoNumeroDia.saindo::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: bolinhaSome 0.18s ease-in forwards;
+}
+
+.CirculoNumeroDia.selecionado::before {
+  animation: bolinhaAparece 0.34s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.18s
+    forwards;
+}
+
+.CirculoNumeroDia.selecionado {
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.95px var(--textoEscuro);
+}
+
+@keyframes bolinhaAparece {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bolinhaSome {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+.indicadorFeriado {
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffe066 0%, #f59f00 100%);
+  box-shadow: 0 0 5px rgba(245, 159, 0, 0.85);
+}
+
+.trilhaBolinhasEstresseDia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 0.55rem;
+  margin-top: -0.05rem;
+  z-index: 2;
+}
+
+.bolinhaNivelEstresse {
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.8),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.bolinhaNivelEstresse + .bolinhaNivelEstresse {
+  margin-left: -0.14rem;
+}
+
+.bolinhaNivelEstresse.muitoBem {
+  background: rgba(206, 232, 212, 0.88);
+}
+
+.bolinhaNivelEstresse.bem {
+  background: rgba(222, 232, 202, 0.88);
+}
+
+.bolinhaNivelEstresse.normal {
+  background: rgba(228, 228, 218, 0.88);
+}
+
+.bolinhaNivelEstresse.naoMuitoBem {
+  background: rgba(238, 218, 194, 0.88);
+}
+
+.bolinhaNivelEstresse.sobrecarregado {
+  background: rgba(234, 198, 196, 0.88);
+}
+
+.secaoCardsInferioresCalendario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.55rem;
+  flex-shrink: 0;
+}
+
+.cardInferiorCalendario {
+  width: 100%;
+  border-radius: 18px !important;
+  padding: 0.8rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  box-sizing: border-box;
+}
+
+.textosCardInferiorCalendario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.textosCardInferiorCalendario h4 {
+  font-size: 1.1rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+  margin: 0;
+}
+
+.textosCardInferiorCalendario p {
+  font-size: 1rem;
+  line-height: 1.25;
+  color: var(--cinza);
+  -webkit-text-stroke: .8px var(--cinza);
+  margin: 0;
+}
+
+.linhaMetricasResumoMes {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  margin-top: 0.12rem;
+}
+
+.itemMetricaResumoMes {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 1.3rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 1px var(--cinza);
+}
+
+.itemMetricaResumoMes strong {
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+}

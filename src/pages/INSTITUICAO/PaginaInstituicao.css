@@ -1,0 +1,209 @@
+.paginaInstituicao {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+.containerConteudoInstituicao {
+    flex: 1;
+    padding-top: 2rem;
+    min-height: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 2vw;
+}
+
+.esquerdaInstituicao {
+    flex: 1;
+    height: 100%;
+    border-radius: 30px !important;
+    padding: 2.2rem 2.4rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.direitaInstituicao {
+    width: 30rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-shrink: 0;
+}
+
+.entrarInstiuicao {
+    width: 100%;
+    border-radius: 30px !important;
+    padding: 2rem 2.2rem;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.pesquisarInstiuicao {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border-radius: 30px !important;
+    padding: 2rem 2.2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.instituicoes-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 1.6vh;
+    flex-shrink: 0;
+    margin-bottom: 2vh;
+}
+
+.instituicoes-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3vh;
+}
+
+.instituicoes-titulo {
+    margin: 0;
+    font-size: 2.6vh;
+    line-height: 1.2;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 1.1px var(--textoEscuro);
+}
+
+.instituicoes-subtitulo {
+    margin: 0;
+    font-size: 1.65vh;
+    color: var(--verde);
+    -webkit-text-stroke: 0.5px var(--verde);
+}
+
+.listaInstituicoes {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4vh;
+    padding: 0.5vh 0.4vh 1vh 0;
+    scrollbar-width: none;
+}
+
+.listaInstituicoes::-webkit-scrollbar {
+    display: none;
+}
+
+.listaInstituicoes .instituicao-card {
+    flex-shrink: 0;
+}
+
+.listaInstituicoes-vazia {
+    justify-content: center;
+    align-items: center;
+    padding: 0.5vh 0;
+}
+
+/* =========================================================
+ * ESTADO VAZIO - NENHUMA INSTITUIÇÃO VINCULADA
+ * ========================================================= */
+
+.instituicoes-vazio {
+    width: 100%;
+    height: 100%;
+    min-height: 36vh;
+    border-radius: 2.8vh !important;
+    padding: 3.6vh 3.2vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2.4vh;
+}
+
+.instituicoes-vazio-moldura {
+    width: 11.2vh;
+    height: 11.2vh;
+    border-radius: 50% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.instituicoes-vazio-textos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1vh;
+    max-width: 46ch;
+}
+
+.instituicoes-vazio-titulo {
+    margin: 0;
+    font-size: 2.5vh;
+    line-height: 1.25;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 1.05px var(--textoEscuro);
+}
+
+.instituicoes-vazio-descricao {
+    margin: 0;
+    font-size: 1.7vh;
+    line-height: 1.45;
+    color: var(--verde);
+    -webkit-text-stroke: 0.45px var(--verde);
+}
+
+.instituicoes-vazio-recursos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.1vh;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.instituicoes-vazio-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.8vh;
+    padding: 0.55vh 1.6vh 0.55vh 0.65vh;
+    border-radius: 5vh !important;
+}
+
+.instituicoes-vazio-chip span {
+    font-size: 1.5vh;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 0.6px var(--textoEscuro);
+    white-space: nowrap;
+}
+
+.instituicoes-vazio-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1vh;
+    padding: 1.25vh 2.8vh;
+    border-radius: 5vh !important;
+    color: var(--branco);
+    font-size: 1.7vh;
+    -webkit-text-stroke: 0.65px var(--branco);
+    border: none;
+    cursor: pointer;
+    margin-top: 0.4vh;
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.instituicoes-vazio-seta {
+    width: 1.35vh;
+    height: 1.35vh;
+    object-fit: contain;
+}

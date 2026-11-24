@@ -1,0 +1,39 @@
+.paginaMusicas {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.containerConteudoMusicas {
+  flex: 1;
+  padding-top: 1.5rem;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 1.5vw;
+}
+
+.esquerdaMusicas {
+  flex: 1;
+  height: 100%;
+  border-radius: 30px !important;
+  padding: 1.8rem 2rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.direitaMusicas {
+  flex: 1.45;
+  max-width: 44rem;
+  height: 100%;
+  border-radius: 30px !important;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+}

@@ -1,0 +1,109 @@
+.paginaEstudar {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+.containerConteudoEstudar {
+    flex: 1;
+    padding-top: 1rem;
+    min-height: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    overflow: hidden;
+}
+
+.esquerdaEstudar {
+    flex: 1.15;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.direitaEstudar {
+    flex: 0.88;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    overflow: hidden;
+}
+
+.direitaEstudar .cardSecaoEstudo:last-child {
+    flex: 1; 
+}
+
+.cardSecaoEstudo {
+    width: 100%;
+    border-radius: 24px !important;
+    padding: 1.5rem 1.4rem; 
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.cabecalhoCardEstudo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.textosCardEstudo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.textosCardEstudo h2 {
+    font-size: 1.35rem;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 1.2px var(--textoEscuro);
+    margin: 0 0 0.1rem 0;
+}
+
+.textosCardEstudo p {
+    font-size: 0.95rem;
+    color: var(--cinza);
+    -webkit-text-stroke: 0.4px var(--cinza);
+    margin: 0;
+}
+
+.botaoAcaoEstudo {
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    border: none;
+    font-size: 1rem;
+    color: var(--branco);
+    -webkit-text-stroke: 0.6px var(--branco);
+    cursor: pointer;
+}
+
+.conteudoInternoCardEstudo {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.wrapperCalendarioEstudar {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.wrapperCalendarioEstudar .containerCalendarioTarefas .containerDadosCalendario {
+    margin-top: 2rem;
+}
+
+.wrapperCalendarioEstudar > div {
+    flex: 1;
+    height: 100%;
+}

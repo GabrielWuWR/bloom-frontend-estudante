@@ -1,0 +1,433 @@
+.cardComentariosNoticia {
+  width: 100%;
+  flex-shrink: 0;
+  border-radius: 30px !important;
+  padding: 2.2rem 2.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.topoAbasComentarios {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.abasComentarios {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(9.8rem, 1fr));
+  align-items: center;
+  padding: 0.34rem !important;
+  border-radius: 999px !important;
+  box-sizing: border-box;
+}
+
+.indicadorAbaComentarios {
+  position: absolute;
+  top: 0.32rem;
+  bottom: 0.32rem;
+  border-radius: 999px !important;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.botaoAbaComentarios {
+  position: relative;
+  z-index: 2;
+  border: none;
+  background: transparent;
+  padding: 0.58rem 1.35rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  font-size: 1.02rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.52px var(--textoEscuro);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s ease, -webkit-text-stroke 0.25s ease;
+}
+
+.botaoAbaComentarios.ativa {
+  color: var(--branco);
+  -webkit-text-stroke: 0.52px var(--branco);
+}
+
+.conteudoAbaComentarios {
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
+  width: 100%;
+}
+
+.formularioComentarioNoticia {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.wrapperBannerRespondendo {
+  overflow: hidden;
+}
+
+.bannerRespondendoFormulario {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 1rem 0.65rem 0.7rem;
+  border-radius: 20px !important;
+  box-sizing: border-box;
+}
+
+.avatarBannerRespondendo {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 11px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatarBannerRespondendo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.iniciaisBannerRespondendo {
+  width: 100%;
+  height: 100%;
+  border-radius: 11px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.45px var(--branco);
+}
+
+.textosBannerRespondendo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.rotuloBannerRespondendo {
+  font-size: 0.86rem;
+  line-height: 1.2;
+  color: var(--verde);
+  -webkit-text-stroke: 0.35px var(--verde);
+}
+
+.rotuloBannerRespondendo strong {
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.52px var(--textoEscuro);
+}
+
+.trechoBannerRespondendo {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.25;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.4px var(--textoEscuro);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.botaoCancelarRespondendo {
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  background: transparent;
+  color: var(--textoEscuro);
+  font-size: 1rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.inputCaixaComentario .textareaCaixa {
+  box-sizing: border-box;
+}
+
+.linhaBotaoComentar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.botaoEnviarComentario {
+  min-height: 3rem;
+  padding: 0.58rem 1.95rem;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.58rem;
+  color: var(--branco);
+  font-size: 1.05rem;
+  -webkit-text-stroke: 0.52px var(--branco);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.iconeBotaoEnviarComentario {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.botaoEnviarComentario:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.cabecalhoListaComentarios {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.grupoTituloComentarios {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.grupoTituloComentarios > :first-child {
+  flex-shrink: 0;
+}
+
+.grupoTituloComentarios h3 {
+  margin: 0;
+  font-size: 1.48rem;
+  line-height: 1.15;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.78px var(--textoEscuro);
+}
+
+.pillContadorComentarios {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.36rem 1.15rem;
+  border-radius: 999px !important;
+  font-size: 0.9rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.45px var(--textoEscuro);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.seletorOrdemComentarios {
+  position: relative;
+}
+
+.botaoOrdemComentarios {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 1.25rem;
+  border-radius: 999px !important;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.48px var(--textoEscuro);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.menuOrdemComentarios {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 12.2rem;
+  padding: 0.45rem;
+  border-radius: 20px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+.opcaoOrdemComentarios {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0.55rem 0.8rem;
+  border-radius: 14px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.48px var(--textoEscuro);
+  text-align: left;
+  cursor: pointer;
+}
+
+.checkOrdemComentarios {
+  width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.listaComentariosNoticia,
+.grupoItensComentarios {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+}
+
+.estadoVazioComentarios {
+  width: 100%;
+  padding: 2rem 1.5rem;
+  border-radius: 22px !important;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.estadoVazioComentarios p {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--verde);
+  -webkit-text-stroke: 0.42px var(--verde);
+}
+
+.comentarios-skeleton-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 26px !important;
+  padding: 1.55rem 1.85rem;
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.comentarios-skeleton-onda {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: brilhoSkeletonComentarios 2.1s infinite ease-in-out;
+}
+
+@keyframes brilhoSkeletonComentarios {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.comentarios-skeleton-autor {
+  width: 10.6rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.comentarios-skeleton-corpo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.comentarios-skeleton-bloco {
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+}
+
+.comentarios-skeleton-avatar {
+  width: 8.2rem;
+  height: 8.2rem;
+  border-radius: 18px;
+  margin-bottom: 0.25rem;
+}
+
+.comentarios-skeleton-nome {
+  width: 65%;
+  height: 1.15rem;
+}
+
+.comentarios-skeleton-meta {
+  width: 82%;
+  height: 0.85rem;
+}
+
+.comentarios-skeleton-data {
+  width: 12rem;
+  height: 1rem;
+}
+
+.comentarios-skeleton-linha {
+  width: 92%;
+  height: 1.25rem;
+}
+
+.comentarios-skeleton-linha-curta {
+  width: 64%;
+  height: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .cardComentariosNoticia {
+    padding: 1.6rem 1.4rem;
+  }
+
+  .comentarios-skeleton-card {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .comentarios-skeleton-autor {
+    width: 100%;
+    flex-direction: row;
+  }
+
+  .comentarios-skeleton-avatar {
+    width: 4.2rem;
+    height: 4.2rem;
+    margin-bottom: 0;
+  }
+}

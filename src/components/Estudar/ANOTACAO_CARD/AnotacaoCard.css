@@ -1,0 +1,101 @@
+.cardAnotacao {
+  position: relative;
+  width: 100%;
+  min-height: 7.5rem;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.8rem;
+  overflow: hidden;
+  box-sizing: border-box;
+  cursor: pointer;
+    background: transparent;
+}
+
+.cardAnotacaoImagemFundo {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 38%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 1;
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85) 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85) 50%, transparent 100%);
+}
+
+.cardAnotacaoConteudo {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+}
+
+.cardAnotacaoInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.cardAnotacaoCabecalho {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.cardAnotacaoTitulo {
+  font-size: 1.35rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.8px var(--textoEscuro);
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.cardAnotacaoStatusData {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--cinza);
+  -webkit-text-stroke: .8px var(--cinza);
+}
+
+.cardAnotacaoDescricao {
+  font-size: 0.95rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.5px var(--cinza);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 28rem;
+}
+
+.cardAnotacaoTag {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.9rem;
+  border-radius: 14px;
+  font-size: 0.8rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.4px var(--branco);
+  width: fit-content;
+}
+
+.cardAnotacaoSeta {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--textoEscuro);
+  opacity: 0.8;
+  padding-left: 1rem;
+}

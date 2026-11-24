@@ -1,0 +1,213 @@
+.containerItemTarefaPomodoro {
+  width: 100%;
+  min-height: 5.7rem;
+  border-radius: 24px !important;
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.35rem;
+  box-sizing: border-box;
+  gap: 1.15rem;
+  background: rgba(255, 255, 255, 0.34) !important;
+}
+
+.wrapperCheckboxPomodoro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  width: 2.55rem;
+  height: 2.55rem;
+  flex-shrink: 0;
+}
+
+.inputInvisivelPomodoro {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.boxVirtualPomodoro {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #949f98;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.preenchimentoCheckPomodoro {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: -1;
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+}
+
+.inputInvisivelPomodoro:checked ~ .boxVirtualPomodoro {
+  border-color: transparent;
+}
+
+.inputInvisivelPomodoro:checked ~ .boxVirtualPomodoro .preenchimentoCheckPomodoro {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.iconeCheckPomodoro {
+  width: 72%;
+  height: 72%;
+  fill: transparent !important;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  z-index: 2;
+}
+
+.iconeCheckPomodoro path {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 0.18s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+
+.inputInvisivelPomodoro:checked ~ .boxVirtualPomodoro .iconeCheckPomodoro path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s cubic-bezier(0.25, 1, 0.5, 1) 0.1s;
+}
+
+.colunaPrincipalTarefaPomodoro {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.tarefaNomePomodoro {
+  font-size: 1.38rem;
+  line-height: 1.15;
+  color: var(--textoEscuro, #1a2e20);
+  -webkit-text-stroke: 1.1px var(--textoEscuro, #1a2e20);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  transition: opacity 0.25s ease;
+}
+
+.tarefaNomePomodoro::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 2.2px;
+  background-color: var(--textoEscuro, #1a2e20);
+  transition: width 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: translateY(-50%);
+}
+
+.tarefaNomePomodoro.concluida {
+  opacity: 0.65;
+}
+
+.tarefaNomePomodoro.concluida::after {
+  width: 100%;
+}
+
+.trilhaBarraPomodoro {
+  width: 100%;
+  height: 0.72rem;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.preenchimentoBarraPomodoro {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.colunaStatusTarefaPomodoro {
+  width: 7.6rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.statusTagPomodoro {
+  width: 100%;
+  text-align: center;
+  font-size: 0.84rem;
+  line-height: 1.1;
+  color: var(--textoEscuro, #1a2e20);
+  -webkit-text-stroke: 0.55px var(--textoEscuro, #1a2e20);
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.textoCiclosPomodoro {
+  font-size: 0.98rem;
+  line-height: 1.1;
+  color: var(--cinza, #556257);
+  -webkit-text-stroke: 0.65px var(--cinza, #556257);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.controlesDireitaPomodoro {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.btnAcaoTarefaPomodoro {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+  color: var(--textoEscuro, #1a2e20);
+  padding: 0;
+  outline: none;
+}
+
+.btnAcaoTarefaPomodoro:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

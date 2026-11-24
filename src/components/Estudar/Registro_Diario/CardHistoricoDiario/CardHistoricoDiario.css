@@ -1,0 +1,105 @@
+.containerItemHistoricoDiario {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem !important;
+    border-radius: 30px !important;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    background: transparent;
+}
+
+.wrapperIconeHumor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 20px !important;
+    padding: 0.4rem !important;
+    flex-shrink: 0;
+}
+
+.iconeHumorHistorico {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.conteudoHistoricoDiario {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+}
+
+.topoConteudoHistorico {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.2rem;
+}
+
+.tituloHumorHistorico {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 0.5px var(--textoEscuro);
+    margin: 0;
+}
+
+.horaHistorico {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--cinza);
+    -webkit-text-stroke: 0.4px var(--cinza);
+}
+
+.textoConteudoHistorico {
+    font-size: 1rem;
+    -webkit-text-stroke: .5px var(--cinza);
+    color: var(--cinza);
+    line-height: 1.3;
+    margin: 0 0 0.6rem 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tagsMidiaHistorico {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tagMidia {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0px 0px !important;
+    width: 7rem;
+    gap: .5rem;
+    border-radius: 50px !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03) !important;
+}
+
+.tagMidia span {
+    font-size: 1rem;
+    -webkit-text-stroke: .9px var(--textoEscuro);
+    color: var(--textoEscuro);
+    text-align: center;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    left: 10px;
+}

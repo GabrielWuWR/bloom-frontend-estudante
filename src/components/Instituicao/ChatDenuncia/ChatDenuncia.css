@@ -1,0 +1,644 @@
+.chatDenunciaContainer {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  border-radius: 3vh !important;
+  padding: 2vh 2.2vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3vh;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.cabecalhoChatDenuncia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.grupoTituloChatDenuncia {
+  display: flex;
+  align-items: center;
+  gap: 1.2vh;
+  min-width: 0;
+}
+
+.grupoTituloChatDenuncia > :first-child {
+  flex-shrink: 0;
+}
+
+.textosTituloChatDenuncia {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2vh;
+  min-width: 0;
+}
+
+.linhaTituloChat {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.textosTituloChatDenuncia h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.9px var(--textoEscuro);
+}
+
+.seloAnonimoChat {
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px !important;
+  font-size: 0.76rem;
+  color: var(--verde);
+  -webkit-text-stroke: 0.45px var(--verde);
+  white-space: nowrap;
+}
+
+.slotAtualizacaoChat {
+  min-height: 1.2rem;
+  overflow: hidden;
+}
+
+.textosTituloChatDenuncia p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  color: var(--verde);
+  -webkit-text-stroke: 0.45px var(--verde);
+}
+
+.pillStatusChat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.42rem 1rem;
+  border-radius: 999px !important;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.55px var(--textoEscuro);
+}
+
+.pillStatusChat--encerrada {
+  color: var(--verde);
+  -webkit-text-stroke: 0.55px var(--verde);
+}
+
+.pontoStatusChat {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pillStatusChat--andamento .pontoStatusChat {
+  background: #d48d17;
+}
+
+.pillStatusChat--encerrada .pontoStatusChat {
+  background: #2f8f5b;
+}
+
+.wrapperAreaMensagensChat {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  border-radius: 24px !important;
+  overflow: hidden;
+}
+
+.areaMensagensChat {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 1.25rem 1.35rem 1.4rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 2.5%,
+    black 97.5%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 2.5%,
+    black 97.5%,
+    transparent 100%
+  );
+}
+
+.fluxoMensagensChat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.avisoSigiloChat {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--verde);
+  -webkit-text-stroke: 0.38px var(--verde);
+  opacity: 0.78;
+  text-align: center;
+  flex-shrink: 0;
+  margin-bottom: 0.2rem;
+}
+
+.pilulaNovaMensagemChat {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px !important;
+  font-size: 0.76rem;
+  color: var(--verde);
+  -webkit-text-stroke: 0.45px var(--verde);
+  flex-shrink: 0;
+  margin: 0.25rem 0 0.1rem 0;
+}
+
+.pontoNovaMensagemChat {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #2f8f5b;
+  flex-shrink: 0;
+}
+
+.estadoVazioChat {
+  margin: auto;
+  padding: 1.5rem 1.8rem;
+  border-radius: 22px !important;
+  text-align: center;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.estadoVazioChat h3 {
+  margin: 0.2rem 0 0 0;
+  font-size: 1.08rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+}
+
+.estadoVazioChat p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--verde);
+  -webkit-text-stroke: 0.4px var(--verde);
+}
+
+.skeletonListaChat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  padding-top: 0.4rem;
+}
+
+.skeletonBalaoChat {
+  position: relative;
+  overflow: hidden;
+  width: 58%;
+  padding: 0.95rem 1.1rem;
+  border-radius: 20px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+  pointer-events: none;
+}
+
+.skeletonBalaoChat--equipe {
+  align-self: flex-start;
+}
+
+.skeletonBalaoChat--usuario {
+  align-self: flex-end;
+}
+
+.skeletonOndaChat {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: brilhoSkeletonChat 2s infinite ease-in-out;
+}
+
+@keyframes brilhoSkeletonChat {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.skeletonLinhaChat {
+  height: 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.skeletonLinhaChat.curta {
+  width: 34%;
+}
+
+.skeletonLinhaChat.media {
+  width: 64%;
+}
+
+.skeletonLinhaChat.longa {
+  width: 92%;
+}
+
+.blocoMensagemChat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.linhaMensagemChat {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.linhaMensagemChat.agrupada {
+  margin-top: -0.48rem;
+}
+
+.linhaMensagemChat--equipe {
+  justify-content: flex-start;
+}
+
+.linhaMensagemChat--usuario {
+  justify-content: flex-end;
+}
+
+.avatarMensagemChat {
+  flex-shrink: 0;
+}
+
+.avatarMensagemChat.oculto {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.molduraAvatarUsuarioChat {
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: 50% !important;
+  padding: 0.16rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.fotoAvatarUsuarioChat {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.balaoMensagemChat {
+  max-width: min(68%, 34rem);
+  min-width: 5.2rem;
+  padding: 0.8rem 1.05rem 0.62rem 1.05rem;
+  border-radius: 20px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  box-sizing: border-box;
+}
+
+.balaoMensagemChat--equipe.ultimoDoGrupo {
+  border-bottom-left-radius: 6px !important;
+}
+
+.balaoMensagemChat--usuario.ultimoDoGrupo {
+  border-bottom-right-radius: 6px !important;
+}
+
+.cabecalhoBalaoEquipe {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.08rem;
+}
+
+.autorMensagemChat {
+  font-size: 0.9rem;
+  line-height: 1.15;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+}
+
+.tagEquipeChat {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(58, 157, 108, 0.14);
+  font-size: 0.68rem;
+  color: #216643;
+  -webkit-text-stroke: 0.4px #216643;
+}
+
+.textoMensagemChat {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.44;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.42px var(--textoEscuro);
+}
+
+.metaMensagemChat {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.1rem;
+}
+
+.balaoMensagemChat--equipe .metaMensagemChat {
+  justify-content: flex-start;
+}
+
+.balaoMensagemChat--usuario .metaMensagemChat {
+  justify-content: flex-end;
+}
+
+.horaMensagemChat {
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.35px var(--cinza);
+}
+
+.statusLeituraMensagem {
+  display: inline-flex;
+  align-items: center;
+  color: var(--verde);
+}
+
+.botaoDescerChat {
+  position: absolute;
+  right: 1.15rem;
+  bottom: 0.95rem;
+  min-width: 2.35rem;
+  height: 2.35rem;
+  padding: 0 0.45rem;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: var(--textoEscuro);
+  cursor: pointer;
+  z-index: 5;
+}
+
+.botaoDescerChat.comNovas {
+  padding: 0 0.85rem;
+}
+
+.textoNovasDescerChat {
+  font-size: 0.78rem;
+  color: var(--verde);
+  -webkit-text-stroke: 0.45px var(--verde);
+  white-space: nowrap;
+}
+
+.barraSugestoesChat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.chipSugestaoChat {
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px !important;
+  font-size: 0.8rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.48px var(--textoEscuro);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.caixaEnvioMensagemChat {
+  width: 100%;
+  min-height: 3.7rem;
+  flex-shrink: 0;
+  border-radius: 24px !important;
+  padding: 0.55rem 0.65rem 0.55rem 1.25rem;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 0.75rem;
+  box-sizing: border-box;
+}
+
+.caixaEnvioMensagemChat--desativada {
+  opacity: 0.65;
+}
+
+.textareaMensagemChat {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.4rem;
+  max-height: 6.75rem;
+  padding: 0.48rem 0;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.45px var(--textoEscuro);
+  box-sizing: border-box;
+}
+
+.textareaMensagemChat::placeholder {
+  color: var(--cinza);
+  -webkit-text-stroke: 0.42px var(--cinza);
+}
+
+.acoesComposerChat {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+  padding-bottom: 0.06rem;
+}
+
+.contadorMensagemChat {
+  font-size: 0.76rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.35px var(--cinza);
+  font-variant-numeric: tabular-nums;
+}
+
+.contadorMensagemChat.quaseNoLimite {
+  color: #c7434b;
+  -webkit-text-stroke: 0.4px #c7434b;
+}
+
+.botaoEnviarMensagemChat {
+  height: 2.45rem;
+  min-width: 5.9rem;
+  padding: 0 1.05rem;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--branco);
+  font-size: 0.88rem;
+  -webkit-text-stroke: 0.5px var(--branco);
+  cursor: pointer;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.conteudoBotaoEnviarChat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+}
+
+.botaoEnviarMensagemChat img {
+  width: 0.98rem;
+  height: 0.98rem;
+  object-fit: contain;
+}
+
+.botaoEnviarMensagemChat:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
+.cardEventoChat {
+  align-self: center;
+  width: 100%;
+  max-width: 27rem;
+  padding: 0.78rem 1rem;
+  border-radius: 20px !important;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0.25rem 0;
+  box-sizing: border-box;
+}
+
+.avatarEventoChat {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.molduraAvatarEventoChat {
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 50% !important;
+  padding: 0.16rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.badgeVerificadoEventoChat {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 1.08rem;
+  height: 1.08rem;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--branco);
+}
+
+.conteudoEventoChat {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.topoEventoChat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.tituloEventoChat {
+  font-size: 0.92rem;
+  line-height: 1.2;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+}
+
+.horaEventoChat {
+  font-size: 0.74rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.35px var(--cinza);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.descricaoEventoChat {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.32;
+  color: var(--verde);
+  -webkit-text-stroke: 0.38px var(--verde);
+}

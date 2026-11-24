@@ -1,0 +1,560 @@
+.caixaMarcaPaginasContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.8rem;
+}
+
+.estojoMarcaPaginas {
+  border-radius: 26px !important;
+  padding: 1.1rem 1.2rem 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-sizing: border-box;
+}
+
+.estojoMarcaPaginas.desabilitado {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.cabecalhoEstojoMP {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.tituloGrupoEstojoMP {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.textosEstojoMP {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.textosEstojoMP h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+}
+
+.textosEstojoMP p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.45px var(--cinza);
+  line-height: 1.25;
+}
+
+.contadorEstojoMP {
+  min-width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0.55rem;
+  border-radius: 999px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+  flex-shrink: 0;
+}
+
+.bandejaFitasMP {
+  position: relative;
+  height: 7.4rem;
+  width: 100%;
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 52, 37, 0.08) 0%,
+    rgba(28, 52, 37, 0.16) 62%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+  box-shadow: inset 0 4px 14px rgba(24, 44, 30, 0.12);
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.bandejaFitasMP.arrastando {
+  cursor: grabbing;
+}
+
+.fendaInternaBandeja {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 2.3rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: rgba(20, 38, 26, 0.18);
+  filter: blur(2px);
+  z-index: 1;
+}
+
+.lequeMarcaPaginas {
+  position: absolute;
+  inset: 0.6rem 0.8rem 1.7rem 0.8rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.1rem;
+  z-index: 2;
+}
+
+.slotFitaCaixa {
+  width: 3.1rem;
+  height: 4.8rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: grab;
+  transform-origin: bottom center;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.slotFitaCaixa.retirada {
+  opacity: 0.22;
+}
+
+.svgFitaNaCaixa {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 8px rgba(18, 36, 24, 0.22));
+  pointer-events: none;
+}
+
+.bordaFrontalCaixa {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.45rem;
+  border-radius: 16px 16px 22px 22px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.etiquetaCaixaMP {
+  font-size: 0.88rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.5px var(--textoEscuro);
+  letter-spacing: -0.2px;
+}
+
+.camadaArrasteMarcaPagina {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999999;
+}
+
+.marcaPaginaFlutuante {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 4.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 18%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.wrapperSvgFlutuante {
+  width: 4.2rem;
+  height: 9.2rem;
+  will-change: filter;
+}
+
+.svgMarcaPaginaFlutuante {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dicaAcoplarFlutuante {
+  margin-top: 0.25rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.4px var(--branco);
+  white-space: nowrap;
+  transition: opacity 0.18s ease;
+}
+
+.caixaImportantesMP {
+  flex: 1;
+  min-height: 0;
+  border-radius: 26px !important;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-sizing: border-box;
+}
+
+.topoImportantesMP {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.tituloImportantesMP {
+  font-size: 1.12rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+}
+
+.filtrosCorImportantes {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pilulaFiltroCorMP {
+  border: none;
+  border-radius: 999px !important;
+  padding: 0.24rem 0.7rem;
+  font-size: 0.82rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.45px currentColor;
+  cursor: pointer;
+}
+
+.pilulaFiltroCorMP.ativa {
+  color: var(--branco);
+}
+
+.pontoFiltroCorMP {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.pontoFiltroCorMP.ativa {
+  box-shadow:
+    0 0 0 2px var(--textoEscuro),
+    0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+.listaImportantesMP {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.cardRegistroImportante {
+  border-radius: 20px !important;
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.miniFitaCardImportante {
+  width: 1.85rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svgMiniFitaLista {
+  width: 100%;
+  height: 100%;
+}
+
+.infoCardImportante {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.linhaTopoCardImportante {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nomeCardImportante {
+  font-size: 1rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dataCardImportante {
+  font-size: 0.8rem;
+  -webkit-text-stroke: 0.45px currentColor;
+  flex-shrink: 0;
+}
+
+.trechoCardImportante {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.4px var(--cinza);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acoesCardImportante {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.btnAcaoImportante {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50% !important;
+  border: none;
+  background: transparent;
+  color: var(--textoEscuro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btnAcaoImportante.excluir {
+  color: #c23e48;
+}
+
+.vazioImportantesMP {
+  padding: 0.9rem 0.6rem;
+  text-align: center;
+}
+
+.vazioImportantesMP p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.45px var(--cinza);
+  line-height: 1.35;
+}
+
+.backdropModalMarcaPagina {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 32, 22, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 999998;
+}
+
+.modalMarcaPagina {
+  width: 100%;
+  max-width: 27rem;
+  border-radius: 30px !important;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-sizing: border-box;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+}
+
+.topoModalMarcaPagina {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.previewModalMarcaPagina {
+  width: 4.8rem;
+  height: 6.4rem;
+  border-radius: 22px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.svgPreviewModal {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 10px rgba(18, 36, 24, 0.22));
+}
+
+.cabecalhoTextosModalMP {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tituloModalMP {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.subtituloDataModalMP {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.55px var(--cinza);
+}
+
+.trechoModalMP {
+  margin: 0.15rem 0 0 0;
+  font-size: 0.9rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.35px var(--textoEscuro);
+  opacity: 0.85;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.campoModalMP {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.labelModalMP {
+  font-size: 0.98rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+  padding-left: 0.3rem;
+}
+
+.inputNomeModalMP {
+  width: 100%;
+  height: 3.3rem;
+  border-radius: 18px !important;
+  border: none;
+  outline: none;
+  padding: 0 1.1rem;
+  font-size: 1.08rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.55px var(--textoEscuro);
+  box-sizing: border-box;
+}
+
+.inputNomeModalMP::placeholder {
+  color: var(--cinza);
+  -webkit-text-stroke: 0.4px var(--cinza);
+}
+
+.gradeCoresModalMP {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.2rem 0.1rem;
+}
+
+.bolinhaCorModalMP {
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.bolinhaCorModalMP.ativa {
+  box-shadow:
+    0 0 0 2.5px var(--textoEscuro),
+    0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.acoesModalMP {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.25rem;
+}
+
+.botaoCancelarModalMP,
+.botaoSalvarModalMP,
+.botaoRemoverModalMP {
+  flex: 1;
+  height: 3.2rem;
+  border-radius: 18px !important;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.botaoCancelarModalMP {
+  background: transparent;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.55px var(--textoEscuro);
+}
+
+.botaoSalvarModalMP {
+  color: var(--branco);
+  -webkit-text-stroke: 0.55px var(--branco);
+}
+
+.botaoRemoverModalMP {
+  background: transparent;
+  color: #c23e48;
+  -webkit-text-stroke: 0.5px #c23e48;
+}

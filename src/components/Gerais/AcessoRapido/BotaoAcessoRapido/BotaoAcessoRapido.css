@@ -1,0 +1,23 @@
+.containerBotaoAcessoRapido {
+  cursor: pointer;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 4.5rem;
+  height: 4.5rem;
+  
+  /* O pulo do gato: Arredonda o topo-esquerdo e deixa o inferior-direito zerado */
+  border-radius: 35px 0 0 0; 
+  border-bottom-right-radius: 0; 
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50; /* Acima de tudo */
+  padding-top: 0.8rem; /* Ajuste fino pra centralizar a seta no espaço não cortado */
+  padding-left: 0.8rem;
+}
+
+.containerBotaoAcessoRapido img {
+  width: 1.5rem;
+}

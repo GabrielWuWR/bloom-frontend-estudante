@@ -1,0 +1,16 @@
+.containerAcessoRapido {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  z-index: 50; /* Z-index alto para ficar sobre tudo */
+}
+
+.overlayAcessoRapido {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.25); /* Escurece o fundo */
+  z-index: 40;
+}

@@ -1,0 +1,660 @@
+.cardDurmaBem {
+  position: relative;
+  width: min(92vw, 46rem);
+  height: min(45rem, calc(100vh - 3rem));
+  padding: 2rem 2.75rem 2.15rem;
+  border-radius: 30px !important;
+  background: rgba(255, 255, 255, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+  backdrop-filter: blur(28px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.2) !important;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  overflow: hidden;
+}
+
+.auraTransicaoDurmaBem {
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle at 50% 44%,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(216, 245, 224, 0.24) 44%,
+    transparent 74%
+  );
+  filter: blur(30px);
+  will-change: transform, opacity;
+}
+
+.topoProgressoDurmaBem,
+.cabecalhoEtapaDurmaBem,
+.areaCentralDurmaBem,
+.rodapeEtapaDurmaBem {
+  position: relative;
+  z-index: 1;
+}
+
+.topoProgressoDurmaBem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  height: 2.35rem;
+  margin-bottom: 1.05rem;
+  flex-shrink: 0;
+}
+
+.grupoEsquerdaTopoDurmaBem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.badgeEtapaDurmaBem {
+  position: relative;
+  min-width: 8.6rem;
+  height: 2.25rem;
+  padding: 0 1.25rem;
+  border-radius: 999px !important;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 0.96rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.45px var(--branco);
+  white-space: nowrap;
+}
+
+.textoAnimadoInlineDurmaBem {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.botaoEtapaAnteriorDurmaBem {
+  height: 2.25rem;
+  padding: 0 1.15rem;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.94rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.5px var(--textoEscuro);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.trilhaEtapasDurmaBem {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1;
+  max-width: 11.5rem;
+}
+
+.segmentoEtapaDurmaBem {
+  position: relative;
+  flex: 1;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.segmentoEtapaDurmaBem--ativa {
+  flex: 1.75;
+}
+
+.preenchimentoSegmentoDurmaBem {
+  position: absolute;
+  inset: 0;
+  right: auto;
+  height: 100%;
+  border-radius: 999px !important;
+}
+
+.cabecalhoEtapaDurmaBem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.05rem;
+  height: 5.5rem;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.iconeLuaCabecalhoDurmaBem {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.palcoTextosCabecalhoDurmaBem {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
+  overflow: hidden;
+}
+
+.textosCabecalhoDurmaBem {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  will-change: transform, opacity, filter;
+}
+
+.tituloEtapaDurmaBem {
+  margin: 0;
+  font-size: clamp(1.65rem, 2vw, 1.98rem);
+  line-height: 1.15;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1px var(--textoEscuro);
+}
+
+.subtituloEtapaDurmaBem {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.16vw, 1.14rem);
+  line-height: 1.32;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.45px var(--cinza);
+}
+
+.areaCentralDurmaBem {
+  flex: 1;
+  min-height: 0;
+  margin-bottom: 1.15rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.painelChecklistDurmaBem {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  padding: 1.3rem 1.45rem;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  overflow-y: auto;
+  will-change: transform, opacity, filter;
+}
+
+.topoListaDurmaBem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.rotuloListaDurmaBem {
+  font-size: 1.06rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+}
+
+.wrapperContadorListaDurmaBem {
+  position: relative;
+  height: 1.45rem;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  overflow: hidden;
+}
+
+.contadorListaDurmaBem {
+  grid-area: 1 / 1;
+  font-size: 0.96rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.45px var(--cinza);
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.listaOpcoesDurmaBem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+}
+
+.itemChecklistDurmaBem {
+  width: 100%;
+  min-height: 3.35rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: 18px !important;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.35s ease;
+}
+
+.itemChecklistDurmaBem--marcado .textoOpcaoDurmaBem {
+  opacity: 0.78;
+}
+
+.caixaCheckDurmaBem {
+  position: relative;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 10px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.mascaraFundoCheckDurmaBem {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.fundoMarcadoCheckDurmaBem {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px !important;
+}
+
+.iconeCheckOpcaoDurmaBem {
+  position: relative;
+  z-index: 2;
+  width: 0.95rem;
+  height: 0.95rem;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.textoOpcaoDurmaBem {
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.45px var(--textoEscuro);
+  transition: opacity 0.35s ease;
+}
+
+.painelRelaxamentoAudioDurmaBem {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.15rem;
+  will-change: transform, opacity, filter;
+}
+
+.cardPlayerDurmaBem {
+  width: 100%;
+  padding: 1.6rem 1.75rem;
+  border-radius: 26px !important;
+  background: rgba(255, 255, 255, 0.42) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.topoPlayerDurmaBem {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.palcoCapaPlayerDurmaBem {
+  position: relative;
+  width: 6.2rem;
+  height: 6.2rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.capaMusicaDurmaBem {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+.infoPlayerDurmaBem {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.palcoInfoMusicaDurmaBem {
+  display: grid;
+  min-height: 3.1rem;
+  align-items: center;
+  overflow: hidden;
+}
+
+.textosMusicaDurmaBem {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.tituloMusicaDurmaBem {
+  margin: 0;
+  font-size: 1.32rem;
+  line-height: 1.18;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.9px var(--textoEscuro);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.artistaMusicaDurmaBem {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.4px var(--cinza);
+}
+
+.controlesMidiaDurmaBem {
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+}
+
+.btnControleDurmaBem {
+  background: transparent;
+  border: none;
+  color: var(--textoEscuro);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+}
+
+.anelPlayDurmaBem {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnPlayDurmaBem {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50% !important;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--branco);
+  cursor: pointer;
+  padding: 0;
+}
+
+.palcoIconePlayDurmaBem {
+  display: inline-grid;
+  place-items: center;
+}
+
+.iconePlayCamadaDurmaBem {
+  grid-area: 1 / 1;
+}
+
+.iconePlayAjuste {
+  margin-left: 2px;
+}
+
+.progressoMusicaDurmaBem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.temposMusicaDurmaBem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.4px var(--cinza);
+  padding: 0 0.2rem;
+}
+
+.barraProgressoMusicaDurmaBem {
+  width: 100%;
+  height: 0.5rem;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.preenchimentoMusicaDurmaBem {
+  height: 100%;
+  border-radius: 999px !important;
+  transition: width 0.2s linear;
+}
+
+.carregandoMusicaDurmaBem {
+  margin: 2rem 0;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.4px var(--cinza);
+}
+
+.caixaDicaDurmaBem {
+  width: 100%;
+  min-height: 5.2rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 22px !important;
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+}
+
+.iconeDicaDurmaBem {
+  flex-shrink: 0;
+}
+
+.textosDicaDurmaBem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.tituloDicaDurmaBem {
+  font-size: 1.06rem;
+  line-height: 1.2;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+}
+
+.descricaoDicaDurmaBem {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.32;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.35px var(--textoEscuro);
+}
+
+.rodapeEtapaDurmaBem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 3.4rem;
+  flex-shrink: 0;
+}
+
+.wrapperBotaoSecundarioDurmaBem {
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  will-change: width, margin-right, opacity, filter;
+}
+
+.botaoSecundarioDurmaBem {
+  width: 100%;
+  min-width: 15.5rem;
+  height: 100%;
+  padding: 0 1.4rem;
+  border-radius: 22px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.08rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.botaoProximoDurmaBem {
+  width: 19.5rem;
+  height: 100%;
+  padding: 0 2rem;
+  border-radius: 22px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.55px var(--branco);
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: opacity 0.45s ease, filter 0.45s ease;
+}
+
+.botaoProximoDurmaBem--bloqueado {
+  opacity: 0.45;
+  filter: saturate(0.45);
+  cursor: not-allowed;
+}
+
+.palcoTextoBotaoDurmaBem {
+  display: inline-grid;
+  place-items: center;
+}
+
+.conteudoInternoBotaoDurmaBem {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.setaProximoDurmaBem {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  display: block;
+}
+
+.botaoEtapaAnteriorDurmaBem:hover,
+.botaoEtapaAnteriorDurmaBem:active,
+.itemChecklistDurmaBem:hover,
+.itemChecklistDurmaBem:active,
+.btnControleDurmaBem:hover,
+.btnControleDurmaBem:active,
+.btnPlayDurmaBem:hover,
+.btnPlayDurmaBem:active,
+.botaoSecundarioDurmaBem:hover,
+.botaoSecundarioDurmaBem:active,
+.botaoProximoDurmaBem:hover,
+.botaoProximoDurmaBem:active {
+  transform: none !important;
+  scale: none !important;
+}
+
+@media (max-width: 768px) {
+  .cardDurmaBem {
+    height: auto;
+    min-height: min(42rem, calc(100vh - 2rem));
+    padding: 1.5rem 1.3rem 1.7rem;
+  }
+
+  .topoProgressoDurmaBem {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trilhaEtapasDurmaBem {
+    width: 100%;
+    max-width: none;
+  }
+
+  .cabecalhoEtapaDurmaBem {
+    height: auto;
+    min-height: 5.2rem;
+  }
+
+  .topoPlayerDurmaBem {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .controlesMidiaDurmaBem {
+    justify-content: center;
+  }
+
+  .rodapeEtapaDurmaBem {
+    height: auto;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .wrapperBotaoSecundarioDurmaBem {
+    width: 100% !important;
+    margin-right: 0 !important;
+    height: 3.3rem;
+  }
+
+  .botaoSecundarioDurmaBem,
+  .botaoProximoDurmaBem {
+    width: 100%;
+    min-width: 0;
+    height: 3.3rem;
+  }
+}

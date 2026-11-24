@@ -1,0 +1,58 @@
+.instituicao-entrar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 1.8vh;
+    row-gap: 1.6vh;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.instituicao-entrar-icone {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.instituicao-entrar-titulo {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: 2.35vh;
+    line-height: 1.2;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 1.1px var(--textoEscuro);
+}
+
+.instituicao-entrar-descricao {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    max-width: 32ch;
+    font-size: 1.7vh;
+    line-height: 1.35;
+    color: var(--verde);
+    -webkit-text-stroke: 0.5px var(--verde);
+}
+
+.instituicao-entrar-botao {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1vh;
+    padding: 1.15vh 2.6vh;
+    border-radius: 5vh !important;
+    color: var(--branco);
+    font-size: 1.65vh;
+    -webkit-text-stroke: 0.65px var(--branco);
+    border: none;
+    cursor: pointer;
+}
+
+.instituicao-entrar-seta {
+    width: 1.35vh;
+    height: 1.35vh;
+    object-fit: contain;
+}

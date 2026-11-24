@@ -1,0 +1,515 @@
+.paginaAcompanharDenuncia {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.containerConteudoAcompanhar {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding-top: 1.8vh;
+  display: flex;
+  flex-direction: row;
+  gap: 1.6vw;
+}
+
+.direitaAcompanharDenuncia {
+  width: clamp(26rem, 38%, 37rem);
+  flex-shrink: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4vh;
+  text-align: left;
+}
+
+.cardInfoDenuncia {
+  flex: 1;
+  min-height: 0;
+  border-radius: 3vh !important;
+  padding: 1.6vh 1.85vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cabecalhoCardInfoDenuncia {
+  display: flex;
+  align-items: center;
+  gap: 0.9vh;
+  flex-shrink: 0;
+}
+
+.cabecalhoCardInfoDenuncia > :first-child {
+  flex-shrink: 0;
+}
+
+.cabecalhoCardInfoDenuncia h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.85px var(--textoEscuro);
+}
+
+.listaInfoDenuncia {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-right: 0.15rem;
+}
+
+.itemInfoDenuncia {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: .7rem 0.82rem;
+  border-radius: 16px !important;
+  flex-shrink: 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.itemInfoDenuncia > :first-child {
+  flex-shrink: 0;
+}
+
+.itemInfoDenuncia p {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.22;
+  color: var(--verde);
+  -webkit-text-stroke: 0.42px var(--verde);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.itemInfoDenuncia strong {
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+}
+
+.itemRelatoInfoDenuncia {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 18px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.cabecalhoRelatoInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.grupoTituloRelatoInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.grupoTituloRelatoInfo strong {
+  font-size: 0.92rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+}
+
+.botaoVerCompletoRelato {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.72rem;
+  border-radius: 999px !important;
+  font-size: 0.78rem;
+  color: var(--verde);
+  -webkit-text-stroke: 0.48px var(--verde);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.wrapperTextoRelato {
+  overflow: hidden;
+  position: relative;
+}
+
+.wrapperTextoRelato--recolhido {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 55%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 55%,
+    transparent 100%
+  );
+}
+
+.paragrafoRelatoInfo {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.42;
+  color: var(--verde);
+  -webkit-text-stroke: 0.38px var(--verde);
+  word-break: break-word;
+}
+
+.linhaInferiorDireitaDenuncia {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: 1.2vh;
+  align-items: stretch;
+}
+
+.cabecalhoMiniCardDenuncia {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.cabecalhoMiniCardDenuncia > :first-child {
+  flex-shrink: 0;
+}
+
+.cabecalhoMiniCardDenuncia h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.15;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.8px var(--textoEscuro);
+}
+
+.cardStatusDenuncia {
+  border-radius: 2.6vh !important;
+  padding: 1.45vh 1.55vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95vh;
+  box-sizing: border-box;
+}
+
+.cabecalhoStatusDenuncia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.pillProgressoStatus {
+  padding: 0.18rem 0.62rem;
+  border-radius: 999px !important;
+  font-size: 0.76rem;
+  color: var(--verde);
+  -webkit-text-stroke: 0.5px var(--verde);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.timelineStatusDenuncia {
+  list-style: none;
+  margin: 0;
+  padding: 0.1rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.etapaTimelineDenuncia {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+  min-height: 2.25rem;
+}
+
+.etapaTimelineDenuncia:last-child {
+  min-height: auto;
+}
+
+.colunaMarcadorTimeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 1.2rem;
+  flex-shrink: 0;
+}
+
+.marcadorTimelineDenuncia {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.18rem;
+  box-sizing: border-box;
+}
+
+.etapaTimelineDenuncia--concluida .marcadorTimelineDenuncia {
+  background: linear-gradient(135deg, #47b17b 0%, #2f8f5b 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(47, 143, 91, 0.28);
+}
+
+.etapaTimelineDenuncia--atual .marcadorTimelineDenuncia {
+  background: rgba(232, 174, 52, 0.24);
+  border: 1.5px solid rgba(212, 141, 23, 0.6);
+  margin-top: 0.36rem;
+}
+
+.nucleoEtapaAtual {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #d48d17;
+}
+
+.etapaTimelineDenuncia--pendente .marcadorTimelineDenuncia {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1.8px solid rgba(85, 98, 87, 0.32);
+}
+
+.linhaTimelineDenuncia {
+  width: 2px;
+  flex: 1;
+  min-height: 0.65rem;
+  margin: 0.14rem 0;
+  border-radius: 999px;
+  background: rgba(58, 157, 108, 0.38);
+}
+
+.etapaTimelineDenuncia--atual .linhaTimelineDenuncia,
+.etapaTimelineDenuncia--pendente .linhaTimelineDenuncia {
+  background: rgba(85, 98, 87, 0.2);
+}
+
+.conteudoEtapaTimeline {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+  padding: 0.08rem 0 0.45rem 0;
+}
+
+.etapaTimelineDenuncia:last-child .conteudoEtapaTimeline {
+  padding-bottom: 0.08rem;
+}
+
+.conteudoEtapaTimeline--atual {
+  padding: 0.32rem 0.65rem !important;
+  margin-bottom: 0.35rem;
+  border-radius: 13px !important;
+}
+
+.tituloEtapaTimeline {
+  font-size: 0.84rem;
+  line-height: 1.18;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+}
+
+.etapaTimelineDenuncia--pendente .tituloEtapaTimeline {
+  color: var(--cinza);
+  -webkit-text-stroke: 0.45px var(--cinza);
+}
+
+.subtituloEtapaTimeline {
+  font-size: 0.72rem;
+  line-height: 1.18;
+  color: var(--verde);
+  -webkit-text-stroke: 0.35px var(--verde);
+  font-variant-numeric: tabular-nums;
+}
+
+.etapaTimelineDenuncia--atual .subtituloEtapaTimeline {
+  color: #8a5c0d;
+  -webkit-text-stroke: 0.38px #8a5c0d;
+}
+
+.colunaSegurancaEncerrar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05vh;
+  min-width: 0;
+}
+
+.cardSegurancaAcompanhar {
+  flex: 1;
+  border-radius: 2.6vh !important;
+  padding: 1.45vh 1.55vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-sizing: border-box;
+}
+
+.cabecalhoSegurancaAcompanhar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.textosCabecalhoSegurancaMini {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.badgeModoSeguranca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.75rem;
+  line-height: 1.1;
+}
+
+.badgeModoSeguranca--anonimo {
+  color: var(--verde);
+  -webkit-text-stroke: 0.4px var(--verde);
+}
+
+.badgeModoSeguranca--identificado {
+  color: #1f5e3e;
+  -webkit-text-stroke: 0.45px #1f5e3e;
+}
+
+.pontoModoSeguranca {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.descricaoSegurancaMini {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.38;
+  color: var(--verde);
+  -webkit-text-stroke: 0.38px var(--verde);
+}
+
+.botaoMeIdentificar {
+  width: 100%;
+  height: 2.38rem;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: var(--branco);
+  font-size: 0.85rem;
+  -webkit-text-stroke: 0.5px var(--branco);
+  cursor: pointer;
+}
+
+.botaoMeIdentificar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.seloIdentificadoCard {
+  width: 100%;
+  height: 2.38rem;
+  padding: 0 0.75rem;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  font-size: 0.82rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.55px var(--textoEscuro);
+  box-sizing: border-box;
+}
+
+.checkIdentificadoCard {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--branco);
+  flex-shrink: 0;
+}
+
+.botaoEncerrarDenuncia {
+  width: 100%;
+  height: 3.55rem;
+  padding: 0 1.2rem;
+  border-radius: 2.3vh;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  background: linear-gradient(135deg, rgba(242, 114, 114, 0.92) 0%, #d94b55 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.42),
+    0 8px 18px rgba(217, 75, 85, 0.26);
+  color: var(--branco);
+  font-size: 1.04rem;
+  -webkit-text-stroke: 0.6px var(--branco);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.botaoEncerrarDenuncia:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cardDenunciaEncerrada {
+  width: 100%;
+  height: 3.55rem;
+  padding: 0 1.1rem;
+  border-radius: 2.3vh !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: var(--cinza);
+  font-size: 0.96rem;
+  -webkit-text-stroke: 0.55px var(--cinza);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.iconeDenunciaEncerrada {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: rgba(85, 98, 87, 0.12);
+  color: var(--textoEscuro);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

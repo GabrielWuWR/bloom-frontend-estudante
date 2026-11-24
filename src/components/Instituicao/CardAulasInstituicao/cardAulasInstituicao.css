@@ -1,0 +1,210 @@
+.aulas-instituicao {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vh;
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    min-height: 0;
+    padding: 2.4vh 2.8vh;
+    overflow: hidden;
+    text-align: left;
+}
+
+.aulas-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 1.6vh;
+    flex-shrink: 0;
+}
+
+.aulas-titulo-linha-container {
+    display: flex;
+    align-items: center;
+    gap: 1.4vh;
+    flex: 1;
+    min-width: 0;
+}
+
+.aulas-titulo {
+    font-size: 1.55rem;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 1.1px var(--textoEscuro);
+    margin: 0;
+}
+
+.aulas-badge-dia {
+    font-size: 0.98rem;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 0.65px var(--textoEscuro);
+    padding: 0.5vh 1.6vh;
+    border-radius: 5vh !important;
+    white-space: nowrap;
+}
+
+.aulas-conteudo {
+    display: flex;
+    flex-direction: row;
+    gap: 1.6vh;
+    flex: 1;
+    min-height: 0;
+}
+
+.aulas-vazio {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2vh;
+    border-radius: 2.6vh !important;
+}
+
+.aulas-coluna {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2vh;
+    justify-content: space-between;
+}
+
+.aulas-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.4vh;
+    min-width: 0;
+    min-height: 0;
+    padding: 1.2vh 1.8vh;
+    border-radius: 2.4vh !important;
+}
+
+.aulas-card > :first-child,
+.aulas-proxima > :first-child {
+    flex-shrink: 0;
+}
+
+.aulas-card-texto {
+    font-size: 1rem;
+    line-height: 1.25;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 0.75px var(--textoEscuro);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.aulas-proxima {
+    flex: 1.15;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.4vh;
+    padding: 1.6vh 2vh;
+    border-radius: 2.6vh !important;
+}
+
+.aulas-proxima-interativa {
+    cursor: pointer;
+}
+
+.aulas-proxima-conteudo {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4vh;
+}
+
+.aulas-proxima-rotulo {
+    font-size: 0.92rem;
+    color: var(--verde);
+    -webkit-text-stroke: 0.55px var(--verde);
+}
+
+.aulas-proxima-titulo {
+    font-size: 1.08rem;
+    line-height: 1.18;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 0.85px var(--textoEscuro);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.aulas-proxima-horario {
+    display: flex;
+    align-items: center;
+    gap: 0.7vh;
+    font-size: 0.92rem;
+    color: var(--verde);
+    -webkit-text-stroke: 0.55px var(--verde);
+    margin-top: 0.15vh;
+}
+
+.aulas-seta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6vh;
+    flex-shrink: 0;
+}
+
+.aulas-seta-img {
+    width: 1.6vh;
+    height: 1.6vh;
+    object-fit: contain;
+}
+
+/* =========================================
+   SKELETON DO CARD DE AULAS
+========================================= */
+
+.aulas-skeleton {
+    pointer-events: none;
+}
+
+.aulas-skeleton-onda {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(
+        100deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.42) 50%,
+        transparent 80%
+    );
+    transform: translateX(-120%);
+    animation: deslizarBrilhoAulas 2.6s infinite ease-in-out;
+}
+
+@keyframes deslizarBrilhoAulas {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+}
+
+.aulas-skeleton-bloco {
+    background: rgba(255, 255, 255, 0.42) !important;
+    border-radius: 5vh;
+}
+
+.aulas-skeleton-icone-topo {
+    width: 5.4vh;
+    height: 5.4vh;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.aulas-skeleton-titulo {
+    width: 35%;
+    height: 1.6rem;
+}

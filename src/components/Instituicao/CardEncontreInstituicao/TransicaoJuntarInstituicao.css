@@ -1,0 +1,770 @@
+.portalGuardaBotanica {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: all;
+  overflow: hidden;
+  perspective: 1400px;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  background: radial-gradient(
+    circle at center,
+    rgba(246, 253, 242, 0.44) 0%,
+    rgba(228, 246, 222, 0.48) 58%,
+    rgba(202, 232, 198, 0.56) 100%
+  );
+}
+
+.svgDefsGlobaisOculto {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.veuAmbienteTransicao {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.flashBrancoTelaInteira {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 120;
+  will-change: opacity;
+  background: radial-gradient(
+    circle at center,
+    rgba(250, 255, 245, 0.78) 0%,
+    rgba(234, 249, 224, 0.65) 55%,
+    rgba(218, 242, 208, 0.52) 100%
+  );
+}
+
+@keyframes rotacaoContinuaHorario {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotacaoContinuaAntiHorario {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.giroLentoCSS {
+  animation: rotacaoContinuaHorario 64s linear infinite;
+  transform-origin: center;
+}
+
+.giroReversoLentoCSS {
+  animation: rotacaoContinuaAntiHorario 46s linear infinite;
+  transform-origin: center;
+}
+
+.vinhetaCinematografica {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    transparent 50%,
+    rgba(34, 68, 38, 0.12) 100%
+  );
+  z-index: 1;
+}
+
+.feixesLuzContainer {
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  z-index: 2;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.feixeSolar {
+  width: 18vw;
+  height: 160vh;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 236, 0.42) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(26px);
+  transform: rotate(-24deg);
+}
+
+.feixeSolar.feixe2 {
+  width: 26vw;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(218, 252, 186, 0.38) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.feixeSolar.feixe3 {
+  width: 14vw;
+  opacity: 0.72;
+}
+
+.camadaArquiteturaReferencia {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.molduraFinaReferencia {
+  position: absolute;
+  inset: 2.5vh 2.3vw;
+  border: 1.8px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.35);
+  transition:
+    border-color 1s ease,
+    box-shadow 1s ease;
+}
+
+.molduraFinaReferencia.Desperta {
+  border-color: rgba(255, 254, 236, 0.9);
+  box-shadow:
+    0 0 30px rgba(196, 240, 156, 0.42),
+    inset 0 0 28px rgba(255, 255, 255, 0.48);
+}
+
+.molduraInternaDupla {
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(208, 244, 168, 0.65);
+}
+
+.cantoOrnamental {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #ffffff;
+  border-style: solid;
+  filter: drop-shadow(0 0 8px rgba(196, 240, 156, 0.8));
+}
+
+.cantoOrnamental.cantoSE {
+  top: -3px;
+  left: -3px;
+  border-width: 4px 0 0 4px;
+}
+
+.cantoOrnamental.cantoSD {
+  top: -3px;
+  right: -3px;
+  border-width: 4px 4px 0 0;
+}
+
+.cantoOrnamental.cantoIE {
+  bottom: -3px;
+  left: -3px;
+  border-width: 0 0 4px 4px;
+}
+
+.cantoOrnamental.cantoID {
+  bottom: -3px;
+  right: -3px;
+  border-width: 0 4px 4px 0;
+}
+
+.reguaVerticalLateral {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  width: 8px;
+  border-top: 2px solid rgba(255, 255, 255, 0.8);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.65) 0px,
+    rgba(255, 255, 255, 0.65) 1.5px,
+    transparent 1.5px,
+    transparent 12px
+  );
+  opacity: 0.65;
+}
+
+.reguaVerticalLateral.Esquerda {
+  left: 10px;
+}
+
+.reguaVerticalLateral.Direita {
+  right: 10px;
+}
+
+.svgGrandeAnelReferencia {
+  width: 108vmin;
+  height: 108vmin;
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+.vinhasFundoSVG {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.linhaCipoLuzLogin {
+  fill: none;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+.grandeFlorLoginFundoWrapper {
+  position: absolute;
+  width: 44rem;
+  height: 44rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.svgGrandeFlorBloom {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.haloLuminosoCentral {
+  position: absolute;
+  width: 56vh;
+  height: 56vh;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 254, 238, 0.84) 0%,
+    rgba(218, 248, 192, 0.45) 48%,
+    transparent 75%
+  );
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.anelOndaLiquid {
+  position: absolute;
+  width: 32vw;
+  height: 32vw;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    0 0 38px rgba(255, 255, 255, 0.68),
+    inset 0 0 28px rgba(196, 240, 156, 0.4);
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.anelOndaLiquid.secundario {
+  border-width: 1.4px;
+  border-color: rgba(208, 246, 164, 0.78);
+}
+
+.bolhaVidroSantuario {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 28% 28%,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.34) 26%,
+    rgba(176, 236, 158, 0.22) 64%,
+    rgba(255, 255, 255, 0.84) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    inset 0 0 15px rgba(255, 255, 255, 0.88),
+    0 6px 16px rgba(34, 68, 38, 0.06);
+  pointer-events: none;
+  z-index: 6;
+  will-change: transform, opacity;
+}
+
+.particulaLuzDourada {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 0 12px 2px rgba(196, 240, 156, 0.7);
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform, opacity;
+}
+
+.floraAmbiente3D {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform, opacity;
+}
+
+.svgInteiro {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.containerBurstCentro {
+  position: absolute;
+  width: 0;
+  height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 28;
+}
+
+.particulaFolhaBurst {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px 14px 2px 14px;
+  background: linear-gradient(135deg, #eefbe2, #98ce86);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.palcoTextosIniciaisCentro {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ondaPulsoTextoCentro {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 38px rgba(255, 255, 255, 0.74),
+    inset 0 0 26px rgba(196, 240, 156, 0.42);
+  will-change: transform, opacity;
+}
+
+.ondaPulsoTextoCentro.Dourada {
+  border-color: rgba(248, 238, 186, 0.88);
+}
+
+.blocoFraseCentralComHalo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 3rem;
+  will-change: transform, opacity;
+}
+
+.haloContrasteTexto {
+  position: absolute;
+  inset: -30% -35%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.74) 48%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.fraseIntimaCentral {
+  position: relative;
+  z-index: 5;
+  font-size: 5.2vh;
+  line-height: 1.22;
+  color: var(--textoEscuro);
+  -webkit-text-fill-color: var(--textoEscuro);
+  -webkit-text-stroke: 0.8px var(--textoEscuro);
+  text-align: center;
+  margin: 0;
+  text-shadow:
+    0 0 26px rgba(255, 255, 255, 1),
+    0 0 12px rgba(255, 255, 255, 0.95);
+}
+
+.fraseIntimaCentral.DestaqueVoce {
+  font-size: 6vh;
+  color: var(--verde);
+  -webkit-text-fill-color: var(--verde);
+  -webkit-text-stroke: 0.9px var(--verde);
+  text-shadow:
+    0 0 28px rgba(255, 255, 255, 1),
+    0 0 14px rgba(255, 255, 255, 0.98);
+}
+
+.containerPalavrasGraduais {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.34em;
+  row-gap: 0.14em;
+}
+
+.palavraGradual {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, opacity;
+}
+
+.palcoGuardaAbsolutaBotanica {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  justify-items: center;
+  padding: 4vh 3vw;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.areaTextoTopoEscudo {
+  align-self: end;
+  margin-bottom: 3vh;
+  z-index: 30;
+}
+
+.blocoTituloSuperior {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65vh;
+  will-change: transform, opacity;
+}
+
+.sobretituloEspacadoReferencia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.tracoLuminosoFino {
+  width: 44px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--verde), transparent);
+}
+
+.textoEspacadoTopo {
+  font-size: 0.85rem;
+  letter-spacing: 0.34em;
+  color: var(--verde);
+  -webkit-text-fill-color: var(--verde);
+  -webkit-text-stroke: 0.45px var(--verde);
+  text-shadow: 0 0 16px rgba(255, 255, 255, 1);
+}
+
+.emblemaTipograficoFlutuante {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.2rem 0.6rem;
+}
+
+.assinaturaVerticalLateral {
+  writing-mode: vertical-rl;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: var(--verde);
+  -webkit-text-fill-color: var(--verde);
+  -webkit-text-stroke: 0.4px var(--verde);
+  padding: 0.25rem 0.35rem;
+  border-left: 1.5px solid rgba(110, 184, 82, 0.45);
+  border-right: 1.5px solid rgba(110, 184, 82, 0.45);
+  opacity: 0.88;
+}
+
+.tituloBemVindoTopo {
+  font-size: 5.5vh;
+  line-height: 1.12;
+  color: var(--textoEscuro);
+  -webkit-text-fill-color: var(--textoEscuro);
+  -webkit-text-stroke: 0.9px var(--textoEscuro);
+  margin: 0;
+  text-shadow:
+    0 0 28px rgba(255, 255, 255, 1),
+    0 0 12px rgba(255, 255, 255, 0.98);
+}
+
+.subtituloCalmoTopo {
+  font-size: 1.15rem;
+  color: var(--textoEscuro);
+  -webkit-text-fill-color: var(--textoEscuro);
+  -webkit-text-stroke: 0.45px var(--textoEscuro);
+  opacity: 0.9;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 1);
+}
+
+.nucleoEscudoCentral {
+  position: relative;
+  width: 30vh;
+  height: 30vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+}
+
+.ondaChoqueEscudo {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 2.4px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 42px rgba(255, 255, 255, 0.78),
+    inset 0 0 28px rgba(204, 244, 166, 0.44);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ondaChoqueEscudo.Direita {
+  border-color: rgba(210, 248, 166, 0.94);
+}
+
+.ondaChoqueEscudo.Dourada {
+  border-color: rgba(248, 238, 186, 0.94);
+}
+
+.ondaChoqueEscudo.ExplosaoFinal {
+  border-width: 2.8px;
+  border-color: rgba(255, 255, 255, 0.96);
+}
+
+.raiosLuminososTraseirosSVG {
+  position: absolute;
+  width: 290%;
+  height: 290%;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.coroaFolhasLoginEscudo {
+  position: absolute;
+  width: 0;
+  height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.itemFolhaMandalaEscudo {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.correntesLateraisEscudoSVG {
+  position: absolute;
+  width: 320%;
+  height: 135%;
+  z-index: 4;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wrapperEscudoFisico {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.svgEscudoGuardaAbsoluta {
+  position: absolute;
+  width: 116%;
+  height: 122%;
+  z-index: 5;
+  filter: drop-shadow(0 16px 32px rgba(72, 134, 68, 0.14));
+  pointer-events: none;
+}
+
+.medalhaoLogoCentroEscudo {
+  position: relative;
+  z-index: 10;
+  width: 54%;
+  height: 54%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 8px 22px rgba(72, 134, 68, 0.14),
+    0 0 26px rgba(255, 255, 255, 0.95);
+}
+
+.molduraReliquiaLogoSVG {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+  z-index: 12;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(72, 134, 68, 0.12));
+}
+
+.interiorBrancoLogoEscudo {
+  position: relative;
+  z-index: 11;
+  width: 86%;
+  height: 86%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 12px rgba(148, 212, 128, 0.16);
+}
+
+.imagemLogoCentroEscudo {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.iniciaisLogoCentroEscudo {
+  font-size: 3.5vh;
+  color: var(--textoEscuro);
+  -webkit-text-fill-color: var(--textoEscuro);
+  -webkit-text-stroke: 1px var(--textoEscuro);
+}
+
+.areaTextoBaseEscudo {
+  align-self: start;
+  margin-top: 3vh;
+  z-index: 30;
+}
+
+.blocoTituloInferior {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65vh;
+  will-change: transform, opacity;
+}
+
+.rotuloVoceSeJuntou {
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  color: var(--verde);
+  -webkit-text-fill-color: var(--verde);
+  -webkit-text-stroke: 0.65px var(--verde);
+  text-shadow: 0 0 20px rgba(255, 255, 255, 1);
+}
+
+.nomeInstituicaoBaseEscudo {
+  font-size: 5.6vh;
+  line-height: 1.12;
+  color: var(--textoEscuro);
+  -webkit-text-fill-color: var(--textoEscuro);
+  -webkit-text-stroke: 0.95px var(--textoEscuro);
+  margin: 0;
+  text-shadow:
+    0 0 28px rgba(255, 255, 255, 1),
+    0 0 12px rgba(255, 255, 255, 0.98);
+}
+
+.linhaLocalOrnamental {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 0.25vh;
+}
+
+.tracoOrnamentalBase {
+  width: 36px;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--textoEscuro),
+    transparent
+  );
+  opacity: 0.55;
+}
+
+.localInstituicaoBaseEscudo {
+  font-size: 1.25rem;
+  color: var(--textoEscuro);
+  -webkit-text-fill-color: var(--textoEscuro);
+  -webkit-text-stroke: 0.55px var(--textoEscuro);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 1);
+}
+
+@media (max-width: 960px) {
+  .tituloBemVindoTopo,
+  .nomeInstituicaoBaseEscudo {
+    font-size: 4.2vh;
+  }
+
+  .assinaturaVerticalLateral {
+    display: none;
+  }
+}

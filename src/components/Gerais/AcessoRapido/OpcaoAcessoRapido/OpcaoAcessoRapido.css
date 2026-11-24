@@ -1,0 +1,39 @@
+.containerOpcao {
+    position: absolute;
+    bottom: 1rem; /* Ponto de origem próximo ao botão */
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    z-index: 45;
+}
+
+.nomeOpcaoFlutuante {
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
+    /* A classe 'liquid' que você já possui vai cuidar do fundo, blur e sombras aqui */
+}
+
+.iconeOpcaoAcessoRapido {
+    background: var(--cor-tema); /* Usa a cor dinâmica mantendo o estilo liquid */
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.containerOpcao:hover .iconeOpcaoAcessoRapido {
+    transform: scale(1.1); /* Um pequeno zoom no hover sempre vai bem */
+}
+
+.iconeOpcaoAcessoRapido img {
+    width: 1.8rem;
+    object-fit: contain;
+}

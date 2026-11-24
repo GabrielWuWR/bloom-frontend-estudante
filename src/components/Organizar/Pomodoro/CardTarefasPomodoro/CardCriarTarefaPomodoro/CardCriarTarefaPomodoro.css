@@ -1,0 +1,94 @@
+.cardCriarTarefaPomodoro {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.2rem 0.3rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.headerCriarTarefa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-shrink: 0;
+}
+
+.esquerdaHeaderCriar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.btnVoltarCriar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  outline: none;
+}
+
+.textosHeaderCriar h3 {
+  font-size: 1.5rem;
+  line-height: 1.05;
+  color: var(--textoEscuro, #1a2e20);
+  -webkit-text-stroke: 1.1px var(--textoEscuro, #1a2e20);
+  margin: 0;
+}
+
+.textosHeaderCriar p {
+  font-size: 1rem;
+  line-height: 1.1;
+  color: var(--cinza, #556257);
+  -webkit-text-stroke: 0.45px var(--cinza, #556257);
+  margin: 0;
+}
+
+.btnSalvarNovaTarefa {
+  height: 2.95rem;
+  min-width: 9.2rem;
+  padding: 0 2.2rem;
+  border-radius: 14px !important;
+  border: none;
+  font-size: 1.18rem;
+  color: var(--branco, #ffffff);
+  -webkit-text-stroke: 0.85px var(--branco, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+
+.btnSalvarNovaTarefa:disabled {
+  filter: grayscale(100%) opacity(0.6);
+  cursor: not-allowed;
+}
+
+.btnSalvarNovaTarefa:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.listaInputsCriacao {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.inputTextoTarefa .iconeInputNumero svg {
+  stroke: #2c3f31;
+  color: #2c3f31;
+}
+.inputCiclosTarefa .iconeInputNumero svg {
+  stroke: #2d7051;
+  color: #2d7051;
+}

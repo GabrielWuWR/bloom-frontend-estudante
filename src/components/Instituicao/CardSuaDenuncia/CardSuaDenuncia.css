@@ -1,0 +1,168 @@
+.cardSuaDenuncia {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 22px !important;
+    text-align: left;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.topoCardSuaDenuncia {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+.pillStatusSuaDenuncia {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.26rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.pillStatusSuaDenuncia--andamento {
+    background: rgba(226, 168, 52, 0.16);
+    border: 1px solid rgba(204, 144, 28, 0.32);
+    color: #7a520b;
+    -webkit-text-stroke: 0.45px #7a520b;
+}
+
+.pillStatusSuaDenuncia--concluida {
+    background: rgba(58, 157, 108, 0.14);
+    border: 1px solid rgba(58, 157, 108, 0.32);
+    color: #216643;
+    -webkit-text-stroke: 0.45px #216643;
+}
+
+.pontoStatusSuaDenuncia {
+    width: 0.44rem;
+    height: 0.44rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.pillStatusSuaDenuncia--andamento .pontoStatusSuaDenuncia {
+    background: #d48d17;
+}
+
+.pillStatusSuaDenuncia--concluida .pontoStatusSuaDenuncia {
+    background: #2f8f5b;
+}
+
+.dataCardSuaDenuncia {
+    font-size: 0.82rem;
+    color: var(--cinza);
+    -webkit-text-stroke: 0.4px var(--cinza);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.corpoCardSuaDenuncia {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.iconeCasoSuaDenuncia {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.iconeCasoSuaDenuncia.andamento {
+    color: var(--textoEscuro);
+}
+
+.iconeCasoSuaDenuncia.concluida {
+    color: #2f8f5b;
+}
+
+.textosCasoSuaDenuncia {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+}
+
+.tituloCardSuaDenuncia {
+    font-size: 1.08rem;
+    line-height: 1.2;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 0.85px var(--textoEscuro);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.subtituloCardSuaDenuncia {
+    font-size: 0.82rem;
+    line-height: 1.2;
+    color: var(--verde);
+    -webkit-text-stroke: 0.4px var(--verde);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.botaoSetaSuaDenuncia {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--textoEscuro);
+    flex-shrink: 0;
+}
+
+.rodapeCardSuaDenuncia {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.52);
+}
+
+.badgeMensagensSuaDenuncia {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: 0.82rem;
+    line-height: 1.1;
+    color: var(--cinza);
+    -webkit-text-stroke: 0.4px var(--cinza);
+    font-variant-numeric: tabular-nums;
+}
+
+.badgeMensagensSuaDenuncia.ativo {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px !important;
+    color: var(--branco);
+    -webkit-text-stroke: 0.5px var(--branco);
+}
+
+.labelChatSuaDenuncia {
+    font-size: 0.82rem;
+    color: var(--verde);
+    -webkit-text-stroke: 0.5px var(--verde);
+    white-space: nowrap;
+}
