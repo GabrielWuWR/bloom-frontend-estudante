@@ -17,7 +17,7 @@ const dicionarioHumor = {
   sobrecarregado: { titulo: "Sobrecarregado", icone: iconeSobrecarregado },
 };
 
-function CardHistoricoAulas({ itemHistorico }) {
+function CardHistoricoAulas({ itemHistorico, aoAbrir, selecionado }) {
   if (!itemHistorico) return null;
 
   const dadosHumor =
@@ -26,7 +26,19 @@ function CardHistoricoAulas({ itemHistorico }) {
     itemHistorico.titulo || itemHistorico.materia || dadosHumor.titulo;
 
   return (
-    <div className="containerItemHistoricoDiario liquid">
+    <div
+      className="containerItemHistoricoDiario liquid"
+      onClick={aoAbrir}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") aoAbrir?.();
+      }}
+      role={aoAbrir ? "button" : undefined}
+      tabIndex={aoAbrir ? 0 : undefined}
+      style={{
+        cursor: aoAbrir ? "pointer" : undefined,
+        outline: selecionado ? "2px solid #52b788" : undefined,
+      }}
+    >
       <div className="wrapperIconeHumor liquid">
         <img
           src={dadosHumor.icone}

@@ -13,10 +13,10 @@ function AcessoRapido() {
   const alternarMenu = () => setMenuAberto(!menuAberto);
 
   const AcessoRapidoOpcoes = [
-    { id: "pomodoro", nome: "Pomodoro", cor: "#CBE5BD", icone: iconePomodoro, vaiPara: "/pomodoro" },
-    { id: "musicas", nome: "Músicas", cor: "#FBE0BC", icone: iconeMusicas, vaiPara: "/musicas" },
-    { id: "diario", nome: "Diário", cor: "#C4DDF4", icone: iconeDiario, vaiPara: "/diario" },
-    { id: "ideias", nome: "Ideias", cor: "#F1DFF1", icone: iconeIdeias, vaiPara: "/diario" },
+    { id: "pomodoro", nome: "Pomodoro", cor: "#CBE5BD", icone: iconePomodoro, vaiPara: "/estudar/pomodoro" },
+    { id: "musicas", nome: "Músicas", cor: "#FBE0BC", icone: iconeMusicas, vaiPara: "/estudar/musicas" },
+    { id: "diario", nome: "Diário", cor: "#C4DDF4", icone: iconeDiario, vaiPara: "/organizar/registroDiario" },
+    { id: "ideias", nome: "Ideias", cor: "#F1DFF1", icone: iconeIdeias, vaiPara: "/organizar/anotacoes" },
   ];
 
   return (

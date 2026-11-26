@@ -1,4 +1,3 @@
-/** Letras usadas no lugar de fotos ausentes, sem gravar uma imagem fictícia. */
 export function iniciaisDoUsuario(usuario) {
   const nome = String(usuario?.nome || usuario?.apelido || usuario?.name || '').trim();
   const palavras = nome.split(/\s+/).filter(Boolean);

@@ -13,6 +13,21 @@ import Input from "../../Gerais/Input/Input.jsx";
 
 const SKELETON_REDES = [1, 2, 3, 4];
 
+const IMAGEM_FALLBACK =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d7e4d0"/>
+          <stop offset="100%" stop-color="#a8c29e"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="260" fill="url(#g)"/>
+      <path d="M160 88c-16.5 0-30 13.5-30 30 0 21 30 50 30 50s30-29 30-50c0-16.5-13.5-30-30-30zm0 41c-6.1 0-11-4.9-11-11s4.9-11 11-11 11 4.9 11 11-4.9 11-11 11z" fill="#333e29" fill-opacity="0.65"/>
+    </svg>`
+  );
+
 function semAcento(texto = "") {
     return texto
         .normalize("NFD")
@@ -100,13 +115,21 @@ function CardEncontreRedesdeApoio({
                                 <button
                                     type="button"
                                     className="organizacao-botao"
+                                    aria-pressed={selecionada}
                                     onClick={() => onAbrirOrganizacao?.(organizacao)}
                                 >
-                                    <img
-                                        src={organizacao.imagem}
-                                        alt={organizacao.nome}
-                                        className="organizacao-imagem"
-                                    />
+                                    <span className="organizacao-imagem-wrap">
+                                        <img
+                                            src={organizacao.imagem || IMAGEM_FALLBACK}
+                                            alt={organizacao.nome}
+                                            className="organizacao-imagem"
+                                            loading="lazy"
+                                            onError={(e) => {
+                                                e.currentTarget.onerror = null;
+                                                e.currentTarget.src = IMAGEM_FALLBACK;
+                                            }}
+                                        />
+                                    </span>
 
                                     <span className="organizacao-textos">
                                         <span className="organizacao-nome">

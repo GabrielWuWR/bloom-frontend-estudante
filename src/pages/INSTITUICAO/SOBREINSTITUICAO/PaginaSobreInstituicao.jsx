@@ -11,7 +11,6 @@ import CardAulasInstituicaoComp from "../../../components/Instituicao/CardAulasI
 
 import {
   obterInstituicaoId,
-  pesquisarMinhasInstituicoes,
   obterNoticiasInstituicao,
   obterParticipacaoInstituicao,
   obterAulasInstituicao,
@@ -50,17 +49,8 @@ function Pagina_SobreInstituicao() {
         const idAlvo = id ?? instituicaoEstado?.id ?? 1;
 
         let dadosInst = instituicaoEstado;
-        if (!dadosInst || Number(dadosInst.id) !== Number(idAlvo)) {
+        if (dadosInst?.integrado || !dadosInst || Number(dadosInst.id) !== Number(idAlvo)) {
           dadosInst = await obterInstituicaoId(idAlvo);
-        }
-
-        if (!dadosInst) {
-          const lista = await pesquisarMinhasInstituicoes("");
-          if (Array.isArray(lista) && lista.length > 0) {
-            dadosInst =
-              lista.find((item) => Number(item.id) === Number(idAlvo)) ||
-              lista[0];
-          }
         }
 
         const [dadosParticipacao, listaAulas, listaNoticias] =
@@ -95,8 +85,8 @@ function Pagina_SobreInstituicao() {
     }
 
     carregarDadosPagina();
-
-    return () => {
+    const timer=setInterval(async()=>{try{const alvo=id??instituicaoEstado?.id;if(!alvo)return;const [inst,aulas,news]=await Promise.all([obterInstituicaoId(alvo),obterAulasInstituicao(alvo),obterNoticiasInstituicao(alvo)]);if(ativo){setInstituicaoDados(inst);setAulas(aulas||[]);setNoticias(news||[]);}}catch{}},5000);
+    return () => {clearInterval(timer);
       ativo = false;
     };
   }, [id, instituicaoEstado]);

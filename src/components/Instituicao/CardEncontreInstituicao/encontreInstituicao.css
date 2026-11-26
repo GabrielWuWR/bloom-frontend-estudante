@@ -117,6 +117,13 @@
     margin: 0;
 }
 
+.encontre-aviso-juntar {
+    font-size: 1rem;
+    color: var(--textoEscuro);
+    -webkit-text-stroke: 0.6px var(--textoEscuro);
+    margin-right: auto;
+}
+
 .containerResultadoEncontre {
     flex: 1;
     display: flex;
@@ -284,7 +291,10 @@
 
 .encontre-resultado-acoes {
     display: flex;
+    align-items: center;
     justify-content: flex-end;
+    gap: 1.6vh;
+    flex-wrap: wrap;
 }
 
 .pontoRespiracaoBusca {

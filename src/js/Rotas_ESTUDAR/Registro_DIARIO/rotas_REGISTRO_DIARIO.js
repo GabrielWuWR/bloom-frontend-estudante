@@ -1,6 +1,5 @@
 import { ler, gravar, alterar, novoIdNumerico } from '../../_cache/storage.js';
 
-// Dados de demonstração utilizados somente na primeira abertura de cada perfil.
 export const historicoExemplo = [
   {
     id: 1,
@@ -42,13 +41,6 @@ export const historicoExemplo = [
     conteudo:
       "Domingo costuma ser um dia mais calmo, mas hoje decidi me desafiar na cozinha. Tentei fazer aquela receita complexa de massa fresca do zero que vi na internet semana passada. O resultado final ficou até surpreendentemente bom, com direito a molho rústico de tomate fresco e manjericão, embora eu tenha sujado absolutamente todas as panelas da pia e quase incendiado o pano de prato por distração. Depois passei o resto da noite deitado no sofá maratonando aquela série policial.",
     humor: "bem"
-  },
-  {
-    id: 6,
-    data: "2026-07-01",
-    conteudo: "MISANTROPIA",
-    foto: "https://st4.depositphotos.com/1268628/25712/i/1600/depositphotos_257129052-stock-photo-creepy-monster-in-abandoned-sewer.jpg",
-    humor: "sobrecarregado"
   }
 ];
 

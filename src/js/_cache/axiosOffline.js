@@ -1,7 +1,4 @@
-/**
- * Compatibilidade com as rotas legadas. Nunca acessa os hosts fictícios.
- * Só as duas rotas públicas de mapas são consultadas pela rede, via fetch.
- */
+
 function solicitar(metodo, url, corpo, opcoes = {}) {
   if (/^https?:\/\/(rota\.com|sua-api\.com)(\/|$)/i.test(url)) {
     return Promise.reject(new Error('API de desenvolvimento desativada: usando o banco local.'));

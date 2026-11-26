@@ -65,7 +65,7 @@
     flex-direction: column;
     gap: 1.5vh;
     margin: 0;
-    padding: 0.2vh 0.4vh 0.4vh 0;
+    padding: 0.3vh 0.4vh 0.6vh 0.2vh;
     list-style: none;
     scrollbar-width: none;
 }
@@ -77,12 +77,15 @@
 .organizacao-item {
     border-radius: 2.6vh !important;
     flex-shrink: 0;
+    transition:
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.24s ease;
 }
 
 .organizacao-item--ativa {
     box-shadow:
-        inset 0 0 0 1.5px rgba(51, 62, 41, 0.32),
-        0 8px 18px -6px rgba(15, 32, 18, 0.14);
+        inset 0 0 0 1.8px rgba(51, 62, 41, 0.38),
+        0 10px 22px -8px rgba(15, 32, 18, 0.18);
 }
 
 .organizacao-botao {
@@ -97,13 +100,22 @@
     text-align: left;
 }
 
-.organizacao-imagem {
+.organizacao-imagem-wrap {
     width: 7.4rem;
     height: 6.2rem;
     flex-shrink: 0;
     border-radius: 2vh;
+    overflow: hidden;
+    background: rgba(51, 62, 41, 0.1);
+    display: block;
+}
+
+.organizacao-imagem {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .organizacao-textos {
@@ -159,6 +171,7 @@
     height: 0.9rem;
     object-fit: contain;
     flex-shrink: 0;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .redes-skeleton-card {

@@ -142,6 +142,8 @@ function AcompanharDenuncia() {
     return cancelarEscuta;
   }, [carregando, denuncia?.id, instituicaoId, denunciaId]);
 
+  useEffect(()=>{if(carregando||!denuncia?.id)return;let ativo=true;const timer=setInterval(async()=>{try{const atual=await obterDetalhesDenuncia(instituicaoId,denunciaId);if(ativo&&atual){setDenuncia(atual);setMensagens(atual.mensagens||[]);await marcarMensagensDenunciaComoLidas(instituicaoId,denunciaId);}}catch{}},4000);return()=>{ativo=false;clearInterval(timer);};},[carregando,denuncia?.id,instituicaoId,denunciaId]);
+
   useEffect(() => {
     const medirRelato = () => {
       const el = relatoTextoRef.current;

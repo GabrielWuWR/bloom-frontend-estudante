@@ -1,11 +1,5 @@
-/**
- * Banco local temporário (sem API): um armazenamento por recurso e usuário.
- * Dados ficam no localStorage da origem deste navegador, não em servidor.
- * Lê sempre do armazenamento para sincronizar abas e módulos importados.
- */
 const PREFIXO = 'appEstudos:offline:v1:';
 const memoriaSSR = new Map();
-/** O perfil de demonstração é o único que recebe conteúdo ilustrativo legado. */
 export const ID_CONTA_DEMONSTRACAO = '1';
 const RECURSOS_CATALOGO = new Set(['musicas']);
 const RECURSOS_CONFIGURACAO = new Set(['pomodoroEstado', 'pomodoroConfig']);
@@ -16,7 +10,6 @@ export function idContaAtual() {
 }
 export function ehContaDemonstracao() { return idContaAtual() === ID_CONTA_DEMONSTRACAO; }
 
-/** Evita que arrays e objetos ilustrativos sejam replicados em toda conta nova. */
 function padraoDaConta(recurso, padrao) {
   if (ehContaDemonstracao() || RECURSOS_CONFIGURACAO.has(recurso)) return padrao;
   if (RECURSOS_CATALOGO.has(recurso) && Array.isArray(padrao)) {
@@ -27,11 +20,6 @@ function padraoDaConta(recurso, padrao) {
   return padrao;
 }
 
-/**
- * Migração não destrutiva: registros globais/visitante da versão antiga não são
- * repassados a contas novas. São atribuídos exclusivamente ao perfil de demonstração,
- * sem sobrescrever dados que esse perfil já possua.
- */
 export function migrarDadosLegadosParaDemo() {
   const s = armazenamento();
   if (!s) return;
@@ -44,15 +32,13 @@ export function migrarDadosLegadosParaDemo() {
       if (!['usuarios', 'sessao', 'recuperacao'].includes(recurso)) entradas.push([recurso, s.getItem(chave), chave.includes('usuario:visitante:') ? 'visitante' : 'publico']);
     }
   }
-  // Preferir o valor previamente usado como visitante (se existia); não apagá-lo.
   entradas.sort((a, b) => Number(b[2] === 'visitante') - Number(a[2] === 'visitante')); 
   for (const [recurso, conteudo] of entradas) {
     if (conteudo == null || s.getItem(destino + recurso) != null) continue;
-    try { JSON.parse(conteudo); s.setItem(destino + recurso, conteudo); } catch { /* não importar registros corrompidos */ }
+    try { JSON.parse(conteudo); s.setItem(destino + recurso, conteudo); } catch {  }
   }
 }
 
-/** Compatibilidade com sessões criadas pelo frontend antes da unificação. */
 export function restaurarSessaoLegada() {
   const s = armazenamento();
   if (!s || ler('sessao', null, false)) return;
@@ -62,7 +48,7 @@ export function restaurarSessaoLegada() {
       const { senha, senhaHash, salt, token, ...limpo } = antigo;
       gravar('sessao', limpo, false);
     }
-  } catch { /* dados anteriores inválidos */ }
+  } catch {  }
 }
 
 
@@ -82,7 +68,9 @@ function armazenamento() {
 function chaveRecurso(recurso, privado = true) {
   if (!/^[a-zA-Z0-9_-]+$/.test(recurso)) throw new Error('Nome de recurso inválido.');
   let escopo = 'publico';
-  if (privado) {
+  if (privado === 'turma') {
+    escopo = 'turma';
+  } else if (privado) {
     const sessao = ler('sessao', null, false);
     escopo = `usuario:${String(sessao?.id ?? 'visitante').replace(/[^\w-]/g, '_')}`;
   }
@@ -98,7 +86,7 @@ export function ler(recurso, padrao = null, privado = true) {
     catch (erro) { throw new Error(`Dados locais de "${recurso}" corrompidos. Exporte um backup antes de limpar.`, { cause: erro }); }
   }
   if (padrao === undefined) return undefined;
-  const inicial = privado ? padraoDaConta(recurso, padrao) : padrao;
+  const inicial = privado === true ? padraoDaConta(recurso, padrao) : padrao;
   gravar(recurso, inicial, privado);
   return JSON.parse(JSON.stringify(inicial));
 }
@@ -132,7 +120,6 @@ export function proximoId() {
   return `${Date.now()}-${Math.floor(Math.random() * 1e9)}`;
 }
 
-/** Um backup exporta exclusivamente os dados da conta conectada. */
 export function exportarBackupLocal() {
   const id = idContaAtual();
   if (!id) throw new Error('Entre em uma conta para exportar os dados.');
@@ -168,8 +155,6 @@ export function importarBackupLocal(texto, substituir = false) {
       itens.push([prefixoConta + recurso, valor]);
     }
   } else if (backup.versao === 1) {
-    // Backups anteriores podiam conter todas as contas. Importar apenas a conta
-    // atual; nunca restaurar sessão/usuários de terceiros.
     for (const [chave, valor] of Object.entries(backup.dados)) {
       if (typeof valor !== 'string' || !chave.startsWith(PREFIXO)) throw new Error('Chave inválida no backup legado.');
       JSON.parse(valor);
@@ -203,7 +188,6 @@ export function novoIdNumerico() {
   return ultimoId;
 }
 
-/** Só atualiza o storage e notifica as telas se os dados realmente mudaram. */
 export function gravarSeMudou(recurso, dados, privado = true) {
   const antigo = ler(recurso, null, privado);
   if (JSON.stringify(antigo) === JSON.stringify(dados)) return false;
@@ -211,7 +195,6 @@ export function gravarSeMudou(recurso, dados, privado = true) {
   return true;
 }
 
-/** Notificações para componentes que desejarem atualizar a tela ao mudar o cache. */
 export function escutarDadosOffline(callback) {
   if (typeof window === 'undefined') return () => {};
   const local = evento => callback(evento.detail?.recurso ?? '*');
@@ -224,4 +207,70 @@ export function escutarDadosOffline(callback) {
     window.removeEventListener('dadosOfflineAtualizados', local);
     window.removeEventListener('storage', outraAba);
   };
+}
+
+export function resetConta({ turmas = false, confirmar = false } = {}) {
+  if (typeof window === 'undefined') return;
+  if (confirmar && !window.confirm('Resetar a conta de demonstração e voltar para o login?')) return;
+
+  const s = armazenamento();
+  if (!s) return;
+
+  const sis = new Set(['usuarios', 'sessao', 'recuperacao']);
+  const prefixoDemo = `${PREFIXO}usuario:${ID_CONTA_DEMONSTRACAO}:`;
+  const prefixoVisitante = `${PREFIXO}usuario:visitante:`;
+  const prefixoPublico = `${PREFIXO}publico:`;
+  const prefixoTurma = `${PREFIXO}turma:`;
+
+  Object.keys(s).forEach((k) => {
+    if (
+      k.startsWith(prefixoDemo) ||
+      k.startsWith(prefixoVisitante) ||
+      (turmas && k.startsWith(prefixoTurma)) ||
+      (k.startsWith(prefixoPublico) && !sis.has(k.slice(prefixoPublico.length)))
+    ) {
+      s.removeItem(k);
+    }
+  });
+  s.removeItem('usuarioBloom');
+  encerrarSessaoLocal();
+  window.location.assign('/login');
+}
+
+if (typeof window !== 'undefined') {
+  window.resetConta = resetConta;
+
+  if (!window.__atalhoResetContaRegistrado) {
+    window.__atalhoResetContaRegistrado = true;
+    const teclasPressionadas = new Set();
+
+    const estaDigitando = (alvo) => {
+      if (!(alvo instanceof HTMLElement)) return false;
+      return (
+        alvo.isContentEditable ||
+        Boolean(alvo.closest('[contenteditable="true"]')) ||
+        ['INPUT', 'TEXTAREA', 'SELECT'].includes(alvo.tagName)
+      );
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (estaDigitando(e.target)) return;
+      const tecla = e.key.toLowerCase();
+      teclasPressionadas.add(tecla);
+
+      if (teclasPressionadas.has('0') && teclasPressionadas.has('p')) {
+        e.preventDefault();
+        teclasPressionadas.clear();
+        resetConta({ confirmar: true });
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      teclasPressionadas.delete(e.key.toLowerCase());
+    });
+
+    window.addEventListener('blur', () => {
+      teclasPressionadas.clear();
+    });
+  }
 }

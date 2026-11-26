@@ -67,7 +67,7 @@ function verificarSeEhMeuComentario(comentario, usuarioLogado) {
   return false;
 }
 
-function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp }) {
+function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permitirComentarios = true, permitirPerguntas = true }) {
   const [abaAtiva, setAbaAtiva] = useState("comentarios");
   const [ordenacao, setOrdenacao] = useState("recentes");
   const [menuOrdemAberto, setMenuOrdemAberto] = useState(false);
@@ -153,11 +153,13 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp }) {
     }
 
     carregarComentarios();
-    return () => {
+    const timer=setInterval(async()=>{try{const lista=await obterComentariosNoticia(noticiaId);if(ativo)setComentarios(lista||[]);}catch{}},4000);
+    return () => {clearInterval(timer);
       ativo = false;
     };
   }, [noticiaId]);
 
+  useEffect(()=>{if(abaAtiva==='comentarios'&&!permitirComentarios&&permitirPerguntas)setAbaAtiva('perguntas');if(abaAtiva==='perguntas'&&!permitirPerguntas&&permitirComentarios)setAbaAtiva('comentarios');},[abaAtiva,permitirComentarios,permitirPerguntas]);
   const comentariosOrdenados = useMemo(() => {
     return [...comentarios].sort((a, b) => {
       if (ordenacao === "curtidos") {
@@ -310,6 +312,7 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp }) {
                 type="button"
                 role="tab"
                 aria-selected={ativa}
+                disabled={aba.id === "comentarios" ? !permitirComentarios : !permitirPerguntas}
                 className={`botaoAbaComentarios ${ativa ? "ativa" : ""}`}
                 onClick={() => {
                   setAbaAtiva(aba.id);
@@ -355,7 +358,7 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp }) {
             transition={{ duration: 0.24, ease: CURVA_SUAVE }}
             className="conteudoAbaComentarios"
           >
-            <form
+            {permitirComentarios ? <form
               ref={formularioRef}
               className="formularioComentarioNoticia"
               onSubmit={handlePublicar}
@@ -448,7 +451,7 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp }) {
                   </span>
                 </button>
               </div>
-            </form>
+            </form> : <p>Comentários desativados pela instituição.</p>}
 
             <div className="cabecalhoListaComentarios">
               <div className="grupoTituloComentarios">
@@ -624,6 +627,7 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp }) {
             <CardPerguntasNoticia
               noticiaId={noticiaId}
               usuarioLogado={usuarioLogado}
+              permitirPerguntas={permitirPerguntas}
             />
           </motion.div>
         )}

@@ -10,12 +10,16 @@ import ReiniciarIcone from "../../../img/icones/repetirIcone.svg";
 import Icone from "../../../components/Gerais/Icone/Icone.jsx";
 
 import {
+  obterInstituicaoId,
   obterGradeAulasInstituicao,
   obterAvaliacoesAulasInstituicao,
 } from "../../../js/Rotas_INSTITUICAO/Rotas_INSTITUICAO.js";
+import { escutarDadosOffline } from "../../../js/_cache/storage.js";
 
 const obterRotuloData = (dataString) => {
+  if (!dataString) return "Hoje";
   const dataRegistro = new Date(dataString + "T00:00:00");
+  if (isNaN(dataRegistro.getTime())) return "Hoje";
   const hoje = new Date();
 
   hoje.setHours(0, 0, 0, 0);
@@ -41,29 +45,62 @@ function Pagina_Minhas_Aulas() {
   const { id } = useParams();
   const location = useLocation();
 
-  const instituicaoId = id ?? location.state?.instituicao?.id ?? 1;
+  const instituicaoState = location.state?.instituicao || null;
+  const idBruto =
+    id ?? instituicaoState?.id ?? location.state?.instituicaoId ?? 1;
+  const instituicaoId = Number.isFinite(Number(idBruto)) ? Number(idBruto) : 1;
 
+  const [instituicao, setInstituicao] = useState(
+    instituicaoState?.foto && Number(instituicaoState?.id) === instituicaoId
+      ? instituicaoState
+      : null,
+  );
   const [gradeAulas, setGradeAulas] = useState(null);
   const [avaliacoes, setAvaliacoes] = useState([]);
   const [carregandoAulas, setCarregandoAulas] = useState(true);
   const [carregandoHistorico, setCarregandoHistorico] = useState(true);
 
   useEffect(() => {
+    sessionStorage.setItem("instituicaoAtualId", String(instituicaoId));
+  }, [instituicaoId]);
+
+  useEffect(() => {
     let ativo = true;
 
-    async function carregarDados() {
-      setCarregandoAulas(true);
-      setCarregandoHistorico(true);
+    async function carregarDados(silencioso = false) {
+      if (!silencioso) {
+        setAvaliacoes([]);
+        setCarregandoAulas(true);
+        setCarregandoHistorico(true);
+      }
 
       try {
-        const [dadosGrade, dadosAvaliacoes] = await Promise.all([
+        const precisaBuscarInst =
+          instituicaoState?.integrado ||
+          !instituicaoState ||
+          Number(instituicaoState.id) !== instituicaoId ||
+          !instituicaoState.foto ||
+          !instituicaoState.nome;
+
+        const [dadosInst, dadosGrade, dadosAvaliacoes] = await Promise.all([
+          precisaBuscarInst
+            ? obterInstituicaoId(instituicaoId)
+            : Promise.resolve(instituicaoState),
           obterGradeAulasInstituicao(instituicaoId),
           obterAvaliacoesAulasInstituicao(instituicaoId),
         ]);
 
         if (ativo) {
+          setInstituicao(dadosInst || null);
           setGradeAulas(dadosGrade || {});
-          setAvaliacoes(Array.isArray(dadosAvaliacoes) ? dadosAvaliacoes : []);
+          const listaFiltrada = (
+            Array.isArray(dadosAvaliacoes) ? dadosAvaliacoes : []
+          ).filter(
+            (item) =>
+              item.instituicaoId == null ||
+              Number(item.instituicaoId) === instituicaoId,
+          );
+          setAvaliacoes(listaFiltrada);
         }
       } catch {
         if (ativo) {
@@ -71,7 +108,7 @@ function Pagina_Minhas_Aulas() {
           setAvaliacoes([]);
         }
       } finally {
-        if (ativo) {
+        if (ativo && !silencioso) {
           setCarregandoAulas(false);
           setCarregandoHistorico(false);
         }
@@ -80,16 +117,58 @@ function Pagina_Minhas_Aulas() {
 
     carregarDados();
 
+    const timer=setInterval(()=>carregarDados(true),5000);
+    const pararEscuta = escutarDadosOffline((recurso) => {
+      if (recurso === "avaliacoesInstituicoes" || recurso === "*") {
+        carregarDados(true);
+      }
+    });
+
     return () => {
       ativo = false;
+      clearInterval(timer);
+      pararEscuta?.();
     };
-  }, [instituicaoId]);
+  }, [instituicaoId, instituicaoState]);
 
-  const historicoOrdenado = [...avaliacoes].sort((a, b) => {
-    const dataA = new Date(`${a.data}T${a.hora || "00:00"}`);
-    const dataB = new Date(`${b.data}T${b.hora || "00:00"}`);
-    return dataB - dataA;
-  });
+  const abrirEdicaoAvaliacao = (item) => {
+    const todasAulasGrade = gradeAulas ? Object.values(gradeAulas).flat() : [];
+    const aulaCorrespondente = todasAulasGrade.find(
+      (aula) =>
+        (item.aulaId != null && String(aula.id) === String(item.aulaId)) ||
+        aula.nome === item.titulo,
+    );
+
+    const query = new URLSearchParams({
+      instituicao: String(instituicaoId),
+      registro: String(item.id),
+    }).toString();
+
+    navigate(`/instituicao/avaliacaoAula?${query}`, {
+      state: {
+        instituicao: instituicao || { id: instituicaoId },
+        instituicaoId,
+        aula: aulaCorrespondente
+          ? {
+              ...aulaCorrespondente,
+              instituicaoId,
+            }
+          : {
+              id: item.aulaId ?? null,
+              instituicaoId,
+              nome: item.titulo || item.materia,
+              sigla: item.sigla || "",
+              curso: item.curso || "",
+            },
+      },
+    });
+  };
+
+  const historicoOrdenado = [...avaliacoes].sort((a, b) =>
+    `${b.data || ""}T${b.hora || "00:00"}`.localeCompare(
+      `${a.data || ""}T${a.hora || "00:00"}`,
+    ),
+  );
 
   let ultimoRotuloMostrado = null;
 
@@ -104,6 +183,8 @@ function Pagina_Minhas_Aulas() {
           <CardMinhasAulas
             gradeAulas={gradeAulas}
             carregando={carregandoAulas}
+            instituicao={instituicao}
+            instituicaoId={instituicaoId}
           />
         </div>
 
@@ -172,7 +253,10 @@ function Pagina_Minhas_Aulas() {
 
                       <div className="itemTimeline">
                         <div className="pontoTimeline liquid containerVerde" />
-                        <CardHistoricoAulas itemHistorico={item} />
+                        <CardHistoricoAulas
+                          itemHistorico={item}
+                          aoAbrir={() => abrirEdicaoAvaliacao(item)}
+                        />
                       </div>
                     </React.Fragment>
                   );

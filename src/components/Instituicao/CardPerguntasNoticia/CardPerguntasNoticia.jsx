@@ -83,7 +83,7 @@ function CheckAnimadoAnonimo({ ativo }) {
   );
 }
 
-function CardPerguntasNoticia({ noticiaId, usuarioLogado = null }) {
+function CardPerguntasNoticia({ noticiaId, usuarioLogado = null, permitirPerguntas = true }) {
   const [perguntas, setPerguntas] = useState([]);
   const [carregando, setCarregando] = useState(true);
 
@@ -120,13 +120,15 @@ function CardPerguntasNoticia({ noticiaId, usuarioLogado = null }) {
     }
 
     carregarPerguntas();
-    return () => {
+    const timer=setInterval(async()=>{try{const lista=await obterPerguntasNoticia(noticiaId);if(ativo)setPerguntas(lista||[]);}catch{}},4000);
+    return () => {clearInterval(timer);
       ativo = false;
     };
   }, [noticiaId]);
 
   const handleEnviarPergunta = async (e) => {
   e.preventDefault();
+  if(!permitirPerguntas)return;
   const textoLimpo = textoPergunta.trim();
 
   if (!textoLimpo) {
@@ -300,7 +302,7 @@ function CardPerguntasNoticia({ noticiaId, usuarioLogado = null }) {
             <button
               type="submit"
               className="botaoEnviarPergunta containerVerde"
-              disabled={enviando}
+              disabled={enviando || !permitirPerguntas}
             >
               <img
                 src={enviarIcone}
@@ -308,7 +310,7 @@ function CardPerguntasNoticia({ noticiaId, usuarioLogado = null }) {
                 className="iconeBotaoEnviarPergunta"
                 aria-hidden="true"
               />
-              <span>{enviando ? "Enviando..." : "Enviar"}</span>
+              <span>{!permitirPerguntas ? "Perguntas desativadas" : enviando ? "Enviando..." : "Enviar"}</span>
             </button>
           </div>
         </div>

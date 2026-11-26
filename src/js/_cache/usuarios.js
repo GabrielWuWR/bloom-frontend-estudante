@@ -1,7 +1,7 @@
 import { ler, gravar, alterar, novoIdNumerico } from './storage.js';
 
 const USUARIOS_DEMO = [
-  { id: 1, email: 'teste@gmail.com', senha: '123', apelido: 'Manoel', foto: 'https://i.pinimg.com/236x/e3/d9/4e/e3d94e2547bbdce409016f3260762577.jpg' },
+  { id: 1, email: 'gabriel@gmail.com', senha: '123', apelido: 'Gabriel', foto: 'https://i.pinimg.com/236x/e3/d9/4e/e3d94e2547bbdce409016f3260762577.jpg' },
   { id: 2, email: 'marcel@gmail.com', senha: '456', apelido: 'Marcel', foto: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVeDZYEF7Re8Dx4CcWY6KU8qXg_0_WZ5gxNnXu4BMUuiUgbRV4hBCk-U8&s=10' },
   { id: 3, email: 'leonid@gmail.com', senha: '789', apelido: 'Leonid', foto: 'https://i.pinimg.com/474x/94/0d/f7/940df75cd3996ca94ecb7df5545913ea.jpg' }
 ];

@@ -131,15 +131,10 @@ function DetalhesNoticia() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const noticiaEstado = location.state?.noticia;
-  const possuiEstadoValido =
-    noticiaEstado && Number(noticiaEstado.id) === Number(id);
-
-  const [noticia, setNoticia] = useState(
-    possuiEstadoValido ? noticiaEstado : null,
-  );
+  // O histórico de navegação pode conter um evento de uma turma já desvinculada.
+  const [noticia, setNoticia] = useState(null);
   const [instituicaoDetalhes, setInstituicaoDetalhes] = useState(null);
-  const [carregando, setCarregando] = useState(!possuiEstadoValido);
+  const [carregando, setCarregando] = useState(true);
   const [abrindoInstituicao, setAbrindoInstituicao] = useState(false);
   const [copiadoCampo, setCopiadoCampo] = useState(null);
   const [compartilhado, setCompartilhado] = useState(false);
@@ -161,19 +156,18 @@ function DetalhesNoticia() {
     let ativo = true;
 
     async function carregarDetalhes() {
-      if (!possuiEstadoValido) {
-        setCarregando(true);
-      }
+      setCarregando(true);
+      setNoticia(null);
 
       try {
         const dados = await obterNoticiaPorId(id);
         if (ativo && dados) {
           setNoticia(dados);
-        } else if (ativo && !possuiEstadoValido) {
+        } else if (ativo) {
           setNoticia(null);
         }
       } catch {
-        if (ativo && !possuiEstadoValido) {
+        if (ativo) {
           setNoticia(null);
         }
       } finally {
@@ -182,10 +176,12 @@ function DetalhesNoticia() {
     }
 
     carregarDetalhes();
+    const timer = setInterval(async()=>{try{const dados=await obterNoticiaPorId(id);if(ativo)setNoticia(dados);}catch{}},5000);
     return () => {
+      clearInterval(timer);
       ativo = false;
     };
-  }, [id, possuiEstadoValido]);
+  }, [id]);
 
   useEffect(() => {
     let ativo = true;
@@ -727,7 +723,7 @@ function DetalhesNoticia() {
 
               <div className="textosDestaqueNoticia">
                 {noticia.resumo && <h2>{noticia.resumo}</h2>}
-                {noticia.conteudoCompleto && <p>{noticia.conteudoCompleto}</p>}
+                {noticia.conteudoCompleto && <p>{new DOMParser().parseFromString(noticia.conteudoCompleto, "text/html").body.textContent}</p>}
               </div>
             </div>
 
@@ -737,6 +733,8 @@ function DetalhesNoticia() {
           <CardComentariosNoticia
             noticiaId={noticia.id}
             usuarioLogado={usuarioLogado}
+            permitirComentarios={noticia.permitirComentarios !== false}
+            permitirPerguntas={noticia.permitirPerguntas !== false}
           />
         </div>
       </div>

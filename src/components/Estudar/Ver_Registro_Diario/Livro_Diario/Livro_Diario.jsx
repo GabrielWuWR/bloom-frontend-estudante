@@ -12,6 +12,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import HTMLFlipBook from "react-pageflip";
 import fotoLivro from "../../../../img/fotoLivro.png";
 import Input from "../../../Gerais/Input/Input.jsx";
+import { escutarDadosOffline } from "../../../../js/_cache/storage.js";
 
 import {
   obterRegistrosDiario,
@@ -37,9 +38,11 @@ const PROPORCAO_TOPO_ABA = ALTURA_TOPO_ABA_BASE / ALTURA_PAGINA_TOTAL;
 const SELETOR_SOMBRAS_SUAVES = ".stf__outerShadow, .stf__innerShadow";
 
 const recortarPoligonoSombra = (poligono) => {
-  const pontos = [...poligono.matchAll(
-    /(-?(?:\d*\.)?\d+(?:e[+-]?\d+)?)px\s+(-?(?:\d*\.)?\d+(?:e[+-]?\d+)?)px/gi,
-  )].map(([, x, y]) => ({ x: Number(x), y: Number(y) }));
+  const pontos = [
+    ...poligono.matchAll(
+      /(-?(?:\d*\.)?\d+(?:e[+-]?\d+)?)px\s+(-?(?:\d*\.)?\d+(?:e[+-]?\d+)?)px/gi,
+    ),
+  ].map(([, x, y]) => ({ x: Number(x), y: Number(y) }));
   if (pontos.length !== 4) return null;
 
   const [superiorA, superiorB, inferiorB, inferiorA] = pontos;
@@ -59,7 +62,8 @@ const recortarPoligonoSombra = (poligono) => {
 const sincronizarSombrasPapel = (area) => {
   area.querySelectorAll(SELETOR_SOMBRAS_SUAVES).forEach((sombra) => {
     if (sombra.style.display === "none") return;
-    const nativo = sombra.style.getPropertyValue("clip-path") ||
+    const nativo =
+      sombra.style.getPropertyValue("clip-path") ||
       sombra.style.getPropertyValue("-webkit-clip-path");
     const recorte = recortarPoligonoSombra(nativo) || "inset(100%)";
     if (sombra.style.getPropertyValue("--recorte-sombra-papel") !== recorte) {
@@ -69,36 +73,64 @@ const sincronizarSombrasPapel = (area) => {
 };
 
 const sincronizarFacesMarcadores = (area) => {
-  const faces = [...area.querySelectorAll(
-    ".marcadorFrenteFolha[data-marcador-chave], .marcadorVersoFolha[data-marcador-chave]",
-  )].map((el) => {
-    const pagina = el.closest(".stf__item");
-    if (!pagina || getComputedStyle(pagina).display === "none") return null;
-    const estilo = pagina.style;
-    const rotacao = (estilo.transform || estilo.webkitTransform || "")
-      .match(/rotate(?:Z)?\(\s*(-?[\d.]+)(rad|deg)\s*\)/i);
-    return { el, pagina, gira: !!rotacao && Math.abs(Number(rotacao[1])) > 0.00001 };
-  }).filter(Boolean);
+  const faces = [
+    ...area.querySelectorAll(
+      ".marcadorFrenteFolha[data-marcador-chave], .marcadorVersoFolha[data-marcador-chave]",
+    ),
+  ]
+    .map((el) => {
+      const pagina = el.closest(".stf__item");
+      if (!pagina || getComputedStyle(pagina).display === "none") return null;
+      const estilo = pagina.style;
+      const rotacao = (estilo.transform || estilo.webkitTransform || "").match(
+        /rotate(?:Z)?\(\s*(-?[\d.]+)(rad|deg)\s*\)/i,
+      );
+      return {
+        el,
+        pagina,
+        gira: !!rotacao && Math.abs(Number(rotacao[1])) > 0.00001,
+      };
+    })
+    .filter(Boolean);
 
   for (const { el, pagina, gira } of faces) {
-    const movel = !gira && faces.find((f) => f.gira &&
-      f.el.dataset.marcadorChave === el.dataset.marcadorChave);
+    const movel =
+      !gira &&
+      faces.find(
+        (f) =>
+          f.gira && f.el.dataset.marcadorChave === el.dataset.marcadorChave,
+      );
     let recorte = "none";
-    if (movel && pagina.offsetWidth && pagina.offsetHeight && el.offsetWidth && el.offsetHeight) {
+    if (
+      movel &&
+      pagina.offsetWidth &&
+      pagina.offsetHeight &&
+      el.offsetWidth &&
+      el.offsetHeight
+    ) {
       const origem = movel.pagina;
       const nativo = origem.style.clipPath || origem.style.webkitClipPath || "";
-      const pontos = [...nativo.matchAll(/(-?(?:\d*\.)?\d+)(px|%)?\s+(-?(?:\d*\.)?\d+)(px|%)?/g)];
+      const pontos = [
+        ...nativo.matchAll(
+          /(-?(?:\d*\.)?\d+)(px|%)?\s+(-?(?:\d*\.)?\d+)(px|%)?/g,
+        ),
+      ];
       if (pontos.length >= 3 && origem.offsetWidth && origem.offsetHeight) {
         const largura = el.offsetWidth;
         const altura = el.offsetHeight;
         const esquerda = el.offsetLeft - largura / 2;
         const topo = el.offsetTop;
-        const mesmaFace = origem.dataset.paginaIndex === pagina.dataset.paginaIndex;
-        const poligono = pontos.map(([, x, ux, y, uy]) => {
-          const nx = ux === "%" ? Number(x) / 100 : Number(x) / origem.offsetWidth;
-          const ny = uy === "%" ? Number(y) / 100 : Number(y) / origem.offsetHeight;
-          return `${((mesmaFace ? nx : 1 - nx) * pagina.offsetWidth - esquerda).toFixed(3)},${(ny * pagina.offsetHeight - topo).toFixed(3)}`;
-        }).join(" ");
+        const mesmaFace =
+          origem.dataset.paginaIndex === pagina.dataset.paginaIndex;
+        const poligono = pontos
+          .map(([, x, ux, y, uy]) => {
+            const nx =
+              ux === "%" ? Number(x) / 100 : Number(x) / origem.offsetWidth;
+            const ny =
+              uy === "%" ? Number(y) / 100 : Number(y) / origem.offsetHeight;
+            return `${((mesmaFace ? nx : 1 - nx) * pagina.offsetWidth - esquerda).toFixed(3)},${(ny * pagina.offsetHeight - topo).toFixed(3)}`;
+          })
+          .join(" ");
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}"><rect width="100%" height="100%" fill="white"/><polygon points="${poligono}" fill="black"/></svg>`;
         recorte = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
       }
@@ -110,7 +142,9 @@ const sincronizarFacesMarcadores = (area) => {
 };
 
 const formatarData = (dataString) => {
+  if (!dataString) return "";
   const data = new Date(dataString + "T00:00:00");
+  if (isNaN(data.getTime())) return dataString;
   const dia = String(data.getDate()).padStart(2, "0");
   const mes = String(data.getMonth() + 1).padStart(2, "0");
   const ano = data.getFullYear();
@@ -118,6 +152,9 @@ const formatarData = (dataString) => {
 };
 
 const obterDiaSemana = (dataString) => {
+  if (!dataString) return "";
+  const data = new Date(dataString + "T00:00:00");
+  if (isNaN(data.getTime())) return "";
   const dias = [
     "Domingo",
     "Segunda-feira",
@@ -127,7 +164,7 @@ const obterDiaSemana = (dataString) => {
     "Sexta-feira",
     "Sábado",
   ];
-  return dias[new Date(dataString + "T00:00:00").getDay()];
+  return dias[data.getDay()];
 };
 
 const obterImagemHumor = (humor) => {
@@ -144,7 +181,11 @@ const obterImagemHumor = (humor) => {
 const quebrarTextoEmPaginas = (registro) => {
   const texto = registro.conteudo;
   if (!texto) return [""];
-  const temMidia = registro.foto || registro.audio || registro.instituicaoId;
+  const temMidia =
+    (registro.foto && registro.foto !== "sim") ||
+    (registro.audio && registro.audio !== "sim") ||
+    registro.instituicaoId ||
+    registro.instituicaoLogo;
   const LIMITE_PRIMEIRA = 450;
   const LIMITE_MEIO = 600;
   const LIMITE_FIM_MIDIA = 250;
@@ -628,7 +669,11 @@ const LivroDiario = forwardRef(
     const [isFullScreen, setIsFullScreen] = useState(false);
     const [dimensoesFisicas, setDimensoesFisicas] = useState(null);
     const [animacaoRapida, setAnimacaoRapida] = useState(false);
-    const [animaPosition, setAnimaPosition] = useState({ x: 0, y: 0, scale: 1 });
+    const [animaPosition, setAnimaPosition] = useState({
+      x: 0,
+      y: 0,
+      scale: 1,
+    });
 
     const bloqueioAnimacaoRef = useRef(false);
     const containerRef = useRef(null);
@@ -646,16 +691,35 @@ const LivroDiario = forwardRef(
     }, [paginaAtual]);
 
     useEffect(() => {
+      let ativo = true;
+
       async function carregarDados() {
         const [dadosReg, dadosInst] = await Promise.all([
           obterRegistrosDiario(),
           obterInstituicoes(),
         ]);
-        setRegistros(dadosReg);
-        setInstituicoes(dadosInst);
-        setCarregando(false);
+        if (ativo) {
+          setRegistros(dadosReg);
+          setInstituicoes(dadosInst);
+          setCarregando(false);
+        }
       }
+
       carregarDados();
+      const pararEscuta = escutarDadosOffline((recurso) => {
+        if (
+          recurso === "registrosDiario" ||
+          recurso === "instituicoes" ||
+          recurso === "*"
+        ) {
+          carregarDados();
+        }
+      });
+
+      return () => {
+        ativo = false;
+        pararEscuta?.();
+      };
     }, []);
 
     useEffect(() => {
@@ -731,6 +795,7 @@ const LivroDiario = forwardRef(
           mapaVersoPorPagina: verso,
         };
       }, [marcaPaginas, paginas]);
+
     const sincronizarPilhaFundo = useCallback(() => {
       const areaEl = areaFlipRef.current;
       if (!areaEl) return;
@@ -741,22 +806,28 @@ const LivroDiario = forwardRef(
       const baseDireita = baseEsquerda + 1;
       const indicesAbertos = new Set([baseEsquerda, baseDireita]);
       const indicesFolhasEmGiro = new Set();
-      areaEl.querySelectorAll(".stf__item[data-pagina-index]").forEach((item) => {
-        if (getComputedStyle(item).display === "none") return;
-        const indice = Number(item.dataset.paginaIndex);
+      areaEl
+        .querySelectorAll(".stf__item[data-pagina-index]")
+        .forEach((item) => {
+          if (getComputedStyle(item).display === "none") return;
+          const indice = Number(item.dataset.paginaIndex);
 
-        const transform = item.style.transform || item.style.webkitTransform || "";
-        const rotacao = transform.match(/rotate(?:Z)?\(\s*(-?[\d.]+)(rad|deg)\s*\)/i);
-        if (rotacao && Math.abs(Number(rotacao[1])) > 0.00001) {
-          indicesFolhasEmGiro.add(indice);
-        }
-      });
+          const transform =
+            item.style.transform || item.style.webkitTransform || "";
+          const rotacao = transform.match(
+            /rotate(?:Z)?\(\s*(-?[\d.]+)(rad|deg)\s*\)/i,
+          );
+          if (rotacao && Math.abs(Number(rotacao[1])) > 0.00001) {
+            indicesFolhasEmGiro.add(indice);
+          }
+        });
 
       marcadoresMapeados.forEach((mp) => {
         const fundoEl = fundoAbaRefs.current[mp.chave];
         if (!fundoEl) return;
 
-        const ocupaFolha = (indice) => indice !== null &&
+        const ocupaFolha = (indice) =>
+          indice !== null &&
           (indicesAbertos.has(indice) || indicesFolhasEmGiro.has(indice));
         if (ocupaFolha(mp.indicePagina) || ocupaFolha(mp.parIndice)) {
           fundoEl.style.display = "none";
@@ -809,11 +880,13 @@ const LivroDiario = forwardRef(
         sincronizarPilhaFundo();
       };
       const observer = new MutationObserver((mutacoes) => {
-        const relevante = mutacoes.some(({ type, target }) =>
-          type === "childList" ||
-          (target instanceof Element && target.matches(
-            ".stf__item, .stf__outerShadow, .stf__innerShadow, .stf__hardShadow, .stf__hardInnerShadow",
-          )),
+        const relevante = mutacoes.some(
+          ({ type, target }) =>
+            type === "childList" ||
+            (target instanceof Element &&
+              target.matches(
+                ".stf__item, .stf__outerShadow, .stf__innerShadow, .stf__hardShadow, .stf__hardInnerShadow",
+              )),
         );
         if (relevante) sincronizar();
       });
@@ -825,7 +898,7 @@ const LivroDiario = forwardRef(
       });
       sincronizar();
       return () => observer.disconnect();
-    }, [carregando, paginaAtual, sincronizarPilhaFundo]);
+    }, [carregando, paginaAtual, paginas.length, sincronizarPilhaFundo]);
 
     const virarParaRegistroInterno = useCallback(
       (idAlvo) => {
@@ -970,7 +1043,7 @@ const LivroDiario = forwardRef(
         clearTimeout(t);
         observer.disconnect();
       };
-    }, [carregando, sincronizarFlipBook]);
+    }, [carregando, paginas.length, sincronizarFlipBook]);
 
     useEffect(() => {
       if (isUiHidden) {
@@ -1197,10 +1270,7 @@ const LivroDiario = forwardRef(
             <Icone imagem={iconeFullScreen} largura="3.2rem" altura="3.2rem" />
           </div>
 
-          <div
-            className="areaFlipBook"
-            ref={areaFlipRef}
-          >
+          <div className="areaFlipBook" ref={areaFlipRef}>
             <AnimatePresence>
               {alvoDropAtivo && corDrop && (
                 <motion.div
@@ -1219,6 +1289,7 @@ const LivroDiario = forwardRef(
             </AnimatePresence>
 
             <HTMLFlipBook
+              key={`flipbook-${paginas.length}`}
               ref={flipBookRef}
               width={LARGURA_PAGINA_BASE}
               height={ALTURA_PAGINA_TOTAL}
@@ -1260,9 +1331,22 @@ const LivroDiario = forwardRef(
                 }
 
                 const inst = instituicoes.find(
-                  (i) => i.id === pagina.dados.instituicaoId,
+                  (i) => String(i.id) === String(pagina.dados.instituicaoId),
                 );
-                const imagemInstituicao = inst ? inst.imagem : null;
+                const imagemInstituicao =
+                  inst?.imagem ||
+                  inst?.foto ||
+                  pagina.dados.instituicaoLogo ||
+                  pagina.dados.instituicaoFoto ||
+                  null;
+                const fotoValida =
+                  pagina.dados.foto && pagina.dados.foto !== "sim"
+                    ? pagina.dados.foto
+                    : null;
+                const audioValido =
+                  pagina.dados.audio && pagina.dados.audio !== "sim"
+                    ? pagina.dados.audio
+                    : null;
 
                 return (
                   <Page
@@ -1312,15 +1396,13 @@ const LivroDiario = forwardRef(
                           onMouseDown={(e) => e.stopPropagation()}
                           onTouchStart={(e) => e.stopPropagation()}
                         >
-                          {pagina.dados.foto && (
-                            <MolduraFotoLivro src={pagina.dados.foto} />
-                          )}
+                          {fotoValida && <MolduraFotoLivro src={fotoValida} />}
                           <IlustracaoDecorativaSVG indicePagina={index} />
-                          {pagina.dados.audio && (
+                          {audioValido && (
                             <div className="wrapperAudioLivro">
                               <Input
                                 tipo="playerAudio"
-                                valor={pagina.dados.audio}
+                                valor={audioValido}
                                 tempoAudio={180}
                               />
                             </div>

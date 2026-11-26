@@ -18,7 +18,6 @@ export function sairDaConta() {
 const emailsGooglePermitidos = ['gabriel5678uo@gmail.com', 'marcel.google@gmail.com', 'leonid.google@gmail.com'];
 const emailsFacebookPermitidos = ['gabriel5678uo@facebook.com', 'marcel.facebook@gmail.com', 'leonid.facebook@gmail.com'];
 
-/** Tokens OAuth precisam continuar válidos no provedor: não são simulados. */
 export async function autenticarUsuarioGoogle(token) {
   if (!token) return { sucesso: false, mensagem: 'Token ausente.' };
   try {

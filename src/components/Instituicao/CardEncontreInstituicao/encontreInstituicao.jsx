@@ -14,7 +14,10 @@ import Icone from '../../../components/Gerais/Icone/Icone.jsx';
 import Input from '../../../components/Gerais/Input/Input.jsx';
 import TransicaoJuntarInstituicao from './TransicaoJuntarInstituicao.jsx';
 
-import { buscarInstituicaoPorCodigo } from "../../../js/Rotas_INSTITUICAO/Rotas_INSTITUICAO.js";
+import {
+    buscarInstituicaoPorCodigo,
+    entrarInstituicaoPorCodigo
+} from "../../../js/Rotas_INSTITUICAO/Rotas_INSTITUICAO.js";
 
 function obterIniciais(nome = "") {
     const palavras = nome.trim().split(" ").filter(Boolean);
@@ -40,6 +43,10 @@ function EncontreInstituicao({ onJuntar }) {
     const [instituicao, setInstituicao] = useState(null);
     const [indiceFrase, setIndiceFrase] = useState(0);
 
+    const [entrando, setEntrando] = useState(false);
+    const [erroJuntar, setErroJuntar] = useState("");
+    const [participacaoCriada, setParticipacaoCriada] = useState(null);
+
     const [transicaoAtiva, setTransicaoAtiva] = useState(false);
     const [origemFotoRect, setOrigemFotoRect] = useState(null);
 
@@ -61,6 +68,8 @@ function EncontreInstituicao({ onJuntar }) {
     function aoDigitar(eventoOuValor) {
         const novoValor = eventoOuValor?.target !== undefined ? eventoOuValor.target.value : eventoOuValor;
         setCodigo(novoValor);
+        setErroJuntar("");
+        setParticipacaoCriada(null);
         if (status !== "inicial") {
             setStatus("inicial");
             setInstituicao(null);
@@ -70,9 +79,12 @@ function EncontreInstituicao({ onJuntar }) {
     async function aoProcurar(evento) {
         evento.preventDefault();
         const codigoLimpo = codigo.trim();
-        if (!codigoLimpo || status === "buscando") return;
+        if (!codigoLimpo || status === "buscando" || entrando) return;
 
         setStatus("buscando");
+        setErroJuntar("");
+        setParticipacaoCriada(null);
+
         try {
             const [resultado] = await Promise.all([
                 buscarInstituicaoPorCodigo(codigoLimpo),
@@ -91,20 +103,56 @@ function EncontreInstituicao({ onJuntar }) {
         }
     }
 
-    function iniciarTransicaoJuntar() {
-        if (!instituicao || transicaoAtiva) return;
+    async function iniciarTransicaoJuntar() {
+        const jaVinculada = Boolean(instituicao?.jaVinculada || instituicao?.jaParticipa);
+        if (!instituicao || jaVinculada || transicaoAtiva || entrando) return;
 
-        if (fotoMolduraRef.current) {
-            setOrigemFotoRect(fotoMolduraRef.current.getBoundingClientRect());
+        setEntrando(true);
+        setErroJuntar("");
+
+        try {
+            const resposta = await entrarInstituicaoPorCodigo(instituicao);
+
+            if (!resposta?.sucesso) {
+                if (resposta?.jaVinculada || resposta?.jaParticipa) {
+                    setInstituicao((prev) =>
+                        prev ? { ...prev, jaVinculada: true, jaParticipa: true } : prev
+                    );
+                }
+                setErroJuntar(
+                    resposta?.mensagem ||
+                    resposta?.erro ||
+                    "Não foi possível entrar na instituição."
+                );
+                return;
+            }
+
+            const instituicaoAtualizada = resposta.instituicao
+                ? { ...instituicao, ...resposta.instituicao, jaVinculada: true, jaParticipa: true }
+                : { ...instituicao, jaVinculada: true, jaParticipa: true };
+
+            setInstituicao(instituicaoAtualizada);
+            setParticipacaoCriada(resposta.participacao || null);
+
+            if (fotoMolduraRef.current) {
+                setOrigemFotoRect(fotoMolduraRef.current.getBoundingClientRect());
+            }
+
+            setTransicaoAtiva(true);
+            onJuntar?.(instituicaoAtualizada, resposta.participacao);
+        } catch (erro) {
+            setErroJuntar(erro?.message || "Não foi possível entrar na instituição.");
+        } finally {
+            setEntrando(false);
         }
-
-        setTransicaoAtiva(true);
-        onJuntar?.(instituicao);
     }
 
     function concluirTransicaoJuntar() {
         navigate("/instituicao/instituicaoSobre", {
-            state: { instituicao }
+            state: {
+                instituicao,
+                participacao: participacaoCriada
+            }
         });
     }
 
@@ -139,6 +187,8 @@ function EncontreInstituicao({ onJuntar }) {
     };
 
     const estaBuscando = status === "buscando";
+    const jaParticipa =
+        Boolean(instituicao?.jaVinculada || instituicao?.jaParticipa) && !transicaoAtiva;
 
     return (
         <div className="encontre-instituicao">
@@ -173,7 +223,7 @@ function EncontreInstituicao({ onJuntar }) {
                 <button
                     type="submit"
                     className="encontre-botao encontre-botao-busca containerVerde"
-                    disabled={estaBuscando || transicaoAtiva}
+                    disabled={estaBuscando || transicaoAtiva || entrando}
                 >
                     <AnimatePresence mode="wait" initial={false}>
                         <motion.span
@@ -287,8 +337,16 @@ function EncontreInstituicao({ onJuntar }) {
                             className="encontre-resultado-wrapper"
                         >
                             <motion.div variants={animacaoSuave} className="encontre-status liquid">
-                                <Icone imagem={VerificadoIcone} largura="2.5rem" altura="2.5rem" />
-                                <p>Instituição encontrada</p>
+                                <Icone
+                                    imagem={jaParticipa ? InformacaoIcone : VerificadoIcone}
+                                    largura="2.5rem"
+                                    altura="2.5rem"
+                                />
+                                <p>
+                                    {jaParticipa
+                                        ? "Você já faz parte desta instituição"
+                                        : "Instituição encontrada"}
+                                </p>
                             </motion.div>
 
                             <motion.article variants={animacaoSuave} className="encontre-resultado liquid">
@@ -340,15 +398,32 @@ function EncontreInstituicao({ onJuntar }) {
                                 </div>
 
                                 <div className="encontre-resultado-acoes">
+                                    {(erroJuntar || jaParticipa) && (
+                                        <span className="encontre-aviso-juntar">
+                                            {erroJuntar || "Saia da instituição para poder entrar novamente."}
+                                        </span>
+                                    )}
+
                                     <button
                                         type="button"
                                         className="encontre-botao containerVerde"
                                         onClick={iniciarTransicaoJuntar}
-                                        disabled={transicaoAtiva}
+                                        disabled={jaParticipa || transicaoAtiva || entrando}
                                     >
                                         <span className="encontre-botao-conteudo">
-                                            <span>Se juntar à instituição</span>
-                                            <img src={AvancarIcone} alt="" className="encontre-seta" />
+                                            {jaParticipa ? (
+                                                <span>Você já participa</span>
+                                            ) : entrando ? (
+                                                <>
+                                                    <span>Entrando</span>
+                                                    <span className="encontre-spinner" aria-hidden="true" />
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <span>Se juntar à instituição</span>
+                                                    <img src={AvancarIcone} alt="" className="encontre-seta" />
+                                                </>
+                                            )}
                                         </span>
                                     </button>
                                 </div>

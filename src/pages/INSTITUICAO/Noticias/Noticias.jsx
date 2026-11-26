@@ -217,7 +217,8 @@ function Noticias() {
       termoBusca ? 250 : 0,
     );
 
-    return () => {
+    const atualizacao=setInterval(async()=>{try{const lista=await obterFeedNoticias(termoBusca,instituicoesAplicadasRef.current);if(ativo)setNoticias(lista||[]);}catch{}},5000);
+    return () => {clearInterval(atualizacao);
       ativo = false;
       clearTimeout(timer);
     };

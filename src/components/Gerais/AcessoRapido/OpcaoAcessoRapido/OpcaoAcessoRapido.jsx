@@ -3,11 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 function OpcaoAcessoRapido({ nome, cor, icone, vaiPara, index }) {
+    const navigate = useNavigate();
     function navegar() {
-        alert(`Indo para ${vaiPara}`);
+        navigate(vaiPara)
     }
 
-    // Curva de abertura calculada baseada no index
     const deslocamentoX = -(Math.pow(index + 1, 1.8) * 10); 
     const deslocamentoY = -((index + 1) * 75);
 
@@ -23,10 +23,9 @@ function OpcaoAcessoRapido({ nome, cor, icone, vaiPara, index }) {
             type: "spring", 
             stiffness: 260, 
             damping: 20, 
-            delay: index * 0.05 // Efeito de cascata
+            delay: index * 0.05
           }}
         >
-            {/* Aqui usamos sua classe liquid na caixa de nome */}
             <span className="nomeOpcaoFlutuante liquid">{nome}</span>
             <div className="iconeOpcaoAcessoRapido liquid">
                 <img src={icone} alt={`Icone ${nome}`} />

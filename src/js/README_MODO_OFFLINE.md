@@ -17,7 +17,7 @@ Os dados são mantidos no `window.localStorage`, com chaves iniciadas por `appEs
 | Organizar / Músicas | Favoritos persistidos por perfil. |
 | Home / Notícias + Instituições / Notícias | A Home lê o feed persistido de Instituições, incluindo novas notícias e exclusões feitas pelos métodos locais. |
 | Chatbot | Histórico, conversas e mensagens guardados localmente; excluir remove histórico e mensagens. A resposta continua sendo apenas uma simulação, **não uma IA real**. |
-| Instituições | Dados de instituições, participação, aulas, grade, avaliações, redes de apoio, notícias, curtidas, comentários, perguntas, denúncias, mensagens, leitura e encerramento persistidos no navegador. |
+| Instituições | Catálogo por turma (aulas, grade, apoio e eventos/notícias); vínculos, avaliações, participação, curtidas individuais, comentários, perguntas, denúncias e mensagens por conta. |
 
 **Compatibilidade:** as exportações antigas foram mantidas, com retornos semelhantes. Adicionamos métodos `atualizarRegistroDiario`, `obterRegistroDiarioPorId`, `excluirTarefaCalendario`, `obterConfiguracaoPomodoro`, `atualizarEstadoAtualPomodoro`, `salvarTarefasPomodoro`, `criarConversaChat`, `salvarConversaChat`, `obterUsuarioLogado`, `sairDaConta`, `salvarInstituicaoLocal`, `excluirInstituicaoLocal`, `salvarNoticiaLocal`, `excluirNoticiaLocal` e `excluirComentarioNoticia` para estender o CRUD.
 
@@ -79,8 +79,34 @@ const parar = escutarDadosOffline(recurso => {
 
 ## Perfil independente (atualização)
 
-- Todos os recursos de instituições também são isolados por `usuario:<id>`; nada deles fica na coleção global.
-- O único usuário que recebe mocks é o perfil 1 (`teste@gmail.com`, senha local de demonstração `123`). Contas novas recebem listas/coleções vazias e configurações iniciais necessárias, como os 25 minutos do Pomodoro não iniciado.
+- Os vínculos e registros pessoais continuam isolados por `usuario:<id>`. Aulas, grade, pontos de apoio e notícias/eventos oficiais são compartilhados pela turma (veja a seção abaixo).
+- O único usuário que recebe mocks pessoais é o perfil 1 (`teste@gmail.com`, senha local de demonstração `123`). Contas novas recebem listas/coleções pessoais vazias e configurações iniciais necessárias, como os 25 minutos do Pomodoro não iniciado.
 - As coleções legadas de `publico` e `usuario:visitante` são copiadas sem sobrescrever dados para o usuário de demonstração. Não apague o `localStorage` antes de executar a migração.
 - `ultimaAtividade` é isolada por usuário. A rota é registrada pelo layout; a Home usa ícones e títulos específicos da última tela. Arquivos de backup agora são por conta (formato v2), não globais.
 - Imagens de avatar inexistentes são substituídas visualmente por iniciais de nome; não é necessário salvar arquivo de foto.
+
+## Catálogo compartilhado por turma
+
+- A chave institucional agora combina `instituicaoId` + `turmaId`, em um escopo `appEstudos:offline:v1:turma:` separado das contas e das chaves públicas legadas. A mesma turma tem uma única fonte de aulas, grade, redes de apoio e notícias/eventos. As rotas usadas pela Home e pela área da instituição leem esse catálogo.
+- Os códigos existentes continuam funcionando: SENAI-2026 (123), ETEC-2026 (456) e FATEC-2026 (789), além dos aliases originais. Cada instituição começa com uma turma `padrao-1`, `padrao-2` ou `padrao-3`. A FATEC sem exemplos de aulas/apoio retorna listas vazias, nunca os dados do SENAI.
+- A interface atual admite um vínculo por instituição. Para mudar de turma, saia da instituição e entre com o novo código. Sair não apaga o catálogo; sem vínculo as consultas de aulas, apoio, avaliações e eventos retornam vazio. A grade é comum, mas o estado `avaliada` deriva do histórico individual (por `aulaId` ou, para exemplos antigos, título).
+- Curtidas individuais e estado de leitura dos eventos não são compartilhados; a contagem exibida usa o total de exemplo mais a curtida local. Comentários, perguntas, denúncias e histórico pessoal continuam no escopo anterior por conta. Backups pessoais não substituem o catálogo compartilhado.
+- Os caches antigos particulares de aulas/grade/apoio permanecem no navegador, sem serem publicados automaticamente. Os exemplos oficiais são inicializados a partir do catálogo original; notícias particulares antigas continuam visíveis somente ao seu proprietário (na turma padrão); curtidas/leitura anteriores são preservadas. Não há importação automática de conteúdo particular para outras contas.
+
+### Simulação da integração futura (somente desenvolvimento)
+
+```js
+import { cadastrarConviteTurmaLocal, salvarConteudoTurmaLocal } from './Rotas_INSTITUICAO/Rotas_INSTITUICAO.js';
+
+cadastrarConviteTurmaLocal(1, 'ds-manha', 'SENAI-DS-MANHA');
+salvarConteudoTurmaLocal(1, 'ds-manha', {
+  aulas: [{ id: 1001, instituicaoId: 1, materia: 'Programação', turno: 'Manhã', horarioInicio: '08:00', horarioFim: '12:00' }],
+  grade: { segunda: [{ id: 1001, nome: 'Programação', sigla: 'PROG', inicio: '08:00', fim: '12:00', sala: 'Lab 1', status: 'pendente' }], terca: [], quarta: [], quinta: [], sexta: [] },
+  redesApoio: [],
+  noticias: [{ id: 1002, titulo: 'Feira tecnológica', data: '2027-02-10', categoria: 'Evento' }]
+});
+```
+
+Os campos fornecidos substituem a respectiva coleção da turma; os demais são preservados. Use IDs de notícias globalmente únicos, pois as rotas atuais de detalhe usam apenas o ID. `salvarNoticiaLocal` e `excluirNoticiaLocal` também modificam o catálogo da turma vinculada; são auxiliares de desenvolvimento, não permissões de aluno. Não foi criado um painel administrativo. Na API real, o servidor deve validar convites, vínculos e papéis, emitir códigos seguros e autorizar alterações do catálogo exclusivamente à instituição. O armazenamento local só compartilha entre contas na mesma origem/perfil de navegador, não entre dispositivos. A sincronização ocorre na próxima consulta às rotas, não por comunicação de servidor em tempo real.
+
+Teste automatizado: `npm run test:offline` (inclui `tests/turmas-compartilhadas.mjs`).

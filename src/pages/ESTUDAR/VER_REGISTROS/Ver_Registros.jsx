@@ -67,14 +67,15 @@ function VerRegistrosDiario() {
     }
   }, []);
 
+  const carregarInstituicoes = useCallback(async () => {
+    const dadosApi = await obterInstituicoes();
+    setInstituicoesDisponiveis(Array.isArray(dadosApi) ? dadosApi : []);
+  }, []);
+
   useEffect(() => {
-    async function carregarInstituicoes() {
-      const dadosApi = await obterInstituicoes();
-      setInstituicoesDisponiveis(dadosApi);
-    }
     carregarInstituicoes();
     verificarRegistrosSalvos();
-  }, [verificarRegistrosSalvos]);
+  }, [carregarInstituicoes, verificarRegistrosSalvos]);
 
   const aplicarFiltros = useCallback(async () => {
     const parametrosFiltro = {
@@ -103,6 +104,9 @@ function VerRegistrosDiario() {
   useEffect(
     () =>
       escutarDadosOffline((recurso) => {
+        if (recurso === "instituicoes" || recurso === "*") {
+          carregarInstituicoes();
+        }
         if (recurso === "marcaPaginasDiario" || recurso === "*") {
           setMarcaPaginas(obterMarcaPaginas());
         }
@@ -115,7 +119,7 @@ function VerRegistrosDiario() {
           if (pesquisaAtiva) aplicarFiltros();
         }
       }),
-    [pesquisaAtiva, aplicarFiltros, verificarRegistrosSalvos],
+    [pesquisaAtiva, aplicarFiltros, verificarRegistrosSalvos, carregarInstituicoes],
   );
 
   const formatarParaInput = (data) => {
@@ -155,6 +159,41 @@ function VerRegistrosDiario() {
     if (livroRef.current) {
       livroRef.current.virarParaRegistro(id);
     }
+  };
+
+  const abrirEdicaoRegistro = (item) => {
+    if (item.origem === "avaliacao_aula" && item.instituicaoId != null) {
+      const idInst = Number(item.instituicaoId);
+      const instEncontrada = instituicoesDisponiveis.find(
+        (inst) => Number(inst.id) === idInst,
+      );
+      const query = new URLSearchParams({
+        instituicao: String(idInst),
+        registro: String(item.id),
+      }).toString();
+
+      navigate(`/instituicao/avaliacaoAula?${query}`, {
+        state: {
+          instituicao: instEncontrada || {
+            id: idInst,
+            nome: item.instituicaoNome || "",
+            foto: item.instituicaoLogo || "",
+          },
+          instituicaoId: idInst,
+          aula: {
+            id: item.aulaId ?? null,
+            instituicaoId: idInst,
+            nome: item.titulo || "",
+          },
+        },
+      });
+      return;
+    }
+
+    const query = new URLSearchParams({
+      registro: String(item.id),
+    }).toString();
+    navigate(`/organizar/registroDiario?${query}`);
   };
 
   const obterAlvoDropLivro = useCallback((clientX, clientY) => {
@@ -492,13 +531,7 @@ function VerRegistrosDiario() {
                             >
                               <CardHistoricoDiario
                                 itemHistorico={item}
-                                aoAbrir={() =>
-                                  navigate(
-                                    `/organizar/registroDiario?registro=${encodeURIComponent(
-                                      item.id,
-                                    )}`,
-                                  )
-                                }
+                                aoAbrir={() => abrirEdicaoRegistro(item)}
                               />
                             </motion.div>
                           ))

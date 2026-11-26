@@ -19,6 +19,22 @@ import {
   obterRotaMapa,
 } from "../../../js/Rotas_INSTITUICAO/Rotas_INSTITUICAO.js";
 
+const IMAGEM_FALLBACK =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d7e4d0"/>
+          <stop offset="100%" stop-color="#a8c29e"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="450" fill="url(#g)"/>
+      <circle cx="400" cy="210" r="56" fill="#ffffff" fill-opacity="0.35"/>
+      <path d="M400 178c-17.6 0-32 14.4-32 32 0 22 32 54 32 54s32-32 32-54c0-17.6-14.4-32-32-32zm0 44c-6.6 0-12-5.4-12-12s5.4-12 12-12 12 5.4 12 12-5.4 12-12 12z" fill="#333e29" fill-opacity="0.65"/>
+    </svg>`
+  );
+
 function soNumeros(texto = "") {
   return texto.replace(/\D/g, "");
 }
@@ -54,10 +70,48 @@ function CardInformacoesRedeApoio({
   const mapaContainerRef = useRef(null);
   const mapaInstanciaRef = useRef(null);
   const camadaDinamicaRef = useRef(null);
+  const primeiraVisualizacaoMapaRef = useRef(true);
+  const timerCopiadoRef = useRef(null);
 
   const [copiado, setCopiado] = useState("");
   const [distanciaRealKm, setDistanciaRealKm] = useState(null);
   const [coordenadasDestino, setCoordenadasDestino] = useState(null);
+  const [bannerState, setBannerState] = useState({
+    atual: organizacao?.imagem || IMAGEM_FALLBACK,
+    anterior: null,
+    chave: organizacao?.id ?? "inicial",
+  });
+
+  // Limpa aviso de "Copiado!" e atualiza banner com crossfade suave ao trocar de rede
+  useEffect(() => {
+    setCopiado("");
+    if (timerCopiadoRef.current) {
+      clearTimeout(timerCopiadoRef.current);
+      timerCopiadoRef.current = null;
+    }
+
+    if (!organizacao) return;
+
+    const novaImagem = organizacao.imagem || IMAGEM_FALLBACK;
+    setBannerState((prev) => {
+      if (prev.chave === organizacao.id && prev.atual === novaImagem) {
+        return prev;
+      }
+      return {
+        anterior: prev.chave !== "inicial" ? prev.atual : null,
+        atual: novaImagem,
+        chave: organizacao.id,
+      };
+    });
+  }, [organizacao]);
+
+  useEffect(() => {
+    if (!bannerState.anterior) return;
+    const timer = setTimeout(() => {
+      setBannerState((prev) => ({ ...prev, anterior: null }));
+    }, 520);
+    return () => clearTimeout(timer);
+  }, [bannerState.anterior, bannerState.chave]);
 
   useEffect(() => {
     let ativo = true;
@@ -105,6 +159,7 @@ function CardInformacoesRedeApoio({
       camadaDinamicaRef.current = L.layerGroup().addTo(
         mapaInstanciaRef.current,
       );
+      primeiraVisualizacaoMapaRef.current = true;
     }
 
     let ativo = true;
@@ -147,10 +202,24 @@ function CardInformacoesRedeApoio({
           dashArray: "7, 7",
         }).addTo(camada);
 
-        mapa.fitBounds(linha.getBounds(), { padding: [26, 26] });
+        if (primeiraVisualizacaoMapaRef.current) {
+          mapa.fitBounds(linha.getBounds(), { padding: [26, 26] });
+          primeiraVisualizacaoMapaRef.current = false;
+        } else {
+          mapa.flyToBounds(linha.getBounds(), {
+            padding: [26, 26],
+            duration: 0.75,
+            easeLinearity: 0.25,
+          });
+        }
       } else {
         setDistanciaRealKm(organizacao?.distanciaKm ?? null);
-        mapa.setView(pontoDestino, 15);
+        if (primeiraVisualizacaoMapaRef.current) {
+          mapa.setView(pontoDestino, 15);
+          primeiraVisualizacaoMapaRef.current = false;
+        } else {
+          mapa.flyTo(pontoDestino, 15, { duration: 0.75 });
+        }
       }
 
       setTimeout(() => {
@@ -167,10 +236,14 @@ function CardInformacoesRedeApoio({
 
   useEffect(() => {
     return () => {
+      if (timerCopiadoRef.current) {
+        clearTimeout(timerCopiadoRef.current);
+      }
       if (mapaInstanciaRef.current) {
         mapaInstanciaRef.current.remove();
         mapaInstanciaRef.current = null;
         camadaDinamicaRef.current = null;
+        primeiraVisualizacaoMapaRef.current = true;
       }
     };
   }, []);
@@ -209,6 +282,7 @@ function CardInformacoesRedeApoio({
   }
 
   const {
+    id,
     nome,
     especialidade,
     verificada,
@@ -219,7 +293,6 @@ function CardInformacoesRedeApoio({
     telefone,
     email,
     whatsapp,
-    imagem,
   } = organizacao;
 
   const distanciaExibida = distanciaRealKm ?? distanciaKm;
@@ -244,7 +317,8 @@ function CardInformacoesRedeApoio({
     try {
       await navigator.clipboard.writeText(texto);
       setCopiado(chave);
-      setTimeout(() => setCopiado(""), 1500);
+      if (timerCopiadoRef.current) clearTimeout(timerCopiadoRef.current);
+      timerCopiadoRef.current = setTimeout(() => setCopiado(""), 1500);
     } catch (erro) {
       console.error("Não foi possível copiar:", erro);
     }
@@ -264,20 +338,46 @@ function CardInformacoesRedeApoio({
 
   return (
     <div className="info-rede">
-      <img
-        src={imagem}
-        alt={`Fachada de ${nome}`}
-        className="info-rede-banner"
-      />
+      <div className="info-rede-banner-wrap">
+        {bannerState.anterior && (
+          <img
+            src={bannerState.anterior}
+            alt=""
+            aria-hidden="true"
+            className="info-rede-banner info-rede-banner--anterior"
+          />
+        )}
+        <img
+          key={bannerState.chave}
+          src={bannerState.atual}
+          alt={`Fachada de ${nome}`}
+          className="info-rede-banner info-rede-banner--atual"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = IMAGEM_FALLBACK;
+          }}
+        />
+        <div className="info-rede-banner-sombra" aria-hidden="true" />
+      </div>
 
       <div className="info-rede-corpo">
         <div className="info-rede-esquerda">
           <div className="info-rede-titulo-linha">
-            <h2 className="info-rede-nome">{nome}</h2>
+            <div className="texto-troca-mascara">
+              <h2
+                key={`nome-${id}`}
+                className="info-rede-nome texto-troca"
+                style={{ "--atraso": "0ms" }}
+              >
+                {nome}
+              </h2>
+            </div>
 
             {verificada && (
               <span
-                className="info-rede-verificada"
+                key={`verificada-${id}`}
+                className="info-rede-verificada texto-troca-pop"
+                style={{ "--atraso": "70ms" }}
                 title="Organização verificada"
               >
                 <Icone
@@ -289,20 +389,36 @@ function CardInformacoesRedeApoio({
             )}
           </div>
 
-          <p className="info-rede-especialidade">{especialidade}</p>
+          <div className="texto-troca-mascara">
+            <p
+              key={`esp-${id}`}
+              className="info-rede-especialidade texto-troca"
+              style={{ "--atraso": "55ms" }}
+            >
+              {especialidade}
+            </p>
+          </div>
 
           <div className="info-rede-metadados">
             {nota != null && (
               <span className="info-rede-meta">
                 <Icone imagem={EstrelaIcone} largura="2.2rem" altura="2.2rem" />
-                <span className="info-rede-meta-texto">
+                <span
+                  key={`nota-${id}`}
+                  className="info-rede-meta-texto texto-troca"
+                  style={{ "--atraso": "100ms" }}
+                >
                   {Number(nota).toLocaleString("pt-BR", {
                     minimumFractionDigits: 1,
                     maximumFractionDigits: 1,
                   })}
                 </span>
                 {avaliacoes != null && (
-                  <span className="info-rede-avaliacoes">
+                  <span
+                    key={`aval-${id}`}
+                    className="info-rede-avaliacoes texto-troca"
+                    style={{ "--atraso": "125ms" }}
+                  >
                     ({avaliacoes}) Avaliações
                   </span>
                 )}
@@ -316,7 +432,11 @@ function CardInformacoesRedeApoio({
                   largura="2.2rem"
                   altura="2.2rem"
                 />
-                <span className="info-rede-meta-texto">
+                <span
+                  key={`dist-${id}-${distanciaExibida}`}
+                  className="info-rede-meta-texto texto-troca"
+                  style={{ "--atraso": "135ms" }}
+                >
                   {Number(distanciaExibida).toLocaleString("pt-BR")} km
                 </span>
               </span>
@@ -324,13 +444,21 @@ function CardInformacoesRedeApoio({
           </div>
 
           <ul className="info-rede-campos">
-            {campos.map((campo) => (
+            {campos.map((campo, indice) => (
               <li key={campo.chave} className="info-card liquid">
                 <Icone imagem={campo.icone} largura="3.1rem" altura="3.1rem" />
 
                 <div className="info-card-textos">
                   <span className="info-card-rotulo">{campo.rotulo}</span>
-                  <span className="info-card-valor">{campo.valor}</span>
+                  <div className="texto-troca-mascara">
+                    <span
+                      key={`${id}-${campo.chave}`}
+                      className="info-card-valor texto-troca"
+                      style={{ "--atraso": `${145 + indice * 60}ms` }}
+                    >
+                      {campo.valor}
+                    </span>
+                  </div>
                 </div>
 
                 <button
@@ -354,7 +482,11 @@ function CardInformacoesRedeApoio({
             <div ref={mapaContainerRef} className="info-rede-mapa-canvas" />
 
             {distanciaExibida != null && (
-              <span className="info-rede-mapa-distancia liquid">
+              <span
+                key={`badge-dist-${id}-${distanciaExibida}`}
+                className="info-rede-mapa-distancia liquid texto-troca-pop"
+                style={{ "--atraso": "120ms" }}
+              >
                 {Number(distanciaExibida).toLocaleString("pt-BR")} km
               </span>
             )}

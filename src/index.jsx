@@ -103,8 +103,8 @@ createRoot(document.getElementById("root")).render(
             <Route path="/exercicios/aquiEAgora" element={<AquiEAgora />} />
             <Route path="/exercicios/fuiLaEFiz" element={<FuiLaEFiz />} />
             <Route path="/instituicao" element={<Instiuicao />} />
-            <Route path="/conquistas" element={<Conquistas />} />
-            <Route path="/notificacoes" element={<Notificacoes />} />
+            <Route path="/conquistas" element={<h1>Nada por aqui</h1>} />
+            <Route path="/notificacoes" element={<h1>Nada por aqui</h1>} />
             <Route path="/instituicao/inserirCodigo" element={<PaginaAdicionarCodigo/>}/>
             <Route path="/instituicao/instituicaoSobre" element={<Pagina_SobreInstituicao />}/>
             <Route path="/instituicao/avaliarAulas" element={<Pagina_Minhas_Aulas />}/>
@@ -114,7 +114,7 @@ createRoot(document.getElementById("root")).render(
             <Route path="/instituicao/acompanhar-denuncia" element={<AcompanharDenuncia />}/>
             <Route path="/instituicao/noticias" element={<Noticias />}/>
             <Route path="/instituicao/noticias/detalhesNoticia/:id" element={<DetalhesNoticia />}/> 
-            <Route path="/configuracoes" element={<Configuracoes />}/>
+            <Route path="/configuracoes" element={<h1>Nada por aqui</h1>}/>
           </Route>
         </Route>
 

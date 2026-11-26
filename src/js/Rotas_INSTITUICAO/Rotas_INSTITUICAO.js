@@ -1,5 +1,13 @@
+import { rpc, remoto, integrado, salvarToken, snapshot, cacheSnapshot, sincronizar, tokens } from '../integracao/cliente.js';
 import axios from '../_cache/axiosOffline.js';
-import { ler, gravarSeMudou, novoIdNumerico } from '../_cache/storage.js';
+import { ler, gravarSeMudou, novoIdNumerico, idContaAtual } from '../_cache/storage.js';
+
+import {
+  NovaentradaDiario,
+  atualizarRegistroDiario,
+  excluirRegistroDiario
+} from '../Rotas_ESTUDAR/Registro_DIARIO/rotas_REGISTRO_DIARIO.js';
+
 
 export const CODIGOS_PADRAO_INSTITUICOES = {
   1: {
@@ -9,6 +17,10 @@ export const CODIGOS_PADRAO_INSTITUICOES = {
   2: {
     principal: "ETEC-2026",
     aceitos: ["ETEC-2026", "ETEC2026", "ETEC", "456"]
+  },
+  3: {
+    principal: "FATEC-2026",
+    aceitos: ["FATEC-2026", "FATEC2026", "FATEC", "789"]
   }
 };
 
@@ -36,13 +48,26 @@ const CATALOGO_INSTITUICOES_MOCK = [
     recursos: ["apoio", "avaliacoes", "denuncias"],
     foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRPmQOCCd63t7lBLcTyPM99VrcAUYqjOclpyPS83z1tQ&s",
     fundo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQA4QvHm7tw5dhzZ7xts0kSNKOSRv4boyzQR1UL4KbCefW164UbhJNtRfU&s=10"
+  },
+  {
+    id: 3,
+    codigo: CODIGOS_PADRAO_INSTITUICOES[3].principal,
+    codigosAceitos: CODIGOS_PADRAO_INSTITUICOES[3].aceitos,
+    nome: "FATEC Carapicuíba",
+    tipo: "Faculdade tecnológica",
+    local: "Carapicuíba/SP",
+    integrantes: 1840,
+    recursos: ["apoio", "avaliacoes", "denuncias"],
+    foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRPmQOCCd63t7lBLcTyPM99VrcAUYqjOclpyPS83z1tQ&s",
+    fundo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhCAIRSyJqm9p_EBE_YGjHQV5Erbj0NbXH_S02WoDwuw&s=10"
   }
 ];
 
-let MINHAS_INSTITUICOES_MOCK = JSON.parse(JSON.stringify(CATALOGO_INSTITUICOES_MOCK));
+let MINHAS_INSTITUICOES_MOCK = JSON.parse(
+  JSON.stringify(CATALOGO_INSTITUICOES_MOCK.filter((inst) => inst.id === 2))
+);
 
 let PARTICIPACAO_MOCK = {
-  1: { desde: "2025-03-10", nivel: 3, pontos: 420, pontosProximoNivel: 600 },
   2: { desde: "2025-02-15", nivel: 2, pontos: 280, pontosProximoNivel: 500 }
 };
 
@@ -227,7 +252,8 @@ let REDES_APOIO_MOCK = {
       email: "bem@estar.com",
       whatsapp: "11999999999",
       latitude: -23.5489,
-      longitude: -46.9327
+      longitude: -46.9327,
+      imagem: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80"
     },
     {
       id: 2,
@@ -241,7 +267,8 @@ let REDES_APOIO_MOCK = {
       email: "caps@jandira.sp.gov.br",
       whatsapp: "11988887777",
       latitude: -23.5284,
-      longitude: -46.9022
+      longitude: -46.9022,
+      imagem: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1000&q=80"
     },
     {
       id: 3,
@@ -255,7 +282,8 @@ let REDES_APOIO_MOCK = {
       email: "contato@menteviva.org.br",
       whatsapp: "11977776666",
       latitude: -23.5112,
-      longitude: -46.8765
+      longitude: -46.8765,
+      imagem: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80"
     },
     {
       id: 4,
@@ -269,7 +297,8 @@ let REDES_APOIO_MOCK = {
       email: "escuta@amigosdaescuta.org",
       whatsapp: "11966665555",
       latitude: -23.5325,
-      longitude: -46.7794
+      longitude: -46.7794,
+      imagem: "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=1000&q=80"
     }
   ],
   2: [
@@ -285,7 +314,8 @@ let REDES_APOIO_MOCK = {
       email: "acolher@redeapoio.org.br",
       whatsapp: "11955554444",
       latitude: -23.5276,
-      longitude: -46.9018
+      longitude: -46.9018,
+      imagem: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80"
     },
     {
       id: 6,
@@ -299,7 +329,8 @@ let REDES_APOIO_MOCK = {
       email: "contato@equilibriojovem.com.br",
       whatsapp: "11944443333",
       latitude: -23.5498,
-      longitude: -46.9345
+      longitude: -46.9345,
+      imagem: "https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&w=1000&q=80"
     }
   ]
 };
@@ -648,7 +679,7 @@ let comentariosNoticiasMock = {
       id: 103,
       autor: {
         nome: "Lucas",
-        titulo: "Controlador de majuus",
+        titulo: "Cara tranquilo",
         foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIn3eAEiH29gxUQAAM-nDqCZViwx0jSlx98TKc-sfLYXsrNERGm8bfyRM&s=10",
         registro: "10/03/2023",
         mensagens: 42
@@ -859,14 +890,30 @@ function normalizarCodigoConvite(codigo = "") {
 function enriquecerInstituicaoComCodigo(inst) {
   if (!inst) return inst;
   const padrao = CODIGOS_PADRAO_INSTITUICOES[Number(inst.id)];
-  if (!padrao) return inst;
+  if (!padrao) return { ...inst, turmaId: inst.turmaId ?? `padrao-${inst.id}` };
   return {
     ...inst,
+    turmaId: inst.turmaId ?? `padrao-${inst.id}`,
     codigo: inst.codigo || padrao.principal,
     codigosAceitos: Array.isArray(inst.codigosAceitos) && inst.codigosAceitos.length > 0
       ? inst.codigosAceitos
       : padrao.aceitos
   };
+}
+
+// Simula os convites que futuramente serão emitidos pela API da instituição.
+// Não é uma tela de administração e não gera códigos seguros para produção.
+export function cadastrarConviteTurmaLocal(instituicaoId, turmaId, codigo) {
+  const inst = CATALOGO_INSTITUICOES_MOCK.find(i => String(i.id) === String(instituicaoId));
+  const normalizado = normalizarCodigoConvite(codigo);
+  if (!inst || !turmaId || !normalizado) throw new Error('Instituição, turma e código válidos são obrigatórios.');
+  const convites = ler('convites', [], 'turma');
+  const ocupado = [...CATALOGO_INSTITUICOES_MOCK, ...convites].some(i =>
+    [i.codigo, ...(i.codigosAceitos || [])].some(c => normalizarCodigoConvite(c) === normalizado));
+  if (ocupado) throw new Error('Código já cadastrado.');
+  const convite = { ...inst, turmaId: String(turmaId), codigo: String(codigo).trim(), codigosAceitos: [String(codigo).trim()] };
+  gravarSeMudou('convites', [...convites, convite], 'turma');
+  return convite;
 }
 
 function encontrarNoCatalogoPorCodigo(codigo) {
@@ -875,6 +922,7 @@ function encontrarNoCatalogoPorCodigo(codigo) {
 
   const baseBusca = [
     ...CATALOGO_INSTITUICOES_MOCK,
+    ...ler('convites', [], 'turma'),
     ...MINHAS_INSTITUICOES_MOCK.filter(
       (item) => !CATALOGO_INSTITUICOES_MOCK.some((cat) => Number(cat.id) === Number(item.id))
     )
@@ -904,20 +952,112 @@ function notificarAtualizacaoInstituicoes() {
   }
 }
 
+// Cada código aponta para uma turma estável; aliases do código não criam turmas.
+// A interface atual permite um vínculo de turma por instituição em cada conta.
+function vinculoAtual(instituicaoId) {
+  if (!idContaAtual()) return null;
+  return MINHAS_INSTITUICOES_MOCK.find(inst => String(inst.id) === String(instituicaoId)) || null;
+}
+
+const gradeVazia = () => ({ segunda: [], terca: [], quarta: [], quinta: [], sexta: [] });
+
+function chaveTurma(inst) {
+  // Codificação sem colisões, inclusive para identificadores vindos da API futura.
+  return Array.from(JSON.stringify([String(inst.id), String(inst.turmaId)]),
+    c => c.codePointAt(0).toString(16)).join('-');
+}
+
+function conteudoInicialTurma(inst) {
+  const id = Number(inst.id);
+  const padrao = inst.turmaId === `padrao-${inst.id}`;
+  const grade = padrao ? BASE_INSTITUICOES_OFFLINE.GRADE_AULAS_SEMANA_MOCK[id] : null;
+  return {
+    aulas: (padrao && BASE_INSTITUICOES_OFFLINE.AULAS_MOCK[id]) || [],
+    grade: Object.fromEntries(Object.entries(grade || gradeVazia()).map(([dia, aulas]) => [dia,
+      aulas.map(aula => ({ ...aula, status: aula.status === 'avaliada' ? 'pendente' : aula.status }))])),
+    redesApoio: (padrao && BASE_INSTITUICOES_OFFLINE.REDES_APOIO_MOCK[id]) || [],
+    noticias: padrao ? BASE_INSTITUICOES_OFFLINE.noticias.filter(n => Number(n.instituicaoId) === id)
+      .map(({ curtidaPeloUsuario, ...n }) => n) : []
+  };
+}
+
+function lerConteudoTurma(inst) {
+  if(inst.integrado) {const v=cacheSnapshot(inst.id);return v ? {aulas:v.aulas,grade:v.grade,redesApoio:v.redesApoio,noticias:v.noticias} : {aulas:[],grade:gradeVazia(),redesApoio:[],noticias:[]};}
+  return ler(chaveTurma(inst), conteudoInicialTurma(inst), 'turma');
+}
+
+// Ponto de integração para o futuro painel institucional/API. Não é autorização
+// de administrador: no protótipo offline, qualquer script da origem tem acesso.
+export function salvarConteudoTurmaLocal(instituicaoId, turmaId, alteracoes) {
+  if (instituicaoId == null || !turmaId) throw new Error('Instituição e turma são obrigatórias.');
+  const inst = { id: instituicaoId, turmaId };
+  const anterior = lerConteudoTurma(inst);
+  const novo = { ...anterior };
+  for (const campo of ['aulas', 'grade', 'redesApoio', 'noticias']) {
+    if (!(campo in alteracoes)) continue;
+    if (campo === 'grade') {
+      if (!alteracoes.grade || typeof alteracoes.grade !== 'object' || Array.isArray(alteracoes.grade)) throw new Error('Grade inválida.');
+      novo.grade = Object.fromEntries(Object.entries(alteracoes.grade).map(([dia, aulas]) => [dia,
+        aulas.map(aula => ({ ...aula, status: aula.status === 'avaliada' ? 'pendente' : aula.status }))]));
+    } else {
+      if (!Array.isArray(alteracoes[campo])) throw new Error(`Lista inválida: ${campo}`);
+      novo[campo] = alteracoes[campo];
+    }
+  }
+  novo.noticias = novo.noticias.map(({ curtidaPeloUsuario, ...n }) => ({ ...n, instituicaoId, turmaId }));
+  gravarSeMudou(chaveTurma(inst), novo, 'turma');
+  return novo;
+}
+
+function chaveInteracao(inst, noticiaId) {
+  return `${chaveTurma(inst)}:${noticiaId}`;
+}
+
+function noticiasDaConta() {
+  const estados = ler('interacoesNoticiasTurma', {}, true);
+  const legadas = ler('noticiasInstituicoes', BASE_INSTITUICOES_OFFLINE.noticias, true);
+  return MINHAS_INSTITUICOES_MOCK.filter(inst => vinculoAtual(inst.id)).flatMap(inst => {
+    const oficiais = lerConteudoTurma(inst).noticias;
+    // Preserva publicações locais anteriores apenas na conta que as criou.
+    // Não promove automaticamente conteúdo particular ao catálogo compartilhado.
+    const antigas = (Array.isArray(legadas) ? legadas : []).filter(n =>
+      String(n.instituicaoId) === String(inst.id) && !BASE_INSTITUICOES_OFFLINE.noticias.some(b => String(b.id) === String(n.id)) &&
+      !oficiais.some(b => String(b.id) === String(n.id)) && inst.turmaId === `padrao-${inst.id}`);
+    return [...oficiais, ...antigas].map(n => {
+      const legado = inst.turmaId === `padrao-${inst.id}` && Array.isArray(legadas) ? legadas.find(l => String(l.id) === String(n.id) && String(l.instituicaoId) === String(inst.id)) : null;
+      const estado = estados[chaveInteracao(inst, n.id)] || {};
+      const curtida = inst.integrado ? !!n.curtidaPeloUsuario : estado.curtidaPeloUsuario ?? legado?.curtidaPeloUsuario ?? false;
+      return {
+        ...n, turmaId: inst.turmaId, nova: estado.nova ?? legado?.nova ?? n.nova ?? true,
+        curtidaPeloUsuario: curtida, curtidas: inst.integrado ? Number(n.curtidas)||0 : Math.max(0, (Number(n.curtidas) || 0) + Number(curtida) - Number(antigas.includes(n) && !!n.curtidaPeloUsuario))
+      };
+    });
+  });
+}
+
+function salvarInteracaoNoticia(noticia) {
+  const inst = vinculoAtual(noticia.instituicaoId);
+  if (!inst) return;
+  const estados = ler('interacoesNoticiasTurma', {}, true);
+  estados[chaveInteracao(inst, noticia.id)] = { nova: noticia.nova, curtidaPeloUsuario: noticia.curtidaPeloUsuario };
+  gravarSeMudou('interacoesNoticiasTurma', estados, true);
+}
+
+async function atualizarVinculosRemotos(){
+  await sincronizar(); carregarEstadoInstituicoes();
+}
+function rotaPublicacao(id){const n=noticias.find(n=>String(n.id)===String(id));return n&&integrado(n.instituicaoId)?n.instituicaoId:null;}
 function carregarEstadoInstituicoes() {
   const listaSalva = ler('instituicoes', BASE_INSTITUICOES_OFFLINE.MINHAS_INSTITUICOES_MOCK, true);
   MINHAS_INSTITUICOES_MOCK = Array.isArray(listaSalva)
-    ? listaSalva.map(enriquecerInstituicaoComCodigo)
+    ? listaSalva.map(i=>({...enriquecerInstituicaoComCodigo(i),...(cacheSnapshot(i.id)?.instituicao||{})}))
     : [];
   PARTICIPACAO_MOCK = ler('participacaoInstituicoes', BASE_INSTITUICOES_OFFLINE.PARTICIPACAO_MOCK, true);
-  AULAS_MOCK = ler('aulasInstituicoes', BASE_INSTITUICOES_OFFLINE.AULAS_MOCK, true);
-  GRADE_AULAS_SEMANA_MOCK = ler('gradeInstituicoes', BASE_INSTITUICOES_OFFLINE.GRADE_AULAS_SEMANA_MOCK, true);
   AVALIACOES_AULAS_MOCK = ler('avaliacoesInstituicoes', BASE_INSTITUICOES_OFFLINE.AVALIACOES_AULAS_MOCK, true);
-  REDES_APOIO_MOCK = ler('redesApoioInstituicoes', BASE_INSTITUICOES_OFFLINE.REDES_APOIO_MOCK, true);
   LOCAIS_DENUNCIA_MOCK = ler('locaisDenunciaInstituicoes', BASE_INSTITUICOES_OFFLINE.LOCAIS_DENUNCIA_MOCK, true);
   DENUNCIAS_INSTITUICAO_MOCK = ler('denunciasInstituicoes', BASE_INSTITUICOES_OFFLINE.DENUNCIAS_INSTITUICAO_MOCK, true);
   DETALHES_DENUNCIAS_MOCK = ler('detalhesDenunciasInstituicoes', BASE_INSTITUICOES_OFFLINE.DETALHES_DENUNCIAS_MOCK, true);
-  noticias = ler('noticiasInstituicoes', BASE_INSTITUICOES_OFFLINE.noticias, true);
+  noticias = noticiasDaConta();
   comentariosNoticiasMock = ler('comentariosNoticias', BASE_INSTITUICOES_OFFLINE.comentariosNoticiasMock, true);
   perguntasNoticiasMock = ler('perguntasNoticias', BASE_INSTITUICOES_OFFLINE.perguntasNoticiasMock, true);
 }
@@ -925,14 +1065,10 @@ function carregarEstadoInstituicoes() {
 function persistirEstadoInstituicoes() {
   gravarSeMudou('instituicoes', MINHAS_INSTITUICOES_MOCK, true);
   gravarSeMudou('participacaoInstituicoes', PARTICIPACAO_MOCK, true);
-  gravarSeMudou('aulasInstituicoes', AULAS_MOCK, true);
-  gravarSeMudou('gradeInstituicoes', GRADE_AULAS_SEMANA_MOCK, true);
   gravarSeMudou('avaliacoesInstituicoes', AVALIACOES_AULAS_MOCK, true);
-  gravarSeMudou('redesApoioInstituicoes', REDES_APOIO_MOCK, true);
   gravarSeMudou('locaisDenunciaInstituicoes', LOCAIS_DENUNCIA_MOCK, true);
   gravarSeMudou('denunciasInstituicoes', DENUNCIAS_INSTITUICAO_MOCK, true);
   gravarSeMudou('detalhesDenunciasInstituicoes', DETALHES_DENUNCIAS_MOCK, true);
-  gravarSeMudou('noticiasInstituicoes', noticias, true);
   gravarSeMudou('comentariosNoticias', comentariosNoticiasMock, true);
   gravarSeMudou('perguntasNoticias', perguntasNoticiasMock, true);
 }
@@ -1050,7 +1186,7 @@ export function escutarNovasMensagensDenuncia(
   const verificar = async () => {
     if (!ativo) return;
     const ultimoId = typeof obterUltimoId === "function" ? obterUltimoId() : 0;
-    const novas = await obterMensagensDenuncia(instituicaoId, denunciaId, ultimoId);
+    const novas = await obterMensagensDenuncia(instituicaoId, denunciaId, ultimoId).catch(()=>[]);
     if (ativo && Array.isArray(novas) && novas.length > 0) {
       aoReceberMensagens(novas);
     }
@@ -1065,6 +1201,8 @@ export function escutarNovasMensagensDenuncia(
 
 export async function obterMinhasInstituicoes() {
   carregarEstadoInstituicoes();
+  if(typeof window!=='undefined' && Object.keys(tokens()).length) await atualizarVinculosRemotos();
+
 
   let url = "http://sua-api.com/api/instituicoes/minhas";
   try {
@@ -1078,6 +1216,8 @@ export async function obterMinhasInstituicoes() {
 
 export async function pesquisarMinhasInstituicoes(termoBusca = "") {
   carregarEstadoInstituicoes();
+  if(typeof window!=='undefined' && Object.keys(tokens()).length) await atualizarVinculosRemotos();
+
 
   let url = `http://sua-api.com/api/instituicoes/minhas/pesquisar?q=${encodeURIComponent(termoBusca)}`;
   try {
@@ -1095,12 +1235,33 @@ export async function pesquisarMinhasInstituicoes(termoBusca = "") {
   }
 }
 
+
+function obterDataHojeISO() {
+  const hoje = new Date();
+  const ano = hoje.getFullYear();
+  const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+  const dia = String(hoje.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
+export function usuarioParticipaDaInstituicao(instituicaoId) {
+  carregarEstadoInstituicoes();
+  return MINHAS_INSTITUICOES_MOCK.some(
+    (inst) => Number(inst.id) === Number(instituicaoId)
+  );
+}
+
 /**
- * Busca instituição por código padrão (ex: "SENAI-2026", "SENAI", "123", "ETEC-2026", "ETEC", "456").
+ * Busca instituição por código padrão (ex: "SENAI-2026", "123", "ETEC-2026", "456", "FATEC-2026", "789").
  * Funciona mesmo após o usuário desvincular a instituição, permitindo simular a entrada novamente.
  */
 export async function buscarInstituicaoPorCodigo(codigo) {
   carregarEstadoInstituicoes();
+  if(typeof document!=='undefined' && /^[A-Z0-9]{4}-?[A-Z0-9]{4}$/i.test(String(codigo).trim())) {
+    const inst=await rpc('buscar',{codigo}); if(!inst)return null;
+    const jaVinculada=MINHAS_INSTITUICOES_MOCK.some(i=>i.id===inst.id);return {...inst,jaVinculada,jaParticipa:jaVinculada};
+  }
+
 
   let url = `http://sua-api.com/api/instituicoes/codigo/${encodeURIComponent(codigo || "")}`;
   try {
@@ -1117,17 +1278,27 @@ export async function buscarInstituicaoPorCodigo(codigo) {
 
     return {
       ...encontrada,
-      jaVinculada
+      jaVinculada,
+      jaParticipa: jaVinculada
     };
   }
 }
 
 /**
- * Simula a vinculação (se juntar) a uma instituição através do código de convite ou ID/objeto.
- * Persiste automaticamente no cache local e dispara o evento "instituicoesAtualizadas".
+ * Vincula o usuário a uma instituição pelo código de convite ou objeto retornado pela busca.
+ * Bloqueia caso já faça parte (só permite entrar de novo se sair antes).
+ * Na primeira entrada, grava a data de hoje e inicia o nível em 0.
  */
 export async function entrarInstituicaoPorCodigo(codigoOuInstituicao) {
   carregarEstadoInstituicoes();
+  const codigoReal=typeof codigoOuInstituicao==='object'?codigoOuInstituicao?.codigo:codigoOuInstituicao;
+  if(typeof document!=='undefined' && /^[A-Z0-9]{4}-?[A-Z0-9]{4}$/i.test(String(codigoReal).trim())) {
+    try {const inst=await rpc('entrar',{codigo:codigoReal,alunoId:idContaAtual()});if(!inst)return {sucesso:false,mensagem:'Código inválido ou expirado.'};
+      const {token,...publico}=inst;salvarToken(inst.id,token);MINHAS_INSTITUICOES_MOCK=[publico,...MINHAS_INSTITUICOES_MOCK.filter(i=>i.id!==inst.id)];PARTICIPACAO_MOCK[inst.id]={desde:obterDataHojeISO(),nivel:0,pontos:0,pontosProximoNivel:100};persistirEstadoInstituicoes();notificarAtualizacaoInstituicoes();return {sucesso:true,instituicao:publico,jaVinculada:false,jaParticipa:true};
+    } catch(e){return {sucesso:false,mensagem:e.message,erro:e.message};}
+  }
+
+  if (!idContaAtual()) return { sucesso: false, mensagem: "Entre em uma conta para vincular a turma." };
 
   const codigo =
     typeof codigoOuInstituicao === "object" && codigoOuInstituicao !== null
@@ -1139,47 +1310,67 @@ export async function entrarInstituicaoPorCodigo(codigoOuInstituicao) {
     const resposta = await axios.post(url, { codigo });
     return resposta.data;
   } catch (error) {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-
-    let instituicaoEncontrada = encontrarNoCatalogoPorCodigo(codigo);
-
-    if (
-      !instituicaoEncontrada &&
-      typeof codigoOuInstituicao === "object" &&
-      codigoOuInstituicao !== null &&
-      codigoOuInstituicao.id != null
-    ) {
-      const doCatalogo = CATALOGO_INSTITUICOES_MOCK.find(
-        (item) => Number(item.id) === Number(codigoOuInstituicao.id)
-      );
-      instituicaoEncontrada = doCatalogo
-        ? JSON.parse(JSON.stringify(doCatalogo))
-        : enriquecerInstituicaoComCodigo({ ...codigoOuInstituicao });
-    }
-
-    if (!instituicaoEncontrada) {
+    if (error.response?.status === 409) {
+      const msg =
+        error.response.data?.mensagem ||
+        error.response.data?.erro ||
+        "Você já faz parte desta instituição.";
       return {
         sucesso: false,
-        jaVinculada: false,
+        jaVinculada: true,
+        jaParticipa: true,
         instituicao: null,
-        erro: "Código inválido ou instituição não encontrada."
+        mensagem: msg,
+        erro: msg
       };
     }
 
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const instituicaoEncontrada = encontrarNoCatalogoPorCodigo(codigo);
+
+    if (!instituicaoEncontrada) {
+      const msg = "Código inválido ou instituição não encontrada.";
+      return {
+        sucesso: false,
+        jaVinculada: false,
+        jaParticipa: false,
+        instituicao: null,
+        mensagem: msg,
+        erro: msg
+      };
+    }
+
+    const idInstituicao = Number(instituicaoEncontrada.id);
     const existente = MINHAS_INSTITUICOES_MOCK.find(
-      (inst) => Number(inst.id) === Number(instituicaoEncontrada.id)
+      (inst) => Number(inst.id) === idInstituicao
     );
 
     if (existente) {
+      const msg = "Você já faz parte desta instituição. Saia dela para poder entrar novamente.";
       return {
-        sucesso: true,
+        sucesso: false,
         jaVinculada: true,
-        instituicao: existente
+        jaParticipa: true,
+        instituicao: existente,
+        mensagem: msg,
+        erro: msg
+      };
+    }
+
+    const primeiraEntrada = !PARTICIPACAO_MOCK[idInstituicao];
+
+    if (primeiraEntrada) {
+      PARTICIPACAO_MOCK[idInstituicao] = {
+        desde: obterDataHojeISO(),
+        nivel: 0,
+        pontos: 0,
+        pontosProximoNivel: 100
       };
     }
 
     const novaVinculada = {
-      ...instituicaoEncontrada,
+      ...enriquecerInstituicaoComCodigo(instituicaoEncontrada),
       integrantes: Number(instituicaoEncontrada.integrantes || 0) + 1
     };
 
@@ -1190,16 +1381,24 @@ export async function entrarInstituicaoPorCodigo(codigoOuInstituicao) {
     return {
       sucesso: true,
       jaVinculada: false,
-      instituicao: novaVinculada
+      jaParticipa: false,
+      primeiraEntrada,
+      instituicao: novaVinculada,
+      participacao: PARTICIPACAO_MOCK[idInstituicao]
     };
   }
 }
 
+export const entrarNaInstituicao = entrarInstituicaoPorCodigo;
+
 /**
  * Remove/desvincula o usuário de uma instituição e persiste no cache local.
+ * Por padrão preserva o histórico de participação caso o usuário volte depois.
  */
-export async function sairDaInstituicao(id) {
+export async function sairDaInstituicao(id, resetarParticipacao = false) {
   carregarEstadoInstituicoes();
+  if(integrado(id)){await remoto(id,'sair');salvarToken(id,null);}
+
 
   let url = `http://sua-api.com/api/instituicoes/${id}/sair`;
   try {
@@ -1207,10 +1406,16 @@ export async function sairDaInstituicao(id) {
     return resposta.data;
   } catch (error) {
     await new Promise((resolve) => setTimeout(resolve, 0));
+    const idNum = Number(id);
     const antes = MINHAS_INSTITUICOES_MOCK.length;
     MINHAS_INSTITUICOES_MOCK = MINHAS_INSTITUICOES_MOCK.filter(
-      (item) => Number(item.id) !== Number(id)
+      (item) => Number(item.id) !== idNum
     );
+
+    if (resetarParticipacao) {
+      delete PARTICIPACAO_MOCK[idNum];
+    }
+
     persistirEstadoInstituicoes();
     notificarAtualizacaoInstituicoes();
     return antes !== MINHAS_INSTITUICOES_MOCK.length;
@@ -1219,6 +1424,8 @@ export async function sairDaInstituicao(id) {
 
 export async function obterInstituicaoId(id) {
   carregarEstadoInstituicoes();
+  if(integrado(id))return {...(await snapshot(id)).instituicao,jaVinculada:true,jaParticipa:true};
+
 
   let url = `http://sua-api.com/api/instituicoes/${id}`;
   try {
@@ -1226,12 +1433,17 @@ export async function obterInstituicaoId(id) {
     return resposta.data;
   } catch (error) {
     await new Promise((resolve) => setTimeout(resolve, 0));
+    const idNum = Number(id);
+    const vinculada = MINHAS_INSTITUICOES_MOCK.find((inst) => Number(inst.id) === idNum);
     const instituicao =
-      MINHAS_INSTITUICOES_MOCK.find((inst) => inst.id === Number(id)) ||
-      CATALOGO_INSTITUICOES_MOCK.find((inst) => inst.id === Number(id));
+      vinculada || CATALOGO_INSTITUICOES_MOCK.find((inst) => Number(inst.id) === idNum);
+
     if (instituicao) {
+      const jaVinculada = Boolean(vinculada);
       return {
         ...instituicao,
+        jaVinculada,
+        jaParticipa: jaVinculada,
         email: "contato@escola.sp.gov.br",
         telefone: "(11) 4789-0000",
         verificada: true
@@ -1250,12 +1462,31 @@ export async function obterParticipacaoInstituicao(instituicaoId) {
     return resposta.data;
   } catch (error) {
     await new Promise((resolve) => setTimeout(resolve, 0));
-    return PARTICIPACAO_MOCK[Number(instituicaoId)] || PARTICIPACAO_MOCK[1];
+    const idNum = Number(instituicaoId);
+    const estaVinculado = MINHAS_INSTITUICOES_MOCK.some(
+      (inst) => Number(inst.id) === idNum
+    );
+
+    if (!estaVinculado) return null;
+
+    if (!PARTICIPACAO_MOCK[idNum]) {
+      PARTICIPACAO_MOCK[idNum] = {
+        desde: obterDataHojeISO(),
+        nivel: 0,
+        pontos: 0,
+        pontosProximoNivel: 100
+      };
+      persistirEstadoInstituicoes();
+    }
+
+    return PARTICIPACAO_MOCK[idNum];
   }
 }
 
 export async function obterAulasInstituicao(instituicaoId) {
   carregarEstadoInstituicoes();
+  if(integrado(instituicaoId))return (await snapshot(instituicaoId)).aulas;
+
 
   let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/aulas`;
   try {
@@ -1263,12 +1494,33 @@ export async function obterAulasInstituicao(instituicaoId) {
     return resposta.data;
   } catch (error) {
     await new Promise((resolve) => setTimeout(resolve, 0));
-    return AULAS_MOCK[Number(instituicaoId)] || AULAS_MOCK[1];
+    const inst = vinculoAtual(instituicaoId);
+    if (!inst) return [];
+    return (lerConteudoTurma(inst).aulas || []).map((aula) => ({
+      ...aula,
+      instituicaoId: Number(inst.id),
+      proximaAula: aula.proximaAula
+        ? { ...aula.proximaAula, instituicaoId: Number(inst.id) }
+        : aula.proximaAula,
+    }));
   }
+}
+
+function avaliacoesDoVinculo(inst) {
+  const idNum = Number(inst.id);
+  return (AVALIACOES_AULAS_MOCK[idNum] || []).filter((av) => {
+    const mesmaTurma =
+      String(av.turmaId ?? `padrao-${idNum}`) === String(inst.turmaId);
+    const mesmaInstituicao =
+      av.instituicaoId == null || Number(av.instituicaoId) === idNum;
+    return mesmaTurma && mesmaInstituicao;
+  });
 }
 
 export async function obterGradeAulasInstituicao(instituicaoId) {
   carregarEstadoInstituicoes();
+  if(integrado(instituicaoId)){const v=await snapshot(instituicaoId),inst=v.instituicao;const aval=avaliacoesDoVinculo(inst);return Object.fromEntries(Object.entries(v.grade).map(([dia,aulas])=>[dia,aulas.map(a=>({...a,instituicaoId:inst.id,instituicaoNome:inst.nome,instituicaoFoto:inst.foto,instituicaoFundo:inst.fundo,status:aval.some(av=>String(av.aulaId)===String(a.id)&&av.data===obterDataHojeISO())?'avaliada':a.status}))]));}
+
 
   let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/grade-aulas`;
   try {
@@ -1276,14 +1528,29 @@ export async function obterGradeAulasInstituicao(instituicaoId) {
     return resposta.data;
   } catch (error) {
     await new Promise((resolve) => setTimeout(resolve, 0));
-    return (
-      GRADE_AULAS_SEMANA_MOCK[Number(instituicaoId)] || {
-        segunda: [],
-        terca: [],
-        quarta: [],
-        quinta: [],
-        sexta: []
-      }
+    const inst = vinculoAtual(instituicaoId);
+    if (!inst) return gradeVazia();
+    const idNum = Number(inst.id);
+    const grade = lerConteudoTurma(inst).grade;
+    const avaliacoes = avaliacoesDoVinculo(inst);
+    return Object.fromEntries(
+      Object.entries(grade).map(([dia, aulas]) => [
+        dia,
+        aulas.map((aula) => ({
+          ...aula,
+          instituicaoId: idNum,
+          instituicaoNome: inst.nome,
+          instituicaoFoto: inst.foto,
+          instituicaoFundo: inst.fundo,
+          status: avaliacoes.some((av) =>
+            av.aulaId != null
+              ? String(av.aulaId) === String(aula.id)
+              : av.titulo === aula.nome,
+          )
+            ? "avaliada"
+            : aula.status,
+        })),
+      ]),
     );
   }
 }
@@ -1297,12 +1564,195 @@ export async function obterAvaliacoesAulasInstituicao(instituicaoId) {
     return resposta.data;
   } catch (error) {
     await new Promise((resolve) => setTimeout(resolve, 0));
-    return AVALIACOES_AULAS_MOCK[Number(instituicaoId)] || [];
+    const inst = vinculoAtual(instituicaoId);
+    return inst ? avaliacoesDoVinculo(inst) : [];
   }
+}
+
+export async function criarAvaliacaoAulaInstituicao(instituicaoId, dados) {
+  carregarEstadoInstituicoes();
+  if(integrado(instituicaoId) && (AVALIACOES_AULAS_MOCK[Number(instituicaoId)]||[]).some(a=>String(a.aulaId)===String(dados.aulaId)&&a.data===(dados.data||obterDataHojeISO())))throw new Error('Esta aula já foi avaliada nesta data.');
+
+  const idNum = Number(instituicaoId);
+  const inst =
+    vinculoAtual(idNum) ||
+    MINHAS_INSTITUICOES_MOCK.find((i) => Number(i.id) === idNum) ||
+    CATALOGO_INSTITUICOES_MOCK.find((i) => Number(i.id) === idNum);
+
+  const dataHoje = dados.data || obterDataHojeISO();
+  const horaAtual = dados.hora || obterHoraAtualFormatada();
+  const conteudo = (dados.conteudo ?? dados.relato ?? "").trim();
+  const foto = dados.foto && dados.foto !== "sim" ? dados.foto : null;
+  const audio = dados.audio && dados.audio !== "sim" ? dados.audio : null;
+  const instituicaoLogo =
+    inst?.foto || inst?.imagem || dados.instituicaoLogo || "";
+  const instituicaoNome = inst?.nome || dados.instituicaoNome || "";
+
+  const registroDiario = await NovaentradaDiario({
+    titulo: dados.titulo || "",
+    humor: dados.humor || "normal",
+    data: dataHoje,
+    hora: horaAtual,
+    conteudo,
+    relato: conteudo,
+    foto,
+    audio,
+    estresse: dados.estresse ?? null,
+    influencias: Array.isArray(dados.influencias) ? dados.influencias : [],
+    impactos: Array.isArray(dados.impactos) ? dados.impactos : [],
+    instituicaoId: idNum,
+    instituicaoNome,
+    instituicaoLogo,
+    aulaId: dados.aulaId ?? null,
+    origem: "avaliacao_aula",
+  });
+
+  const novaAvaliacao = {
+    id: novoIdNumerico(),
+    registroDiarioId: registroDiario.id,
+    instituicaoId: idNum,
+    turmaId: inst?.turmaId ?? `padrao-${idNum}`,
+    aulaId: dados.aulaId ?? null,
+    titulo: dados.titulo || "",
+    sigla: dados.sigla || "",
+    curso: dados.curso || "",
+    humor: dados.humor || "normal",
+    hora: horaAtual,
+    data: dataHoje,
+    conteudo,
+    foto,
+    audio,
+    estresse: dados.estresse ?? 3,
+    influencias: Array.isArray(dados.influencias) ? dados.influencias : [],
+    impactos: Array.isArray(dados.impactos) ? dados.impactos : [],
+    instituicaoNome,
+    instituicaoLogo,
+  };
+
+  try {
+    await axios.post(
+      `http://sua-api.com/api/instituicoes/${idNum}/avaliacoes-aulas`,
+      novaAvaliacao
+    );
+  } catch { }
+
+  if(integrado(idNum)) {try {await remoto(idNum,'avaliacaoSalvar',{dados:novaAvaliacao});}catch(e){await excluirRegistroDiario(registroDiario.id);throw e;}}
+  if (!Array.isArray(AVALIACOES_AULAS_MOCK[idNum])) {
+    AVALIACOES_AULAS_MOCK[idNum] = [];
+  }
+  AVALIACOES_AULAS_MOCK[idNum] = [
+    novaAvaliacao,
+    ...AVALIACOES_AULAS_MOCK[idNum],
+  ];
+  persistirEstadoInstituicoes();
+
+  return novaAvaliacao;
+}
+
+export async function atualizarAvaliacaoAulaInstituicao(
+  instituicaoId,
+  avaliacaoId,
+  dados
+) {
+  carregarEstadoInstituicoes();
+  const idNum = Number(instituicaoId);
+  const lista = AVALIACOES_AULAS_MOCK[idNum] || [];
+  const existente = lista.find(
+    (item) => String(item.id) === String(avaliacaoId)
+  );
+  if (!existente) return null;
+
+  const conteudo = (
+    dados.conteudo ??
+    dados.relato ??
+    existente.conteudo ??
+    ""
+  ).trim();
+  const foto = dados.foto && dados.foto !== "sim" ? dados.foto : null;
+  const audio = dados.audio && dados.audio !== "sim" ? dados.audio : null;
+
+  const atualizada = {
+    ...existente,
+    humor: dados.humor ?? existente.humor,
+    conteudo,
+    foto,
+    audio,
+    estresse: dados.estresse ?? existente.estresse ?? 3,
+    influencias: Array.isArray(dados.influencias)
+      ? dados.influencias
+      : existente.influencias || [],
+    impactos: Array.isArray(dados.impactos)
+      ? dados.impactos
+      : existente.impactos || [],
+  };
+
+  try {
+    await axios.put(
+      `http://sua-api.com/api/instituicoes/${idNum}/avaliacoes-aulas/${avaliacaoId}`,
+      atualizada
+    );
+  } catch { }
+
+  if(integrado(idNum)) await remoto(idNum,'avaliacaoSalvar',{dados:atualizada});
+  AVALIACOES_AULAS_MOCK[idNum] = lista.map((item) =>
+    String(item.id) === String(avaliacaoId) ? atualizada : item
+  );
+  persistirEstadoInstituicoes();
+
+  if (existente.registroDiarioId != null) {
+    await atualizarRegistroDiario(existente.registroDiarioId, {
+      humor: atualizada.humor,
+      conteudo: atualizada.conteudo,
+      relato: atualizada.conteudo,
+      foto: atualizada.foto,
+      audio: atualizada.audio,
+      estresse: atualizada.estresse,
+      influencias: atualizada.influencias,
+      impactos: atualizada.impactos,
+      instituicaoId: idNum,
+      instituicaoNome: atualizada.instituicaoNome,
+      instituicaoLogo: atualizada.instituicaoLogo,
+    });
+  }
+
+  return atualizada;
+}
+
+export async function excluirAvaliacaoAulaInstituicao(
+  instituicaoId,
+  avaliacaoId
+) {
+  carregarEstadoInstituicoes();
+  const idNum = Number(instituicaoId);
+  const lista = AVALIACOES_AULAS_MOCK[idNum] || [];
+  const existente = lista.find(
+    (item) => String(item.id) === String(avaliacaoId)
+  );
+  if (!existente) return false;
+
+  try {
+    await axios.delete(
+      `http://sua-api.com/api/instituicoes/${idNum}/avaliacoes-aulas/${avaliacaoId}`
+    );
+  } catch { }
+
+  if(integrado(idNum)) await remoto(idNum,'avaliacaoExcluir',{avaliacaoId});
+  AVALIACOES_AULAS_MOCK[idNum] = lista.filter(
+    (item) => String(item.id) !== String(avaliacaoId)
+  );
+  persistirEstadoInstituicoes();
+
+  if (existente.registroDiarioId != null) {
+    await excluirRegistroDiario(existente.registroDiarioId);
+  }
+
+  return true;
 }
 
 export async function obterFeedNoticias(termoBusca = "", instituicoesIds = []) {
   carregarEstadoInstituicoes();
+  if(typeof window!=='undefined' && Object.keys(tokens()).length) await atualizarVinculosRemotos();
+
 
   const params = new URLSearchParams();
   if (termoBusca.trim()) params.append("q", termoBusca.trim());
@@ -1311,9 +1761,8 @@ export async function obterFeedNoticias(termoBusca = "", instituicoesIds = []) {
   }
 
   const queryString = params.toString();
-  let url = `http://sua-api.com/api/instituicoes/noticias/feed${
-    queryString ? `?${queryString}` : ""
-  }`;
+  let url = `http://sua-api.com/api/instituicoes/noticias/feed${queryString ? `?${queryString}` : ""
+    }`;
 
   try {
     const resposta = await axios.get(url);
@@ -1342,6 +1791,8 @@ export async function obterFeedNoticias(termoBusca = "", instituicoesIds = []) {
 
 export async function obterNoticiasInstituicao(instituicaoId) {
   carregarEstadoInstituicoes();
+  if(typeof window!=='undefined' && Object.keys(tokens()).length) await atualizarVinculosRemotos();
+
 
   let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/noticias`;
   try {
@@ -1357,6 +1808,8 @@ export async function obterNoticiasInstituicao(instituicaoId) {
 
 export async function obterNoticiaPorId(noticiaId) {
   carregarEstadoInstituicoes();
+  if(typeof window!=='undefined' && Object.keys(tokens()).length) await atualizarVinculosRemotos();
+
 
   let url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}`;
   try {
@@ -1372,28 +1825,30 @@ export async function obterNoticiaPorId(noticiaId) {
 
 export async function alternarCurtidaNoticia(noticiaId) {
   carregarEstadoInstituicoes();
+  if(typeof document!=='undefined' && Object.keys(tokens()).length){await atualizarVinculosRemotos();const inst=rotaPublicacao(noticiaId);if(inst){const resultado=await remoto(inst,'noticiaCurtir',{noticiaId});await snapshot(inst);return resultado;}if(Number(noticiaId)>10000)throw new Error('Publicação indisponível.');}
   try {
 
-  let url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/curtir`;
-  try {
-    const resposta = await axios.post(url);
-    return resposta.data;
-  } catch (error) {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    const noticia = noticias.find(
-      (item) => Number(item.id) === Number(noticiaId)
-    );
-    if (!noticia) return null;
+    let url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/curtir`;
+    try {
+      const resposta = await axios.post(url);
+      return resposta.data;
+    } catch (error) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const noticia = noticias.find(
+        (item) => Number(item.id) === Number(noticiaId)
+      );
+      if (!noticia) return null;
 
-    noticia.curtidaPeloUsuario = !noticia.curtidaPeloUsuario;
-    noticia.curtidas += noticia.curtidaPeloUsuario ? 1 : -1;
+      noticia.curtidaPeloUsuario = !noticia.curtidaPeloUsuario;
+      noticia.curtidas += noticia.curtidaPeloUsuario ? 1 : -1;
+      salvarInteracaoNoticia(noticia);
 
-    return {
-      id: noticia.id,
-      curtidas: noticia.curtidas,
-      curtidaPeloUsuario: noticia.curtidaPeloUsuario
-    };
-  }
+      return {
+        id: noticia.id,
+        curtidas: noticia.curtidas,
+        curtidaPeloUsuario: noticia.curtidaPeloUsuario
+      };
+    }
 
   } finally { persistirEstadoInstituicoes(); }
 }
@@ -1402,23 +1857,26 @@ export async function marcarNoticiaComoLida(noticiaId) {
   carregarEstadoInstituicoes();
   try {
 
-  let url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/lida`;
-  try {
-    await axios.patch(url);
-  } catch (error) {}
+    let url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/lida`;
+    try {
+      await axios.patch(url);
+    } catch (error) { }
 
-  const noticia = noticias.find(
-    (item) => Number(item.id) === Number(noticiaId)
-  );
-  if (noticia) {
-    noticia.nova = false;
-  }
+    const noticia = noticias.find(
+      (item) => Number(item.id) === Number(noticiaId)
+    );
+    if (noticia) {
+      noticia.nova = false;
+      salvarInteracaoNoticia(noticia);
+    }
 
   } finally { persistirEstadoInstituicoes(); }
 }
 
 export async function obterComentariosNoticia(noticiaId) {
   carregarEstadoInstituicoes();
+  if(typeof window!=='undefined' && Object.keys(tokens()).length){await atualizarVinculosRemotos();const inst=rotaPublicacao(noticiaId);if(inst)return remoto(inst,'comentarios',{...{},noticiaId});if(Number(noticiaId)>10000)throw new Error('Publicação indisponível.');}
+
 
   const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/comentarios`;
   try {
@@ -1439,104 +1897,110 @@ export async function publicarComentarioNoticia(
   usuarioLogado = null
 ) {
   carregarEstadoInstituicoes();
-  try {
-
-  const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/comentarios`;
-
-  const nomeReal =
-    usuarioLogado?.nome ||
-    usuarioLogado?.apelido ||
-    usuarioLogado?.nomeUsuario ||
-    usuarioLogado?.username ||
-    "Usuário";
-  const fotoUsuario =
-    usuarioLogado?.foto ||
-    usuarioLogado?.imagem ||
-    usuarioLogado?.avatar ||
-    "";
-  const tituloUsuario =
-    usuarioLogado?.titulo || usuarioLogado?.tituloEquipado || "Estudante";
-
-  const payload = {
-    texto,
-    emRespostaAId: emRespostaA?.id || null,
-    autorId: usuarioLogado?.id ?? null,
-    autorNome: nomeReal,
-    autorFoto: fotoUsuario,
-    autorTitulo: tituloUsuario
-  };
+  if(typeof window!=='undefined' && Object.keys(tokens()).length){await atualizarVinculosRemotos();const inst=rotaPublicacao(noticiaId);if(inst)return remoto(inst,'comentarioCriar',{...{texto,emRespostaA,usuario:usuarioLogado},noticiaId});if(Number(noticiaId)>10000)throw new Error('Publicação indisponível.');}
 
   try {
-    const resposta = await axios.post(url, payload);
-    return {
-      ...resposta.data,
-      ehDoUsuarioLogado: true
-    };
-  } catch {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    const chave = Number(noticiaId);
-    const listaAtual = comentariosNoticiasMock[chave] || [];
 
-    const novoComentario = {
-      id: novoIdNumerico(),
-      ehDoUsuarioLogado: true,
-      autor: {
-        id: usuarioLogado?.id ?? "usuario-logado",
-        nome: nomeReal,
-        titulo: tituloUsuario,
-        foto: fotoUsuario,
-        registro: usuarioLogado?.registro || "12/03/2025",
-        mensagens: (usuarioLogado?.mensagens ?? 0) + 1
-      },
-      dataISO: new Date().toISOString(),
-      dataTexto: formatarDataHoraComentario(),
+    const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/comentarios`;
+
+    const nomeReal =
+      usuarioLogado?.nome ||
+      usuarioLogado?.apelido ||
+      usuarioLogado?.nomeUsuario ||
+      usuarioLogado?.username ||
+      "Usuário";
+    const fotoUsuario =
+      usuarioLogado?.foto ||
+      usuarioLogado?.imagem ||
+      usuarioLogado?.avatar ||
+      "";
+    const tituloUsuario =
+      usuarioLogado?.titulo || usuarioLogado?.tituloEquipado || "Estudante";
+
+    const payload = {
       texto,
-      curtidas: 0,
-      curtidoPeloUsuario: false,
-      emRespostaA: emRespostaA || null
+      emRespostaAId: emRespostaA?.id || null,
+      autorId: usuarioLogado?.id ?? null,
+      autorNome: nomeReal,
+      autorFoto: fotoUsuario,
+      autorTitulo: tituloUsuario
     };
 
-    comentariosNoticiasMock[chave] = [novoComentario, ...listaAtual];
-    return novoComentario;
-  }
+    try {
+      const resposta = await axios.post(url, payload);
+      return {
+        ...resposta.data,
+        ehDoUsuarioLogado: true
+      };
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const chave = Number(noticiaId);
+      const listaAtual = comentariosNoticiasMock[chave] || [];
+
+      const novoComentario = {
+        id: novoIdNumerico(),
+        ehDoUsuarioLogado: true,
+        autor: {
+          id: usuarioLogado?.id ?? "usuario-logado",
+          nome: nomeReal,
+          titulo: tituloUsuario,
+          foto: fotoUsuario,
+          registro: usuarioLogado?.registro || "12/03/2025",
+          mensagens: (usuarioLogado?.mensagens ?? 0) + 1
+        },
+        dataISO: new Date().toISOString(),
+        dataTexto: formatarDataHoraComentario(),
+        texto,
+        curtidas: 0,
+        curtidoPeloUsuario: false,
+        emRespostaA: emRespostaA || null
+      };
+
+      comentariosNoticiasMock[chave] = [novoComentario, ...listaAtual];
+      return novoComentario;
+    }
 
   } finally { persistirEstadoInstituicoes(); }
 }
 
 export async function alternarCurtidaComentario(noticiaId, comentarioId) {
   carregarEstadoInstituicoes();
+  if(typeof window!=='undefined' && Object.keys(tokens()).length){await atualizarVinculosRemotos();const inst=rotaPublicacao(noticiaId);if(inst)return remoto(inst,'comentarioCurtir',{...{comentarioId},noticiaId});if(Number(noticiaId)>10000)throw new Error('Publicação indisponível.');}
+
   try {
 
-  const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/comentarios/${comentarioId}/curtir`;
-  try {
-    const resposta = await axios.post(url);
-    return resposta.data;
-  } catch {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    const chave = Number(noticiaId);
-    const lista = comentariosNoticiasMock[chave];
-    if (!lista) return null;
+    const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/comentarios/${comentarioId}/curtir`;
+    try {
+      const resposta = await axios.post(url);
+      return resposta.data;
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const chave = Number(noticiaId);
+      const lista = comentariosNoticiasMock[chave];
+      if (!lista) return null;
 
-    const comentario = lista.find(
-      (item) => Number(item.id) === Number(comentarioId)
-    );
-    if (!comentario) return null;
+      const comentario = lista.find(
+        (item) => Number(item.id) === Number(comentarioId)
+      );
+      if (!comentario) return null;
 
-    comentario.curtidoPeloUsuario = !comentario.curtidoPeloUsuario;
-    comentario.curtidas += comentario.curtidoPeloUsuario ? 1 : -1;
+      comentario.curtidoPeloUsuario = !comentario.curtidoPeloUsuario;
+      comentario.curtidas += comentario.curtidoPeloUsuario ? 1 : -1;
 
-    return {
-      id: comentario.id,
-      curtidas: comentario.curtidas,
-      curtidoPeloUsuario: comentario.curtidoPeloUsuario
-    };
-  }
+      return {
+        id: comentario.id,
+        curtidas: comentario.curtidas,
+        curtidoPeloUsuario: comentario.curtidoPeloUsuario
+      };
+    }
 
   } finally { persistirEstadoInstituicoes(); }
 }
 
 export async function obterPerguntasNoticia(noticiaId) {
   carregarEstadoInstituicoes();
+  if(typeof window!=='undefined' && Object.keys(tokens()).length){await atualizarVinculosRemotos();const inst=rotaPublicacao(noticiaId);if(inst)return remoto(inst,'perguntas',{...{},noticiaId});if(Number(noticiaId)>10000)throw new Error('Publicação indisponível.');}
+
 
   const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/perguntas`;
   try {
@@ -1555,43 +2019,45 @@ export async function enviarPerguntaNoticia(
   { texto, anonima = false, usuarioLogado = null }
 ) {
   carregarEstadoInstituicoes();
-  try {
-
-  const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/perguntas`;
-
-  const nomeReal =
-    usuarioLogado?.nome ||
-    usuarioLogado?.apelido ||
-    usuarioLogado?.nomeUsuario ||
-    usuarioLogado?.username ||
-    "Usuário";
-
-  const payload = {
-    texto,
-    anonima: Boolean(anonima),
-    autorId: anonima ? null : (usuarioLogado?.id ?? null),
-    autorNome: anonima ? null : nomeReal
-  };
+  if(typeof window!=='undefined' && Object.keys(tokens()).length){await atualizarVinculosRemotos();const inst=rotaPublicacao(noticiaId);if(inst)return remoto(inst,'perguntaCriar',{...{dados:{texto,anonima,usuarioLogado}},noticiaId});if(Number(noticiaId)>10000)throw new Error('Publicação indisponível.');}
 
   try {
-    const resposta = await axios.post(url, payload);
-    return resposta.data;
-  } catch {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    const chave = Number(noticiaId);
-    const listaAtual = perguntasNoticiasMock[chave] || [];
 
-    const novaPergunta = {
-      id: novoIdNumerico(),
-      dataISO: new Date().toISOString(),
-      dataTexto: formatarDataHoraComentario(),
+    const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/perguntas`;
+
+    const nomeReal =
+      usuarioLogado?.nome ||
+      usuarioLogado?.apelido ||
+      usuarioLogado?.nomeUsuario ||
+      usuarioLogado?.username ||
+      "Usuário";
+
+    const payload = {
       texto,
-      anonima: Boolean(anonima)
+      anonima: Boolean(anonima),
+      autorId: anonima ? null : (usuarioLogado?.id ?? null),
+      autorNome: anonima ? null : nomeReal
     };
 
-    perguntasNoticiasMock[chave] = [novaPergunta, ...listaAtual];
-    return novaPergunta;
-  }
+    try {
+      const resposta = await axios.post(url, payload);
+      return resposta.data;
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const chave = Number(noticiaId);
+      const listaAtual = perguntasNoticiasMock[chave] || [];
+
+      const novaPergunta = {
+        id: novoIdNumerico(),
+        dataISO: new Date().toISOString(),
+        dataTexto: formatarDataHoraComentario(),
+        texto,
+        anonima: Boolean(anonima)
+      };
+
+      perguntasNoticiasMock[chave] = [novaPergunta, ...listaAtual];
+      return novaPergunta;
+    }
 
   } finally { persistirEstadoInstituicoes(); }
 }
@@ -1602,72 +2068,78 @@ export async function editarPerguntaNoticia(
   { texto, anonima = false, usuarioLogado = null }
 ) {
   carregarEstadoInstituicoes();
-  try {
-
-  const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/perguntas/${perguntaId}`;
-
-  const nomeReal =
-    usuarioLogado?.nome ||
-    usuarioLogado?.apelido ||
-    usuarioLogado?.nomeUsuario ||
-    usuarioLogado?.username ||
-    "Usuário";
-
-  const payload = {
-    texto,
-    anonima: Boolean(anonima),
-    autorId: anonima ? null : (usuarioLogado?.id ?? null),
-    autorNome: anonima ? null : nomeReal
-  };
+  if(typeof window!=='undefined' && Object.keys(tokens()).length){await atualizarVinculosRemotos();const inst=rotaPublicacao(noticiaId);if(inst)return remoto(inst,'perguntaEditar',{...{perguntaId,dados:{texto,anonima,usuarioLogado}},noticiaId});if(Number(noticiaId)>10000)throw new Error('Publicação indisponível.');}
 
   try {
-    const resposta = await axios.put(url, payload);
-    return resposta.data;
-  } catch {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    const chave = Number(noticiaId);
-    const lista = perguntasNoticiasMock[chave];
-    if (!lista) return { id: perguntaId, texto, anonima: Boolean(anonima), editada: true };
 
-    const encontrada = lista.find(
-      (item) => Number(item.id) === Number(perguntaId)
-    );
-    if (!encontrada) return null;
+    const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/perguntas/${perguntaId}`;
 
-    encontrada.texto = texto;
-    encontrada.anonima = Boolean(anonima);
-    encontrada.editada = true;
+    const nomeReal =
+      usuarioLogado?.nome ||
+      usuarioLogado?.apelido ||
+      usuarioLogado?.nomeUsuario ||
+      usuarioLogado?.username ||
+      "Usuário";
 
-    return { ...encontrada };
-  }
+    const payload = {
+      texto,
+      anonima: Boolean(anonima),
+      autorId: anonima ? null : (usuarioLogado?.id ?? null),
+      autorNome: anonima ? null : nomeReal
+    };
+
+    try {
+      const resposta = await axios.put(url, payload);
+      return resposta.data;
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const chave = Number(noticiaId);
+      const lista = perguntasNoticiasMock[chave];
+      if (!lista) return { id: perguntaId, texto, anonima: Boolean(anonima), editada: true };
+
+      const encontrada = lista.find(
+        (item) => Number(item.id) === Number(perguntaId)
+      );
+      if (!encontrada) return null;
+
+      encontrada.texto = texto;
+      encontrada.anonima = Boolean(anonima);
+      encontrada.editada = true;
+
+      return { ...encontrada };
+    }
 
   } finally { persistirEstadoInstituicoes(); }
 }
 
 export async function apagarPerguntaNoticia(noticiaId, perguntaId) {
   carregarEstadoInstituicoes();
+  if(typeof window!=='undefined' && Object.keys(tokens()).length){await atualizarVinculosRemotos();const inst=rotaPublicacao(noticiaId);if(inst)return remoto(inst,'perguntaExcluir',{...{perguntaId},noticiaId});if(Number(noticiaId)>10000)throw new Error('Publicação indisponível.');}
+
   try {
 
-  const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/perguntas/${perguntaId}`;
-  try {
-    await axios.delete(url);
-    return true;
-  } catch {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    const chave = Number(noticiaId);
-    if (perguntasNoticiasMock[chave]) {
-      perguntasNoticiasMock[chave] = perguntasNoticiasMock[chave].filter(
-        (item) => Number(item.id) !== Number(perguntaId)
-      );
+    const url = `http://sua-api.com/api/instituicoes/noticias/${noticiaId}/perguntas/${perguntaId}`;
+    try {
+      await axios.delete(url);
+      return true;
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const chave = Number(noticiaId);
+      if (perguntasNoticiasMock[chave]) {
+        perguntasNoticiasMock[chave] = perguntasNoticiasMock[chave].filter(
+          (item) => Number(item.id) !== Number(perguntaId)
+        );
+      }
+      return true;
     }
-    return true;
-  }
 
   } finally { persistirEstadoInstituicoes(); }
 }
 
 export async function obterLocaisDenunciaInstituicao(instituicaoId) {
   carregarEstadoInstituicoes();
+  if(integrado(instituicaoId))return (await snapshot(instituicaoId)).locais;
+
 
   let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/locais`;
   try {
@@ -1681,6 +2153,8 @@ export async function obterLocaisDenunciaInstituicao(instituicaoId) {
 
 export async function obterDenunciasInstituicao(instituicaoId) {
   carregarEstadoInstituicoes();
+  if(integrado(instituicaoId))return (await snapshot(instituicaoId)).denuncias;
+
 
   let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/minhas`;
   try {
@@ -1694,135 +2168,139 @@ export async function obterDenunciasInstituicao(instituicaoId) {
 
 export async function obterDetalhesDenuncia(instituicaoId, denunciaId) {
   carregarEstadoInstituicoes();
+  if(integrado(instituicaoId))return remoto(instituicaoId,'denunciaDetalhe',{denunciaId});
+
   try {
 
-  let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/${denunciaId}`;
-  try {
-    const resposta = await axios.get(url);
-    return resposta.data;
-  } catch (error) {
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/${denunciaId}`;
+    try {
+      const resposta = await axios.get(url);
+      return resposta.data;
+    } catch (error) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
 
-    if (DETALHES_DENUNCIAS_MOCK[Number(denunciaId)]) {
-      return {
-        ...DETALHES_DENUNCIAS_MOCK[Number(denunciaId)],
-        mensagens: [...DETALHES_DENUNCIAS_MOCK[Number(denunciaId)].mensagens],
-        timeline: [...DETALHES_DENUNCIAS_MOCK[Number(denunciaId)].timeline]
+      if (DETALHES_DENUNCIAS_MOCK[Number(denunciaId)]) {
+        return {
+          ...DETALHES_DENUNCIAS_MOCK[Number(denunciaId)],
+          mensagens: [...DETALHES_DENUNCIAS_MOCK[Number(denunciaId)].mensagens],
+          timeline: [...DETALHES_DENUNCIAS_MOCK[Number(denunciaId)].timeline]
+        };
+      }
+
+      const lista = DENUNCIAS_INSTITUICAO_MOCK[Number(instituicaoId)] || [];
+      const resumo = lista.find((d) => Number(d.id) === Number(denunciaId));
+      if (!resumo) return null;
+
+      const novoDetalhe = {
+        id: resumo.id,
+        codigo: `#${String(resumo.id).slice(-5).padStart(5, "0")}`,
+        instituicaoId: Number(instituicaoId),
+        status: resumo.status,
+        statusTexto: resumo.statusTexto,
+        titulo: resumo.titulo,
+        tipoTexto: resumo.titulo,
+        quandoTexto: resumo.dataHora,
+        ondeTexto: resumo.local || "Não informado",
+        envolvidosTexto:
+          Array.isArray(resumo.envolvidos) && resumo.envolvidos.length > 0
+            ? resumo.envolvidos.join(" - ")
+            : "Não informado",
+        relato: resumo.relato || "Relato registrado pelo estudante.",
+        anonimo: resumo.anonimo ?? true,
+        ultimaAtualizacao: `hoje, ${obterHoraAtualFormatada()}`,
+        timeline: [
+          { id: "enviada", titulo: "Enviada", subtitulo: resumo.dataHora, estado: "concluida" },
+          { id: "lida", titulo: "Lida pela equipe", subtitulo: "Aguardando leitura", estado: "atual" },
+          { id: "andamento", titulo: "Em andamento", subtitulo: "", estado: "pendente" },
+          { id: "encerrada", titulo: "Encerrada", subtitulo: "", estado: "pendente" }
+        ],
+        mensagens: []
       };
+
+      DETALHES_DENUNCIAS_MOCK[Number(denunciaId)] = novoDetalhe;
+      return novoDetalhe;
     }
-
-    const lista = DENUNCIAS_INSTITUICAO_MOCK[Number(instituicaoId)] || [];
-    const resumo = lista.find((d) => Number(d.id) === Number(denunciaId));
-    if (!resumo) return null;
-
-    const novoDetalhe = {
-      id: resumo.id,
-      codigo: `#${String(resumo.id).slice(-5).padStart(5, "0")}`,
-      instituicaoId: Number(instituicaoId),
-      status: resumo.status,
-      statusTexto: resumo.statusTexto,
-      titulo: resumo.titulo,
-      tipoTexto: resumo.titulo,
-      quandoTexto: resumo.dataHora,
-      ondeTexto: resumo.local || "Não informado",
-      envolvidosTexto:
-        Array.isArray(resumo.envolvidos) && resumo.envolvidos.length > 0
-          ? resumo.envolvidos.join(" - ")
-          : "Não informado",
-      relato: resumo.relato || "Relato registrado pelo estudante.",
-      anonimo: resumo.anonimo ?? true,
-      ultimaAtualizacao: `hoje, ${obterHoraAtualFormatada()}`,
-      timeline: [
-        { id: "enviada", titulo: "Enviada", subtitulo: resumo.dataHora, estado: "concluida" },
-        { id: "lida", titulo: "Lida pela equipe", subtitulo: "Aguardando leitura", estado: "atual" },
-        { id: "andamento", titulo: "Em andamento", subtitulo: "", estado: "pendente" },
-        { id: "encerrada", titulo: "Encerrada", subtitulo: "", estado: "pendente" }
-      ],
-      mensagens: []
-    };
-
-    DETALHES_DENUNCIAS_MOCK[Number(denunciaId)] = novoDetalhe;
-    return novoDetalhe;
-  }
 
   } finally { persistirEstadoInstituicoes(); }
 }
 
 export async function enviarDenunciaInstituicao(instituicaoId, dadosDenuncia) {
   carregarEstadoInstituicoes();
-  try {
-
-  let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias`;
-
-  const formData = new FormData();
-  formData.append("tipos", JSON.stringify(dadosDenuncia.tipos || []));
-  formData.append("data", dadosDenuncia.data || "");
-  formData.append("horario", dadosDenuncia.horario || "");
-  formData.append("local", dadosDenuncia.local || "");
-  formData.append("envolvidos", JSON.stringify(dadosDenuncia.envolvidos || []));
-  formData.append("relato", dadosDenuncia.relato || "");
-  formData.append("anonimo", String(Boolean(dadosDenuncia.anonimo)));
-
-  (dadosDenuncia.provas || []).forEach((arquivo) => {
-    formData.append("provas", arquivo);
-  });
+  if(integrado(instituicaoId))return remoto(instituicaoId,'denunciaCriar',{dados:{...dadosDenuncia,provas:await provasParaCache(dadosDenuncia.provas)}});
 
   try {
-    const resposta = await axios.post(url, formData, {
-      headers: { "Content-Type": "multipart/form-data" }
+
+    let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias`;
+
+    const formData = new FormData();
+    formData.append("tipos", JSON.stringify(dadosDenuncia.tipos || []));
+    formData.append("data", dadosDenuncia.data || "");
+    formData.append("horario", dadosDenuncia.horario || "");
+    formData.append("local", dadosDenuncia.local || "");
+    formData.append("envolvidos", JSON.stringify(dadosDenuncia.envolvidos || []));
+    formData.append("relato", dadosDenuncia.relato || "");
+    formData.append("anonimo", String(Boolean(dadosDenuncia.anonimo)));
+
+    (dadosDenuncia.provas || []).forEach((arquivo) => {
+      formData.append("provas", arquivo);
     });
-    return resposta.data;
-  } catch (error) {
-    await new Promise((resolve) => setTimeout(resolve, 0));
 
-    const tituloGerado =
-      (dadosDenuncia.tipos || [])
-        .map((id) => MAPA_ROTULOS_TIPO_DENUNCIA[id] || id)
-        .join("/") || "Denúncia";
+    try {
+      const resposta = await axios.post(url, formData, {
+        headers: { "Content-Type": "multipart/form-data" }
+      });
+      return resposta.data;
+    } catch (error) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
 
-    const novaDenuncia = {
-      id: novoIdNumerico(),
-      instituicaoId: Number(instituicaoId),
-      status: "em_andamento",
-      statusTexto: "Em andamento",
-      titulo: tituloGerado,
-      dataHora: formatarDataHoraCurta(dadosDenuncia.data, dadosDenuncia.horario),
-      novasMensagens: 0,
-      descricaoStatus: "Acompanhamento ativo com a equipe",
-      ...dadosDenuncia
-    };
+      const tituloGerado =
+        (dadosDenuncia.tipos || [])
+          .map((id) => MAPA_ROTULOS_TIPO_DENUNCIA[id] || id)
+          .join("/") || "Denúncia";
 
-    const idNum = Number(instituicaoId);
-    if (!DENUNCIAS_INSTITUICAO_MOCK[idNum]) {
-      DENUNCIAS_INSTITUICAO_MOCK[idNum] = [];
+      const novaDenuncia = {
+        id: novoIdNumerico(),
+        instituicaoId: Number(instituicaoId),
+        status: "em_andamento",
+        statusTexto: "Em andamento",
+        titulo: tituloGerado,
+        dataHora: formatarDataHoraCurta(dadosDenuncia.data, dadosDenuncia.horario),
+        novasMensagens: 0,
+        descricaoStatus: "Acompanhamento ativo com a equipe",
+        ...dadosDenuncia
+      };
+
+      const idNum = Number(instituicaoId);
+      if (!DENUNCIAS_INSTITUICAO_MOCK[idNum]) {
+        DENUNCIAS_INSTITUICAO_MOCK[idNum] = [];
+      }
+      DENUNCIAS_INSTITUICAO_MOCK[idNum].unshift(novaDenuncia);
+      DETALHES_DENUNCIAS_MOCK[Number(novaDenuncia.id)] = {
+        id: novaDenuncia.id,
+        codigo: `#${String(novaDenuncia.id).slice(-5)}`,
+        instituicaoId: idNum,
+        status: novaDenuncia.status,
+        statusTexto: novaDenuncia.statusTexto,
+        titulo: novaDenuncia.titulo,
+        tipoTexto: novaDenuncia.titulo,
+        quandoTexto: novaDenuncia.dataHora,
+        ondeTexto: novaDenuncia.local || 'Não informado',
+        envolvidosTexto: (novaDenuncia.envolvidos || []).join(' - ') || 'Não informado',
+        relato: novaDenuncia.relato || '',
+        provas: novaDenuncia.provas || [],
+        anonimo: Boolean(novaDenuncia.anonimo),
+        ultimaAtualizacao: `hoje, ${obterHoraAtualFormatada()}`,
+        timeline: [
+          { id: 'enviada', titulo: 'Enviada', subtitulo: novaDenuncia.dataHora, estado: 'concluida' },
+          { id: 'lida', titulo: 'Lida pela equipe', subtitulo: 'Aguardando leitura', estado: 'atual' },
+          { id: 'andamento', titulo: 'Em andamento', subtitulo: '', estado: 'pendente' },
+          { id: 'encerrada', titulo: 'Encerrada', subtitulo: '', estado: 'pendente' }
+        ],
+        mensagens: []
+      };
+
+      return novaDenuncia;
     }
-    DENUNCIAS_INSTITUICAO_MOCK[idNum].unshift(novaDenuncia);
-    DETALHES_DENUNCIAS_MOCK[Number(novaDenuncia.id)] = {
-      id: novaDenuncia.id,
-      codigo: `#${String(novaDenuncia.id).slice(-5)}`,
-      instituicaoId: idNum,
-      status: novaDenuncia.status,
-      statusTexto: novaDenuncia.statusTexto,
-      titulo: novaDenuncia.titulo,
-      tipoTexto: novaDenuncia.titulo,
-      quandoTexto: novaDenuncia.dataHora,
-      ondeTexto: novaDenuncia.local || 'Não informado',
-      envolvidosTexto: (novaDenuncia.envolvidos || []).join(' - ') || 'Não informado',
-      relato: novaDenuncia.relato || '',
-      provas: novaDenuncia.provas || [],
-      anonimo: Boolean(novaDenuncia.anonimo),
-      ultimaAtualizacao: `hoje, ${obterHoraAtualFormatada()}`,
-      timeline: [
-        { id: 'enviada', titulo: 'Enviada', subtitulo: novaDenuncia.dataHora, estado: 'concluida' },
-        { id: 'lida', titulo: 'Lida pela equipe', subtitulo: 'Aguardando leitura', estado: 'atual' },
-        { id: 'andamento', titulo: 'Em andamento', subtitulo: '', estado: 'pendente' },
-        { id: 'encerrada', titulo: 'Encerrada', subtitulo: '', estado: 'pendente' }
-      ],
-      mensagens: []
-    };
-
-    return novaDenuncia;
-  }
 
   } finally { persistirEstadoInstituicoes(); }
 }
@@ -1833,85 +2311,91 @@ export async function identificarNaDenuncia(
   usuario = {}
 ) {
   carregarEstadoInstituicoes();
+  if(integrado(instituicaoId))return remoto(instituicaoId,'denunciaIdentificar',{denunciaId,usuario});
+
   try {
 
-  let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/${denunciaId}/identificar`;
-  try {
-    const resposta = await axios.patch(url, { usuario });
-    return resposta.data;
-  } catch (error) {
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/${denunciaId}/identificar`;
+    try {
+      const resposta = await axios.patch(url, { usuario });
+      return resposta.data;
+    } catch (error) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
 
-    const hora = obterHoraAtualFormatada();
-    const mensagemSistema = {
-      id: novoIdNumerico(),
-      autor: "sistema",
-      tipoEvento: "identificacao",
-      titulo: "Você se identificou",
-      texto: usuario?.apelido
-        ? `${usuario.apelido} • Sua identidade foi compartilhada com a equipe de apoio.`
-        : "Sua identidade foi compartilhada com a equipe de apoio.",
-      fotoUsuario: usuario?.foto || null,
-      hora,
-      lida: true
-    };
+      const hora = obterHoraAtualFormatada();
+      const mensagemSistema = {
+        id: novoIdNumerico(),
+        autor: "sistema",
+        tipoEvento: "identificacao",
+        titulo: "Você se identificou",
+        texto: usuario?.apelido
+          ? `${usuario.apelido} • Sua identidade foi compartilhada com a equipe de apoio.`
+          : "Sua identidade foi compartilhada com a equipe de apoio.",
+        fotoUsuario: usuario?.foto || null,
+        hora,
+        lida: true
+      };
 
-    const detalhe = DETALHES_DENUNCIAS_MOCK[Number(denunciaId)];
-    if (detalhe) {
-      detalhe.anonimo = false;
-      detalhe.ultimaAtualizacao = `hoje, ${hora}`;
-      detalhe.mensagens.push(mensagemSistema);
+      const detalhe = DETALHES_DENUNCIAS_MOCK[Number(denunciaId)];
+      if (detalhe) {
+        detalhe.anonimo = false;
+        detalhe.ultimaAtualizacao = `hoje, ${hora}`;
+        detalhe.mensagens.push(mensagemSistema);
+      }
+
+      return {
+        anonimo: false,
+        ultimaAtualizacao: `hoje, ${hora}`,
+        mensagemSistema
+      };
     }
-
-    return {
-      anonimo: false,
-      ultimaAtualizacao: `hoje, ${hora}`,
-      mensagemSistema
-    };
-  }
 
   } finally { persistirEstadoInstituicoes(); }
 }
 
 export async function encerrarDenuncia(instituicaoId, denunciaId) {
   carregarEstadoInstituicoes();
+  if(integrado(instituicaoId))return remoto(instituicaoId,'denunciaEncerrar',{denunciaId});
+
   try {
 
-  let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/${denunciaId}/encerrar`;
-  try {
-    const resposta = await axios.patch(url);
-    return resposta.data;
-  } catch (error) {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    const hora = obterHoraAtualFormatada();
-    const detalhe = DETALHES_DENUNCIAS_MOCK[Number(denunciaId)];
+    let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/${denunciaId}/encerrar`;
+    try {
+      const resposta = await axios.patch(url);
+      return resposta.data;
+    } catch (error) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const hora = obterHoraAtualFormatada();
+      const detalhe = DETALHES_DENUNCIAS_MOCK[Number(denunciaId)];
 
-    if (detalhe) {
-      detalhe.status = "concluida";
-      detalhe.statusTexto = "Encerrada";
-      detalhe.ultimaAtualizacao = `hoje, ${hora}`;
-      detalhe.timeline = detalhe.timeline.map((etapa) =>
-        etapa.id === "encerrada"
-          ? { ...etapa, subtitulo: `Hoje • ${hora}`, estado: "concluida" }
-          : { ...etapa, estado: "concluida" }
-      );
+      if (detalhe) {
+        detalhe.status = "concluida";
+        detalhe.statusTexto = "Encerrada";
+        detalhe.ultimaAtualizacao = `hoje, ${hora}`;
+        detalhe.timeline = detalhe.timeline.map((etapa) =>
+          etapa.id === "encerrada"
+            ? { ...etapa, subtitulo: `Hoje • ${hora}`, estado: "concluida" }
+            : { ...etapa, estado: "concluida" }
+        );
+      }
+
+      atualizarItemListaDenuncia(instituicaoId, denunciaId, {
+        status: "concluida",
+        statusTexto: "Concluída",
+        descricaoStatus: "Atendimento encerrado"
+      });
+      notificarAtualizacaoDenuncia({ instituicaoId, denunciaId, status: "concluida" });
+
+      return detalhe;
     }
-
-    atualizarItemListaDenuncia(instituicaoId, denunciaId, {
-      status: "concluida",
-      statusTexto: "Concluída",
-      descricaoStatus: "Atendimento encerrado"
-    });
-    notificarAtualizacaoDenuncia({ instituicaoId, denunciaId, status: "concluida" });
-
-    return detalhe;
-  }
 
   } finally { persistirEstadoInstituicoes(); }
 }
 
 export async function obterMensagensDenuncia(instituicaoId, denunciaId, ultimoId = 0) {
   carregarEstadoInstituicoes();
+  if(integrado(instituicaoId))return remoto(instituicaoId,'mensagens',{denunciaId,ultimoId});
+
 
   let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/${denunciaId}/mensagens?apos=${ultimoId}`;
   try {
@@ -1926,59 +2410,65 @@ export async function obterMensagensDenuncia(instituicaoId, denunciaId, ultimoId
 
 export async function enviarMensagemDenuncia(instituicaoId, denunciaId, texto) {
   carregarEstadoInstituicoes();
+  if(integrado(instituicaoId))return remoto(instituicaoId,'mensagemEnviar',{denunciaId,texto});
+
   try {
 
-  let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/${denunciaId}/mensagens`;
-  try {
-    const resposta = await axios.post(url, { texto });
-    return resposta.data;
-  } catch (error) {
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/${denunciaId}/mensagens`;
+    try {
+      const resposta = await axios.post(url, { texto });
+      return resposta.data;
+    } catch (error) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
 
-    const hora = obterHoraAtualFormatada();
-    const novaMensagem = {
-      id: novoIdNumerico(),
-      autor: "usuario",
-      nomeAutor: "Você",
-      texto: texto.trim(),
-      hora,
-      lida: true
-    };
+      const hora = obterHoraAtualFormatada();
+      const novaMensagem = {
+        id: novoIdNumerico(),
+        autor: "usuario",
+        nomeAutor: "Você",
+        texto: texto.trim(),
+        hora,
+        lida: true
+      };
 
-    const detalhe = DETALHES_DENUNCIAS_MOCK[Number(denunciaId)];
-    if (detalhe) {
-      detalhe.mensagens.push(novaMensagem);
-      detalhe.ultimaAtualizacao = `hoje, ${hora}`;
+      const detalhe = DETALHES_DENUNCIAS_MOCK[Number(denunciaId)];
+      if (detalhe) {
+        detalhe.mensagens.push(novaMensagem);
+        detalhe.ultimaAtualizacao = `hoje, ${hora}`;
+      }
+
+      return novaMensagem;
     }
-
-    return novaMensagem;
-  }
 
   } finally { persistirEstadoInstituicoes(); }
 }
 
 export async function marcarMensagensDenunciaComoLidas(instituicaoId, denunciaId) {
   carregarEstadoInstituicoes();
+  if(integrado(instituicaoId))return remoto(instituicaoId,'mensagemLer',{denunciaId});
+
   try {
 
-  let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/${denunciaId}/mensagens/lidas`;
-  try {
-    await axios.patch(url);
-  } catch (error) {}
+    let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/denuncias/${denunciaId}/mensagens/lidas`;
+    try {
+      await axios.patch(url);
+    } catch (error) { }
 
-  const detalhe = DETALHES_DENUNCIAS_MOCK[Number(denunciaId)];
-  if (detalhe) {
-    detalhe.mensagens = detalhe.mensagens.map((msg) => ({ ...msg, lida: true }));
-  }
+    const detalhe = DETALHES_DENUNCIAS_MOCK[Number(denunciaId)];
+    if (detalhe) {
+      detalhe.mensagens = detalhe.mensagens.map((msg) => ({ ...msg, lida: true }));
+    }
 
-  atualizarItemListaDenuncia(instituicaoId, denunciaId, { novasMensagens: 0 });
-  notificarAtualizacaoDenuncia({ instituicaoId, denunciaId, novasMensagens: 0 });
+    atualizarItemListaDenuncia(instituicaoId, denunciaId, { novasMensagens: 0 });
+    notificarAtualizacaoDenuncia({ instituicaoId, denunciaId, novasMensagens: 0 });
 
   } finally { persistirEstadoInstituicoes(); }
 }
 
 export async function obterRedesApoioInstituicao(instituicaoId) {
   carregarEstadoInstituicoes();
+  if(integrado(instituicaoId))return (await snapshot(instituicaoId)).redesApoio;
+
 
   let url = `http://sua-api.com/api/instituicoes/${instituicaoId}/redes-apoio`;
   try {
@@ -1986,7 +2476,17 @@ export async function obterRedesApoioInstituicao(instituicaoId) {
     return resposta.data;
   } catch (error) {
     await new Promise((resolve) => setTimeout(resolve, 0));
-    return REDES_APOIO_MOCK[Number(instituicaoId)] || REDES_APOIO_MOCK[1];
+    const inst = vinculoAtual(instituicaoId);
+    if (!inst) return [];
+
+    const salvas = lerConteudoTurma(inst).redesApoio || [];
+    const basePadrao = BASE_INSTITUICOES_OFFLINE.REDES_APOIO_MOCK[Number(inst.id)] || [];
+
+    return salvas.map((rede) => {
+      if (rede.imagem) return rede;
+      const padrao = basePadrao.find((item) => Number(item.id) === Number(rede.id));
+      return padrao?.imagem ? { ...rede, imagem: padrao.imagem } : rede;
+    });
   }
 }
 
@@ -2051,24 +2551,39 @@ export async function excluirInstituicaoLocal(id) {
 
 export async function salvarNoticiaLocal(noticia) {
   carregarEstadoInstituicoes();
-  const item = { ...noticia, id: noticia.id ?? novoIdNumerico(), curtidas: noticia.curtidas ?? 0, curtidaPeloUsuario: noticia.curtidaPeloUsuario ?? false };
-  noticias = [...noticias.filter(n => String(n.id) !== String(item.id)), item];
-  persistirEstadoInstituicoes();
-  return enriquecerNoticia(item);
+  const inst = vinculoAtual(noticia.instituicaoId);
+  if (inst?.integrado) throw new Error("Publicações da instituição são gerenciadas no painel administrativo.");
+  if (!inst) throw new Error('Instituição não vinculada.');
+  const { curtidaPeloUsuario, ...conteudo } = noticia;
+  const item = { ...conteudo, id: noticia.id ?? novoIdNumerico(), turmaId: inst.turmaId, curtidas: noticia.curtidas ?? 0 };
+  const lista = lerConteudoTurma(inst).noticias;
+  salvarConteudoTurmaLocal(inst.id, inst.turmaId, { noticias: [...lista.filter(n => String(n.id) !== String(item.id)), item] });
+  // Se for uma publicação privada antiga editada explicitamente, não duplicar.
+  const legado = ler('noticiasInstituicoes', [], true);
+  if (Array.isArray(legado)) gravarSeMudou('noticiasInstituicoes', legado.filter(n => String(n.id) !== String(item.id)), true);
+  return enriquecerNoticia({ ...item, curtidaPeloUsuario: false });
 }
 
 export async function excluirNoticiaLocal(id) {
   carregarEstadoInstituicoes();
-  const antes = noticias.length;
-  noticias = noticias.filter(n => String(n.id) !== String(id));
+  const noticia = noticias.find(n => String(n.id) === String(id));
+  if (!noticia) return false;
+  const inst = vinculoAtual(noticia.instituicaoId);
+  if (!inst) return false;
+  const lista = lerConteudoTurma(inst).noticias;
+  salvarConteudoTurmaLocal(inst.id, inst.turmaId, { noticias: lista.filter(n => String(n.id) !== String(id)) });
+  const legado = ler('noticiasInstituicoes', [], true);
+  if (Array.isArray(legado)) gravarSeMudou('noticiasInstituicoes', legado.filter(n => String(n.id) !== String(id)), true);
   delete comentariosNoticiasMock[String(id)];
   delete perguntasNoticiasMock[String(id)];
   persistirEstadoInstituicoes();
-  return antes !== noticias.length;
+  return true;
 }
 
 export async function excluirComentarioNoticia(noticiaId, comentarioId) {
   carregarEstadoInstituicoes();
+  if(typeof window!=='undefined' && Object.keys(tokens()).length){await atualizarVinculosRemotos();const inst=rotaPublicacao(noticiaId);if(inst)return remoto(inst,'comentarioExcluir',{...{comentarioId},noticiaId});if(Number(noticiaId)>10000)throw new Error('Publicação indisponível.');}
+
   const lista = comentariosNoticiasMock[String(noticiaId)] || [];
   comentariosNoticiasMock[String(noticiaId)] = lista.filter(c => String(c.id) !== String(comentarioId));
   persistirEstadoInstituicoes();

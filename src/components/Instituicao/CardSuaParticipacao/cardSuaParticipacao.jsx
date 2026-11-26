@@ -13,7 +13,15 @@ const MESES = [
 
 function formatarDesde(data) {
     if (!data) return "";
-    const [ano, mes] = data.split("-");
+    const [somenteData] = String(data).split("T");
+    const [ano, mes, dia] = somenteData.split("-");
+
+    if (!ano || !mes) return "";
+
+    if (dia) {
+        return `${dia.padStart(2, "0")}/${mes.padStart(2, "0")}/${ano}`;
+    }
+
     const nomeDoMes = MESES[Number(mes) - 1];
     return nomeDoMes ? `${nomeDoMes} ${ano}` : "";
 }
@@ -37,7 +45,10 @@ function CardSuaParticipacao({ participacao, carregando = false }) {
 
     if (!participacao) return null;
 
-    const { desde, nivel, pontos = 0, pontosProximoNivel = 0 } = participacao;
+    const { desde } = participacao;
+    const nivel = participacao.nivel ?? 0;
+    const pontos = participacao.pontos ?? 0;
+    const pontosProximoNivel = participacao.pontosProximoNivel ?? 100;
 
     const porcentagemBruta =
         pontosProximoNivel > 0 ? (pontos / pontosProximoNivel) * 100 : 0;
