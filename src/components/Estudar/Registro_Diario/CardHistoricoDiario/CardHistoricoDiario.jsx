@@ -6,7 +6,7 @@ import iconeSobrecarregado from "../../../../img/icones/iconesHumores/sobrecarre
 import iconeCamera from "../../../../img/icones/cameraIcone.svg";
 import iconeMicrofone from "../../../../img/icones/microfoneIcone.svg";
 
-import Icone from "../../../Gerais/Icone/Icone.jsx"; 
+import Icone from "../../../Gerais/Icone/Icone.jsx";
 
 import "./CardHistoricoDiario.css";
 
@@ -21,10 +21,23 @@ const dicionarioHumor = {
 function CardHistoricoDiario({ itemHistorico, aoAbrir, selecionado }) {
   if (!itemHistorico) return null;
 
-  const dadosHumor = dicionarioHumor[itemHistorico.humor] || dicionarioHumor.normal;
+  const dadosHumor =
+    dicionarioHumor[itemHistorico.humor] || dicionarioHumor.normal;
 
   return (
-    <div className="containerItemHistoricoDiario liquid" onClick={aoAbrir} onKeyDown={e=>{if(e.key==='Enter')aoAbrir?.();}} role={aoAbrir ? "button" : undefined} tabIndex={aoAbrir ? 0 : undefined} style={{cursor:aoAbrir ? "pointer" : undefined, outline:selecionado ? "2px solid #52b788" : undefined}}>
+    <div
+      className="containerItemHistoricoDiario liquid"
+      onClick={aoAbrir}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") aoAbrir?.();
+      }}
+      role={aoAbrir ? "button" : undefined}
+      tabIndex={aoAbrir ? 0 : undefined}
+      style={{
+        cursor: aoAbrir ? "pointer" : undefined,
+        outline: selecionado ? "2px solid #52b788" : undefined,
+      }}
+    >
       <div className="wrapperIconeHumor liquid">
         <img
           src={dadosHumor.icone}
@@ -46,23 +59,23 @@ function CardHistoricoDiario({ itemHistorico, aoAbrir, selecionado }) {
         <div className="tagsMidiaHistorico">
           {itemHistorico.foto && (
             <div className="tagMidia liquid">
-              <Icone 
-                imagem={iconeCamera} 
-                altura="2.5rem" 
-                largura="2.5rem" 
-                className="iconeTagMidia" 
+              <Icone
+                imagem={iconeCamera}
+                altura="2.5rem"
+                largura="2.5rem"
+                className="iconeTagMidia"
               />
               <span>Foto</span>
             </div>
           )}
-          
+
           {itemHistorico.audio && (
             <div className="tagMidia liquid">
-              <Icone 
-                imagem={iconeMicrofone} 
-                altura="2.5rem" 
+              <Icone
+                imagem={iconeMicrofone}
+                altura="2.5rem"
                 largura="2.5rem"
-                className="iconeTagMidia" 
+                className="iconeTagMidia"
               />
               <span>Áudio</span>
             </div>

@@ -1,156 +1,166 @@
 .painelPomodoroConteudo {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    width: 100%;
-    padding: .6rem 2.5rem;
-    border-radius: 24px !important;
-    background: rgba(255, 255, 255, 0.15) !important;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 0.6rem 2.5rem;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.15) !important;
 }
 
 .miniTimerWrapper {
-    position: relative;
-    width: 6.2rem;
-    height: 6.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border-radius: 50%;
+  position: relative;
+  width: 6.2rem;
+  height: 6.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
 }
 
 .miniSvgProgresso {
-    position: absolute;
-    inset: -1.6rem;
-    width: calc(100% + 3.2rem);
-    height: calc(100% + 3.2rem);
-    pointer-events: none;
-    z-index: 3;
-    overflow: visible;
+  position: absolute;
+  inset: -1.6rem;
+  width: calc(100% + 3.2rem);
+  height: calc(100% + 3.2rem);
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
 }
 
 .miniCirculoFundo {
-    fill: none;
-    stroke: rgba(255, 255, 255, 0.32);
-    stroke-width: 8px;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.32);
+  stroke-width: 8px;
 }
 
 .miniCirculoProgresso {
-    fill: none;
-    stroke-width: 10px;
-    stroke-linecap: round;
-    transform: rotate(-90deg);
-    transform-origin: 168px 168px;
-    transition: stroke-dashoffset 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+  fill: none;
+  stroke-width: 10px;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 168px 168px;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .animacaoTracoBase {
-    transition: stroke-dashoffset 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .miniTextosCentro {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.48) 0%, rgba(235, 242, 234, 0.25) 100%);
-    border: 1.5px solid rgba(255, 255, 255, 0.68);
-    box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.03), 0 6px 18px rgba(0, 0, 0, 0.04);
-    z-index: 4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(235, 242, 234, 0.25) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    inset 0 6px 18px rgba(0, 0, 0, 0.03),
+    0 6px 18px rgba(0, 0, 0, 0.04);
+  z-index: 4;
 }
 
 .miniTextosCentro h3 {
-    font-size: 1.25rem;
-    margin: 0 0 0.1rem 0;
-    transition: color 0.5s ease, -webkit-text-stroke 0.5s ease;
+  font-size: 1.25rem;
+  margin: 0 0 0.1rem 0;
+  transition:
+    color 0.5s ease,
+    -webkit-text-stroke 0.5s ease;
 }
 
 .textoRestantesPomodoro {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .iconeFolhinhaPomodoro {
-    width: 0.8rem;
-    height: 0.8rem;
-    object-fit: contain;
+  width: 0.8rem;
+  height: 0.8rem;
+  object-fit: contain;
 }
 
 .textoRestantesPomodoro p {
-    font-size: 0.7rem;
-    margin: 0;
-    transition: color 0.5s ease, -webkit-text-stroke 0.5s ease;
+  font-size: 0.7rem;
+  margin: 0;
+  transition:
+    color 0.5s ease,
+    -webkit-text-stroke 0.5s ease;
 }
 
 .secaoDireitaPomodoro {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
 .tituloApoioPomodoro {
-    font-size: 1.1rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 1px var(--textoEscuro);
-    align-self: flex-start;
-    margin-left: 1.5rem;
+  font-size: 1.1rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1px var(--textoEscuro);
+  align-self: flex-start;
+  margin-left: 1.5rem;
 }
 
 .capsulaTarefaPomodoro {
-    width: 100%;
-    border-radius: 16px !important; 
-    padding: 0.8rem 1.2rem 0.8rem 1.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    background: rgba(255, 255, 255, 0.25) !important;
+  width: 100%;
+  border-radius: 16px !important;
+  padding: 0.8rem 1.2rem 0.8rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: rgba(255, 255, 255, 0.25) !important;
 }
 
 .capsulaTarefaPomodoro p {
-    -webkit-text-stroke: .8px;
+  -webkit-text-stroke: 0.8px;
 }
 
 .infosTarefaPomodoro {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .textosInfosPomodoro {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .textosInfosPomodoro h4 {
-    font-size: 1.15rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: .4px var(--textoEscuro);
-    margin: 0 0 0.1rem 0;
+  font-size: 1.15rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.4px var(--textoEscuro);
+  margin: 0 0 0.1rem 0;
 }
 
 .textosInfosPomodoro p {
-    font-size: 0.95rem;
-    color: var(--cinza);
-    -webkit-text-stroke: 0.4px var(--cinza);
-    margin: 0;
+  font-size: 0.95rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.4px var(--cinza);
+  margin: 0;
 }
 
 .etiquetaTempoPomodoro {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .etiquetaTempoPomodoro span {
-    font-size: 1.05rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 0.8px var(--textoEscuro);
+  font-size: 1.05rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.8px var(--textoEscuro);
 }

@@ -47,8 +47,11 @@ function Pagina_Minhas_Aulas() {
 
   const instituicaoState = location.state?.instituicao || null;
   const idBruto =
-    id ?? instituicaoState?.id ?? location.state?.instituicaoId ?? 1;
-  const instituicaoId = Number.isFinite(Number(idBruto)) ? Number(idBruto) : 1;
+    id ??
+    instituicaoState?.id ??
+    location.state?.instituicaoId ??
+    new URLSearchParams(location.search).get("instituicao");
+  const instituicaoId = Number(idBruto) > 0 ? Number(idBruto) : null;
 
   const [instituicao, setInstituicao] = useState(
     instituicaoState?.foto && Number(instituicaoState?.id) === instituicaoId
@@ -56,12 +59,20 @@ function Pagina_Minhas_Aulas() {
       : null,
   );
   const [gradeAulas, setGradeAulas] = useState(null);
+  const [referencia, setReferencia] = useState(() => {
+    const d = new Date();
+    if (d.getDay() === 0) d.setDate(d.getDate() - 2);
+    if (d.getDay() === 6) d.setDate(d.getDate() - 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  });
   const [avaliacoes, setAvaliacoes] = useState([]);
+  const [erroAulas, setErroAulas] = useState("");
   const [carregandoAulas, setCarregandoAulas] = useState(true);
   const [carregandoHistorico, setCarregandoHistorico] = useState(true);
 
   useEffect(() => {
-    sessionStorage.setItem("instituicaoAtualId", String(instituicaoId));
+    if (instituicaoId)
+      sessionStorage.setItem("instituicaoAtualId", String(instituicaoId));
   }, [instituicaoId]);
 
   useEffect(() => {
@@ -70,6 +81,7 @@ function Pagina_Minhas_Aulas() {
     async function carregarDados(silencioso = false) {
       if (!silencioso) {
         setAvaliacoes([]);
+        setGradeAulas(null);
         setCarregandoAulas(true);
         setCarregandoHistorico(true);
       }
@@ -82,17 +94,28 @@ function Pagina_Minhas_Aulas() {
           !instituicaoState.foto ||
           !instituicaoState.nome;
 
-        const [dadosInst, dadosGrade, dadosAvaliacoes] = await Promise.all([
+        const [rInst, rGrade, rAvaliacoes] = await Promise.allSettled([
           precisaBuscarInst
             ? obterInstituicaoId(instituicaoId)
             : Promise.resolve(instituicaoState),
-          obterGradeAulasInstituicao(instituicaoId),
+          obterGradeAulasInstituicao(instituicaoId, referencia),
           obterAvaliacoesAulasInstituicao(instituicaoId),
         ]);
 
         if (ativo) {
-          setInstituicao(dadosInst || null);
-          setGradeAulas(dadosGrade || {});
+          const dadosInst = rInst.status === "fulfilled" ? rInst.value : null;
+          const dadosGrade =
+            rGrade.status === "fulfilled" ? rGrade.value : null;
+          const dadosAvaliacoes =
+            rAvaliacoes.status === "fulfilled" ? rAvaliacoes.value : null;
+          setErroAulas(
+            [rGrade, rAvaliacoes]
+              .filter((r) => r.status === "rejected")
+              .map((r) => r.reason?.message || "Falha ao carregar aulas")
+              .join(" — "),
+          );
+          if (dadosInst) setInstituicao(dadosInst);
+          if (dadosGrade) setGradeAulas(dadosGrade);
           const listaFiltrada = (
             Array.isArray(dadosAvaliacoes) ? dadosAvaliacoes : []
           ).filter(
@@ -100,13 +123,10 @@ function Pagina_Minhas_Aulas() {
               item.instituicaoId == null ||
               Number(item.instituicaoId) === instituicaoId,
           );
-          setAvaliacoes(listaFiltrada);
+          if (dadosAvaliacoes) setAvaliacoes(listaFiltrada);
         }
-      } catch {
-        if (ativo) {
-          setGradeAulas({});
-          setAvaliacoes([]);
-        }
+      } catch (e) {
+        if (ativo) setErroAulas(e.message);
       } finally {
         if (ativo && !silencioso) {
           setCarregandoAulas(false);
@@ -117,7 +137,9 @@ function Pagina_Minhas_Aulas() {
 
     carregarDados();
 
-    const timer=setInterval(()=>carregarDados(true),5000);
+    const timer = setInterval(() => {
+      if (!document.hidden) carregarDados(true);
+    }, 20000);
     const pararEscuta = escutarDadosOffline((recurso) => {
       if (recurso === "avaliacoesInstituicoes" || recurso === "*") {
         carregarDados(true);
@@ -129,14 +151,15 @@ function Pagina_Minhas_Aulas() {
       clearInterval(timer);
       pararEscuta?.();
     };
-  }, [instituicaoId, instituicaoState]);
+  }, [instituicaoId, instituicaoState, referencia]);
 
   const abrirEdicaoAvaliacao = (item) => {
     const todasAulasGrade = gradeAulas ? Object.values(gradeAulas).flat() : [];
     const aulaCorrespondente = todasAulasGrade.find(
       (aula) =>
         (item.aulaId != null && String(aula.id) === String(item.aulaId)) ||
-        aula.nome === item.titulo,
+        (aula.id_materia_turma === item.id_materia_turma &&
+          aula.data === item.data),
     );
 
     const query = new URLSearchParams({
@@ -182,6 +205,8 @@ function Pagina_Minhas_Aulas() {
         <div className="esquerdaAvaliarAula liquid">
           <CardMinhasAulas
             gradeAulas={gradeAulas}
+            dataInicial={referencia}
+            onSemana={setReferencia}
             carregando={carregandoAulas}
             instituicao={instituicao}
             instituicaoId={instituicaoId}

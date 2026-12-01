@@ -1,661 +1,700 @@
 .paginaDiario {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
 }
 
 .containerConteudoDiario {
-    flex: 1;
-    padding-top: 2rem;
-    min-height: 0;
-    display: flex;
-    flex-direction: row;
-    gap: 2vw;
+  flex: 1;
+  padding-top: 2rem;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 2vw;
 }
 
 .containerFazerRegistro {
-    height: 100%;
-    width: 100%;
-    padding: .3rem 1.8rem 1.4rem 1.8rem;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+  padding: 0.3rem 1.8rem 1.4rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
 }
 
 .cabecalhoFazerRegistro {
-    width: 100%;
-    height: 6.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    flex-shrink: 0;
+  width: 100%;
+  height: 6.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-shrink: 0;
 }
 
 .grupoCabecalhoFazerRegistro {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-width: 0;
 }
 
 .cabecalhoFazerRegistro p {
-    color: var(--cinza);
-    -webkit-text-stroke: 1px var(--cinza);
-    font-size: 1.4rem;
-    margin-top: .3rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 1px var(--cinza);
+  font-size: 1.4rem;
+  margin-top: 0.3rem;
 }
 
 .badgeModoEdicao {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.45rem 1.05rem;
-    border-radius: 999px !important;
-    font-size: 0.95rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 0.6px var(--textoEscuro);
-    flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px !important;
+  font-size: 0.95rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+  flex-shrink: 0;
 }
 
 .pontoBadgeEdicao {
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 50%;
-    flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .linhaHumores {
-    display: flex;
-    gap: 1.5rem;
+  display: flex;
+  gap: 1.5rem;
 }
 
 .parteUmDiario {
-    width: 100%;
-    height: 21.5rem;
-    margin-top: .5rem;
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
+  width: 100%;
+  height: 21.5rem;
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
 }
 
 .esquerdaUmDiario {
-    height: 100%;
-    width: fit-content;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+  height: 100%;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .containerInputDia {
-    width: 100%;
-    flex: 1;
-    min-height: 0;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
 }
 
 .direitaUmDiario {
-    width: 100%;
-    max-width: 27rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.5rem;
+  width: 100%;
+  max-width: 27rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
 }
 
 .containerAudio {
-    height: 6rem;
-    width: 100%;
-    border-radius: 34px !important;
-    padding: 0.65rem !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
+  height: 6rem;
+  width: 100%;
+  border-radius: 34px !important;
+  padding: 0.65rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
 }
 
 .parteDoisDiario {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    margin-top: 0.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 0.5rem;
 }
 
 .textoImpacto {
-    font-size: 1.4rem;
+  font-size: 1.4rem;
 }
 
 .headerImpacto {
-    display: flex;
-    justify-content: flex-start;
-    gap: 1rem;
-    height: 4.5rem;
+  display: flex;
+  justify-content: flex-start;
+  gap: 1rem;
+  height: 4.5rem;
 }
 
 .containerOpcoesImpacto {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    width: 100%;
-    align-items: stretch;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  width: 100%;
+  align-items: stretch;
 }
 
 .containerBotaoEnviar {
-    grid-column: 2 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.8rem;
-    min-width: 0;
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  min-width: 0;
 }
 
 .grupoAcoesEdicaoDiario {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .botaoEnviarRegistro {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    height: 3.7rem;
-    min-width: 13.5rem;
-    padding: 0 1.6rem;
-    border-radius: 22px;
-    border: none;
-    color: var(--branco);
-    font-size: 1.1rem;
-    -webkit-text-stroke: 0.55px var(--branco);
-    cursor: pointer;
-    outline: none;
-    white-space: nowrap;
-    transition: filter 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 3.7rem;
+  min-width: 13.5rem;
+  padding: 0 1.6rem;
+  border-radius: 22px;
+  border: none;
+  color: var(--branco);
+  font-size: 1.1rem;
+  -webkit-text-stroke: 0.55px var(--branco);
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  transition:
+    filter 0.2s ease,
+    transform 0.15s ease,
+    opacity 0.2s ease;
 }
 
 .botaoEnviarRegistro:hover:not(:disabled) {
-    filter: brightness(1.05);
+  filter: brightness(1.05);
 }
 
 .botaoEnviarRegistro:active:not(:disabled) {
-    transform: scale(0.97);
+  transform: scale(0.97);
 }
 
 .botaoEnviarRegistro:disabled {
-    opacity: 0.65;
-    cursor: default;
+  opacity: 0.65;
+  cursor: default;
 }
 
 .botaoSecundarioDiario {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 3.7rem;
-    padding: 0 1.4rem;
-    border-radius: 22px !important;
-    border: none;
-    background: transparent;
-    color: var(--textoEscuro);
-    font-size: 1.05rem;
-    -webkit-text-stroke: 0.6px var(--textoEscuro);
-    cursor: pointer;
-    outline: none;
-    white-space: nowrap;
-    transition: transform 0.15s ease, filter 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.7rem;
+  padding: 0 1.4rem;
+  border-radius: 22px !important;
+  border: none;
+  background: transparent;
+  color: var(--textoEscuro);
+  font-size: 1.05rem;
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  transition:
+    transform 0.15s ease,
+    filter 0.2s ease;
 }
 
 .botaoSecundarioDiario:hover:not(:disabled) {
-    filter: brightness(1.04);
+  filter: brightness(1.04);
 }
 
 .botaoSecundarioDiario:active:not(:disabled) {
-    transform: scale(0.97);
+  transform: scale(0.97);
 }
 
 .botaoExcluirRegistroDiario {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    height: 3.7rem;
-    padding: 0 1.35rem;
-    border-radius: 22px !important;
-    border: none;
-    background: transparent;
-    color: #c23e48;
-    font-size: 1.05rem;
-    -webkit-text-stroke: 0.5px currentColor;
-    cursor: pointer;
-    outline: none;
-    white-space: nowrap;
-    overflow: hidden;
-    transition: color 0.22s ease, transform 0.15s ease;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  height: 3.7rem;
+  padding: 0 1.35rem;
+  border-radius: 22px !important;
+  border: none;
+  background: transparent;
+  color: #c23e48;
+  font-size: 1.05rem;
+  -webkit-text-stroke: 0.5px currentColor;
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  overflow: hidden;
+  transition:
+    color 0.22s ease,
+    transform 0.15s ease;
 }
 
 .botaoExcluirRegistroDiario::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background:
-        linear-gradient(135deg, rgba(235, 110, 110, 0.72) 0%, #d64550 100%) padding-box,
-        linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.12) 100%) border-box;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow:
-        inset 2px 4px 8px rgba(255, 255, 255, 0.5),
-        0px 6px 14px rgba(214, 69, 80, 0.3);
-    border: 1px solid transparent;
-    z-index: -1;
-    opacity: 0;
-    transform: scale(0.92);
-    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, rgba(235, 110, 110, 0.72) 0%, #d64550 100%)
+      padding-box,
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.12) 100%
+      )
+      border-box;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 2px 4px 8px rgba(255, 255, 255, 0.5),
+    0px 6px 14px rgba(214, 69, 80, 0.3);
+  border: 1px solid transparent;
+  z-index: -1;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.22s ease,
+    transform 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .botaoExcluirRegistroDiario:hover:not(:disabled) {
-    color: var(--branco);
+  color: var(--branco);
 }
 
 .botaoExcluirRegistroDiario:hover:not(:disabled)::before {
-    opacity: 1;
-    transform: scale(1);
+  opacity: 1;
+  transform: scale(1);
 }
 
 .botaoExcluirRegistroDiario:active:not(:disabled) {
-    transform: scale(0.97);
+  transform: scale(0.97);
 }
 
 .containerHistoricoRegistro {
-    width: 45rem;
-    padding: 1.3rem 1.8rem;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+  width: 45rem;
+  padding: 1.3rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .cabecalhoHistoricoRegistro {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
 }
 
 .cabecalhoHistoricoRegistro h1 {
-    font-size: 1.5rem;
+  font-size: 1.5rem;
 }
 
 .cabecalhoHistoricoRegistro p {
-    font-weight: bold;
-    font-size: 1.2rem;
-    color: var(--cinza);
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--cinza);
 }
 
 .containerHistoricoDiario {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    overflow-x: hidden;
-    min-height: 0;
-    padding-top: 1rem;
-    padding-right: 0.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  padding-top: 1rem;
+  padding-right: 0.5rem;
 }
 
 .containerHistoricoDiario::-webkit-scrollbar {
-    width: 6px;
+  width: 6px;
 }
 
 .containerHistoricoDiario::-webkit-scrollbar-thumb {
-    background: var(--cinza);
-    border-radius: 10px;
+  background: var(--cinza);
+  border-radius: 10px;
 }
 
 .conteudoTimeline {
-    position: relative;
-    padding-bottom: 1rem;
+  position: relative;
+  padding-bottom: 1rem;
 }
 
 .conteudoTimeline::before {
-    content: '';
-    position: absolute;
-    top: 0.8rem;
-    bottom: 1.5rem;
-    left: 0.75rem;
-    width: 2.5px;
-    background-color: rgba(255, 255, 255, 0.55);
-    z-index: 0;
+  content: "";
+  position: absolute;
+  top: 0.8rem;
+  bottom: 1.5rem;
+  left: 0.75rem;
+  width: 2.5px;
+  background-color: rgba(255, 255, 255, 0.55);
+  z-index: 0;
 }
 
 .cabecalhoTimeline {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1.2rem;
-    position: relative;
-    z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
 }
 
 .marcadorData {
-    position: absolute;
-    left: 0.75rem;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 1.6rem;
-    height: 1.6rem;
-    border-radius: 50% !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-    padding: 0 !important;
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  padding: 0 !important;
 }
 
 .bolinhaInterna {
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background-color: var(--branco);
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--branco);
 }
 
 .textoDataTimeline {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 0.4px var(--textoEscuro);
-    margin: 0;
-    padding-left: 2.8rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.4px var(--textoEscuro);
+  margin: 0;
+  padding-left: 2.8rem;
 }
 
 .itemTimeline {
-    position: relative;
-    padding-left: 2.8rem;
-    margin-bottom: 1.2rem;
-    z-index: 1;
+  position: relative;
+  padding-left: 2.8rem;
+  margin-bottom: 1.2rem;
+  z-index: 1;
 }
 
 .pontoTimeline {
-    position: absolute;
-    top: 3.3rem;
-    left: 0.75rem;
-    transform: translate(-50%, -50%);
-    width: 1rem;
-    height: 1rem;
-    border-radius: 50% !important;
-    z-index: 2;
-    padding: 0 !important;
+  position: absolute;
+  top: 3.3rem;
+  left: 0.75rem;
+  transform: translate(-50%, -50%);
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50% !important;
+  z-index: 2;
+  padding: 0 !important;
 }
 
 .pontoFinalTimeline {
-    position: absolute;
-    bottom: 1.5rem;
-    left: 0.75rem;
-    transform: translate(-50%, 50%);
-    width: 1.20rem;
-    height: 1.20rem;
-    border-radius: 50% !important;
-    z-index: 2;
-    padding: 0 !important;
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0.75rem;
+  transform: translate(-50%, 50%);
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50% !important;
+  z-index: 2;
+  padding: 0 !important;
 }
 
 .caixaSemHistoricoDiario {
-    flex: 1;
-    min-height: 12rem;
-    border-radius: 28px;
-    padding: 2rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 0.9rem;
-    box-sizing: border-box;
+  flex: 1;
+  min-height: 12rem;
+  border-radius: 28px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.9rem;
+  box-sizing: border-box;
 }
 
 .textosSemHistoricoDiario {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.35rem;
-    max-width: 20rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 20rem;
 }
 
 .tituloSemHistoricoDiario {
-    font-size: 1.3rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 0.7px var(--textoEscuro);
-    margin: 0;
-    letter-spacing: -0.3px;
+  font-size: 1.3rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.7px var(--textoEscuro);
+  margin: 0;
+  letter-spacing: -0.3px;
 }
 
 .descricaoSemHistoricoDiario {
-    font-size: 1rem;
-    color: var(--cinza);
-    -webkit-text-stroke: 0.6px var(--cinza);
-    margin: 0;
-    line-height: 1.4;
+  font-size: 1rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.6px var(--cinza);
+  margin: 0;
+  line-height: 1.4;
 }
 
 .containerBotaoFixoTimeline {
-    padding-top: 1rem;
-    flex-shrink: 0;
+  padding-top: 1rem;
+  flex-shrink: 0;
 }
 
 .botaoVerTodosRegistros {
-    width: 100%;
-    height: 3.8rem;
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border: none;
-    color: var(--branco);
-    font-size: 1.25rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.2s ease, filter 0.2s ease;
+  width: 100%;
+  height: 3.8rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  color: var(--branco);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
 }
 
 /* Popup de feedback (toast) */
 .wrapperPopupDiario {
-    position: fixed;
-    top: 1.6rem;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-    pointer-events: none;
-    z-index: 999999;
-    padding: 0 1.5rem;
+  position: fixed;
+  top: 1.6rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 999999;
+  padding: 0 1.5rem;
 }
 
 .popupFeedbackDiario {
-    pointer-events: auto;
-    display: flex;
-    align-items: center;
-    gap: 0.95rem;
-    padding: 0.85rem 1.15rem 0.85rem 0.9rem;
-    border-radius: 26px !important;
-    min-width: 20rem;
-    max-width: 30rem;
-    box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.14),
-        inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.85rem 1.15rem 0.85rem 0.9rem;
+  border-radius: 26px !important;
+  min-width: 20rem;
+  max-width: 30rem;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.14),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
 }
 
 .iconePopupDiario {
-    width: 2.65rem;
-    height: 2.65rem;
-    border-radius: 50% !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--branco);
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--branco);
 }
 
 .iconePopupDiario.liquid {
-    color: var(--textoEscuro);
+  color: var(--textoEscuro);
 }
 
 .iconePopupDiario.erro {
-    background:
-        linear-gradient(135deg, rgba(235, 110, 110, 0.78) 0%, #d64550 100%) padding-box,
-        linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.12) 100%) border-box;
-    box-shadow:
-        inset 2px 4px 8px rgba(255, 255, 255, 0.5),
-        0px 6px 14px rgba(214, 69, 80, 0.3);
-    border: 1px solid transparent;
-    color: var(--branco);
+  background:
+    linear-gradient(135deg, rgba(235, 110, 110, 0.78) 0%, #d64550 100%)
+      padding-box,
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.12) 100%
+      )
+      border-box;
+  box-shadow:
+    inset 2px 4px 8px rgba(255, 255, 255, 0.5),
+    0px 6px 14px rgba(214, 69, 80, 0.3);
+  border: 1px solid transparent;
+  color: var(--branco);
 }
 
 .textosPopupDiario {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.12rem;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
 }
 
 .textosPopupDiario strong {
-    font-size: 1.05rem;
-    line-height: 1.15;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 0.7px var(--textoEscuro);
+  font-size: 1.05rem;
+  line-height: 1.15;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.7px var(--textoEscuro);
 }
 
 .textosPopupDiario span {
-    font-size: 0.9rem;
-    line-height: 1.25;
-    color: var(--cinza);
-    -webkit-text-stroke: 0.45px var(--cinza);
+  font-size: 0.9rem;
+  line-height: 1.25;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.45px var(--cinza);
 }
 
 .botaoFecharPopupDiario {
-    background: transparent;
-    border: none;
-    color: var(--cinza);
-    font-size: 0.95rem;
-    width: 1.9rem;
-    height: 1.9rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background-color 0.2s ease, color 0.2s ease;
+  background: transparent;
+  border: none;
+  color: var(--cinza);
+  font-size: 0.95rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .botaoFecharPopupDiario:hover {
-    background: rgba(255, 255, 255, 0.45);
-    color: var(--textoEscuro);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--textoEscuro);
 }
 
 /* Modal de confirmação de exclusão */
 .backdropModalDiario {
-    position: fixed;
-    inset: 0;
-    background: rgba(18, 32, 22, 0.28);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    z-index: 999998;
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 32, 22, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 999998;
 }
 
 .modalExcluirDiario {
-    width: 100%;
-    max-width: 25rem;
-    border-radius: 30px !important;
-    padding: 1.8rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.75rem;
-    box-sizing: border-box;
-    box-shadow:
-        0 24px 48px rgba(0, 0, 0, 0.18),
-        inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+  width: 100%;
+  max-width: 25rem;
+  border-radius: 30px !important;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
 }
 
 .iconeModalExcluirDiario {
-    width: 3.6rem;
-    height: 3.6rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--branco);
-    margin-bottom: 0.2rem;
-    background:
-        linear-gradient(135deg, rgba(235, 110, 110, 0.78) 0%, #d64550 100%) padding-box,
-        linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.12) 100%) border-box;
-    box-shadow:
-        inset 2px 4px 8px rgba(255, 255, 255, 0.5),
-        0px 8px 18px rgba(214, 69, 80, 0.32);
-    border: 1px solid transparent;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--branco);
+  margin-bottom: 0.2rem;
+  background:
+    linear-gradient(135deg, rgba(235, 110, 110, 0.78) 0%, #d64550 100%)
+      padding-box,
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.12) 100%
+      )
+      border-box;
+  box-shadow:
+    inset 2px 4px 8px rgba(255, 255, 255, 0.5),
+    0px 8px 18px rgba(214, 69, 80, 0.32);
+  border: 1px solid transparent;
 }
 
 .tituloModalExcluirDiario {
-    margin: 0;
-    font-size: 1.35rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 0.75px var(--textoEscuro);
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
 }
 
 .descricaoModalExcluirDiario {
-    margin: 0;
-    font-size: 0.98rem;
-    line-height: 1.4;
-    color: var(--cinza);
-    -webkit-text-stroke: 0.5px var(--cinza);
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.5px var(--cinza);
 }
 
 .acoesModalExcluirDiario {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    margin-top: 0.6rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.6rem;
 }
 
 .acoesModalExcluirDiario button {
-    flex: 1;
-    height: 3.3rem;
+  flex: 1;
+  height: 3.3rem;
 }
 
 .botaoConfirmarExcluirDiario {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 20px;
-    border: 1px solid transparent;
-    color: var(--branco);
-    font-size: 1.05rem;
-    -webkit-text-stroke: 0.55px var(--branco);
-    cursor: pointer;
-    background:
-        linear-gradient(135deg, rgba(235, 110, 110, 0.78) 0%, #d64550 100%) padding-box,
-        linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.12) 100%) border-box;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow:
-        inset 2px 4px 8px rgba(255, 255, 255, 0.5),
-        0px 6px 14px rgba(214, 69, 80, 0.32);
-    transition: filter 0.2s ease, transform 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  color: var(--branco);
+  font-size: 1.05rem;
+  -webkit-text-stroke: 0.55px var(--branco);
+  cursor: pointer;
+  background:
+    linear-gradient(135deg, rgba(235, 110, 110, 0.78) 0%, #d64550 100%)
+      padding-box,
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.12) 100%
+      )
+      border-box;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 2px 4px 8px rgba(255, 255, 255, 0.5),
+    0px 6px 14px rgba(214, 69, 80, 0.32);
+  transition:
+    filter 0.2s ease,
+    transform 0.15s ease;
 }
 
 .botaoConfirmarExcluirDiario:hover:not(:disabled) {
-    filter: brightness(1.06);
+  filter: brightness(1.06);
 }
 
 .botaoConfirmarExcluirDiario:active:not(:disabled) {
-    transform: scale(0.97);
+  transform: scale(0.97);
 }

@@ -111,31 +111,56 @@
 .iconeExercicio--azul .conteudoIcone {
   background:
     linear-gradient(135deg, #3f7c9c 0%, #1d475e 100%) padding-box,
-    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.14) 100%) border-box !important;
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 255, 255, 0.14) 100%
+      )
+      border-box !important;
 }
 
 .iconeExercicio--fogo .conteudoIcone {
   background:
     linear-gradient(135deg, #a86342 0%, #6e3922 100%) padding-box,
-    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.14) 100%) border-box !important;
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 255, 255, 0.14) 100%
+      )
+      border-box !important;
 }
 
 .iconeExercicio--oliva .conteudoIcone {
   background:
     linear-gradient(135deg, #92ab44 0%, #5c7026 100%) padding-box,
-    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.14) 100%) border-box !important;
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 255, 255, 0.14) 100%
+      )
+      border-box !important;
 }
 
 .iconeExercicio--agua .conteudoIcone {
   background:
     linear-gradient(135deg, #2aa6a6 0%, #0d6e6e 100%) padding-box,
-    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.14) 100%) border-box !important;
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 255, 255, 0.14) 100%
+      )
+      border-box !important;
 }
 
 .iconeExercicio--verde .conteudoIcone {
   background:
     linear-gradient(135deg, #54964c 0%, #2d5a27 100%) padding-box,
-    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.14) 100%) border-box !important;
+    linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 255, 255, 0.14) 100%
+      )
+      border-box !important;
 }
 
 .conteudoCardDestaque {

@@ -10,10 +10,12 @@ import iconeCerto from "../../../../img/icones/IconeCerto.svg";
 import CalendarioIcone from "../../../../img/icones/calendarioIcone.svg";
 import {
   obterNoticiaPorId,
+  obterEventoInstituicao,
   obterInstituicaoId,
 } from "../../../../js/Rotas_INSTITUICAO/Rotas_INSTITUICAO.js";
 
 import "./DetalhesNoticia.css";
+import { prepararHtmlInstitucional } from "../../../../js/integracao/htmlInstitucional.js";
 
 const CURVA_SUAVE = [0.22, 1, 0.36, 1];
 const DURACAO_FEEDBACK_COPIA = 1.9;
@@ -130,6 +132,9 @@ function DetalhesNoticia() {
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const somenteEvento =
+    new URLSearchParams(location.search).get("evento") === "1";
+  const [htmlSeguro, setHtmlSeguro] = useState("");
 
   // O histórico de navegação pode conter um evento de uma turma já desvinculada.
   const [noticia, setNoticia] = useState(null);
@@ -160,7 +165,9 @@ function DetalhesNoticia() {
       setNoticia(null);
 
       try {
-        const dados = await obterNoticiaPorId(id);
+        const dados = await (somenteEvento
+          ? obterEventoInstituicao(id)
+          : obterNoticiaPorId(id));
         if (ativo && dados) {
           setNoticia(dados);
         } else if (ativo) {
@@ -176,12 +183,32 @@ function DetalhesNoticia() {
     }
 
     carregarDetalhes();
-    const timer = setInterval(async()=>{try{const dados=await obterNoticiaPorId(id);if(ativo)setNoticia(dados);}catch{}},5000);
+    const timer = setInterval(async () => {
+      try {
+        const dados = await (somenteEvento
+          ? obterEventoInstituicao(id)
+          : obterNoticiaPorId(id));
+        if (ativo) setNoticia(dados);
+      } catch {}
+    }, 5000);
     return () => {
       clearInterval(timer);
       ativo = false;
     };
-  }, [id]);
+  }, [id, somenteEvento]);
+  useEffect(() => {
+    let ativo = true;
+    setHtmlSeguro("");
+    if (noticia?.conteudoCompleto)
+      prepararHtmlInstitucional(noticia.conteudoCompleto)
+        .then((v) => {
+          if (ativo) setHtmlSeguro(v);
+        })
+        .catch(() => {});
+    return () => {
+      ativo = false;
+    };
+  }, [noticia?.id, noticia?.conteudoCompleto]);
 
   useEffect(() => {
     let ativo = true;
@@ -723,19 +750,29 @@ function DetalhesNoticia() {
 
               <div className="textosDestaqueNoticia">
                 {noticia.resumo && <h2>{noticia.resumo}</h2>}
-                {noticia.conteudoCompleto && <p>{new DOMParser().parseFromString(noticia.conteudoCompleto, "text/html").body.textContent}</p>}
+                {htmlSeguro && (
+                  <div
+                    className="conteudoFormatadoNoticia"
+                    style={{ overflowWrap: "anywhere", maxWidth: "100%" }}
+                    dangerouslySetInnerHTML={{ __html: htmlSeguro }}
+                  />
+                )}
               </div>
             </div>
 
-            <CardInformacoesEvento evento={noticia} />
+            {(noticia.evento || somenteEvento) && (
+              <CardInformacoesEvento evento={noticia} />
+            )}
           </section>
 
-          <CardComentariosNoticia
-            noticiaId={noticia.id}
-            usuarioLogado={usuarioLogado}
-            permitirComentarios={noticia.permitirComentarios !== false}
-            permitirPerguntas={noticia.permitirPerguntas !== false}
-          />
+          {!somenteEvento && (
+            <CardComentariosNoticia
+              noticiaId={noticia.id}
+              usuarioLogado={usuarioLogado}
+              permitirComentarios={noticia.permitirComentarios === true}
+              permitirPerguntas={noticia.permitirPerguntas === true}
+            />
+          )}
         </div>
       </div>
     </div>

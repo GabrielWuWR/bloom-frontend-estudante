@@ -61,7 +61,9 @@
   border-color: transparent;
 }
 
-.inputInvisivelPomodoro:checked ~ .boxVirtualPomodoro .preenchimentoCheckPomodoro {
+.inputInvisivelPomodoro:checked
+  ~ .boxVirtualPomodoro
+  .preenchimentoCheckPomodoro {
   opacity: 1;
   transform: scale(1);
 }

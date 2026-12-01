@@ -8,6 +8,9 @@ import CardCadastro from "./CardCadastro.jsx";
 import CardEsqueciSenha from "./CardEsqueciSenha.jsx";
 import CardInserirCodigo from "./CardInserirCodigo.jsx";
 
+import CardTrocarSenha from "./CardTrocarSenha.jsx";
+import { limparRecuperacao } from "../../js/Rotas_RECUPERAR_SENHA/rotas_RECUPERAR_SENHA.js";
+
 const animacaoCard = {
   escondido: {
     opacity: 0,
@@ -70,7 +73,7 @@ function Autenticar() {
 
     setTimeout(() => {
       setPodeTrocar(true);
-    }, 700); 
+    }, 700);
   };
 
   return (
@@ -122,7 +125,21 @@ function Autenticar() {
           {etapaAtual === "inserirCodigo" && (
             <CardInserirCodigo
               email={emailRecuperacao}
-              voltarParaEsqueciSenha={() => alternarEtapa("esqueciSenha")}
+              voltarParaEsqueciSenha={() => {
+                limparRecuperacao();
+                alternarEtapa("esqueciSenha");
+              }}
+              aoValidar={() => alternarEtapa("trocarSenha")}
+            />
+          )}
+          {etapaAtual === "trocarSenha" && (
+            <CardTrocarSenha
+              email={emailRecuperacao}
+              voltarParaInserirCodigo={() => {
+                limparRecuperacao();
+                alternarEtapa("esqueciSenha");
+              }}
+              aoTrocarSucesso={() => alternarEtapa("login")}
             />
           )}
         </motion.div>

@@ -1,5 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from "react";
-import { useLocation } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import Cabecalho from "../../../components/Gerais/Cabecalho/Cabecalho";
@@ -23,6 +22,7 @@ import iconeEnviar from "../../../img/icones/enviarIcone.svg";
 import iconeAtualizar from "../../../img/icones/repetirIcone.svg";
 import iconeMais from "../../../img/icones/maisIcone.svg";
 import iconeCirculoVerde from "../../../img/icones/maisIcone.svg";
+
 import iconeAlerta from "../../../img/icones/alertaIcone.svg";
 
 import fotoCapivara from "../../../img/MascotePerfil.png";
@@ -83,18 +83,7 @@ const TextoDigitando = ({ texto, aoAtualizar }) => {
 };
 
 function Chatbot() {
-  const location = useLocation();
-
-  const usuarioSalvo = useMemo(() => {
-    try {
-      const salvo = localStorage.getItem("usuarioBloom");
-      return salvo ? JSON.parse(salvo) : null;
-    } catch {
-      return null;
-    }
-  }, []);
-
-  const usuarioBruto = obterUsuarioLogado() || location.state?.usuario || usuarioSalvo || {};
+  const usuarioBruto = obterUsuarioLogado() || {};
   const usuario = {
     apelido: usuarioBruto.apelido,
     foto: usuarioBruto.foto || usuarioBruto.imagem || usuarioBruto.avatar,
@@ -106,7 +95,12 @@ function Chatbot() {
   const [modoConversa, setModoConversa] = useState(false);
   const [conversaAtual, setConversaAtual] = useState([]);
   const [textoInput, setTextoInput] = useState("");
-  const [chatBloqueado, setChatBloqueado] = useState(false);
+  const chatBloqueado = conversaAtual.some((msg) => msg.bloqueado === true);
+  const [conversaId, setConversaId] = useState(null);
+  const [erroEnvio, setErroEnvio] = useState("");
+  const envioRef = useRef(false);
+  const ativoRef = useRef(false);
+  const sessaoRef = useRef(0);
   const [botEscrevendo, setBotEscrevendo] = useState(false);
 
   const fimDoChatRef = useRef(null);
@@ -118,8 +112,32 @@ function Chatbot() {
   };
 
   useEffect(() => {
+    ativoRef.current = true;
+    const limparSessao = () => {
+      sessaoRef.current += 1;
+      setConversaAtual([]);
+      setHistorico([]);
+      setCarregando(false);
+      setConversaId(null);
+      setTextoInput("");
+      setErroEnvio("");
+      setModoConversa(false);
+      setBotEscrevendo(false);
+      envioRef.current = false;
+    };
+    window.addEventListener("bloom:sessao", limparSessao);
+    return () => {
+      ativoRef.current = false;
+      sessaoRef.current += 1;
+      window.removeEventListener("bloom:sessao", limparSessao);
+    };
+  }, []);
+
+  useEffect(() => {
     async function carregarDados() {
+      const sessao = sessaoRef.current;
       const dados = await obterHistoricoChat();
+      if (!ativoRef.current || sessao !== sessaoRef.current) return;
       setHistorico(dados);
       setCarregando(false);
     }
@@ -131,64 +149,93 @@ function Chatbot() {
   }, [conversaAtual, botEscrevendo]);
 
   const lidarComDeletarChat = async (id) => {
+    if (envioRef.current) return;
+    const sessao = sessaoRef.current;
     const sucesso = await deletarHistoricoChat(id);
+    if (!ativoRef.current || sessao !== sessaoRef.current) return;
     if (sucesso) {
       setHistorico((prev) => prev.filter((chat) => chat.id !== id));
+      if (conversaId === id) iniciarNovoBloom();
     }
   };
 
   const abrirConversa = async (id) => {
+    if (envioRef.current) return;
+    const sessao = sessaoRef.current;
     const mensagens = await obterConversaChat(id);
+    if (!ativoRef.current || sessao !== sessaoRef.current) return;
     setConversaAtual(mensagens);
     setModoConversa(true);
-    setChatBloqueado(mensagens.some((msg) => msg.bloqueado));
+    setConversaId(id);
+    setErroEnvio("");
+    setTextoInput("");
   };
 
   const iniciarNovoBloom = () => {
+    if (envioRef.current) return;
+    setConversaId(null);
+    setErroEnvio("");
     setConversaAtual([]);
     setModoConversa(false);
-    setChatBloqueado(false);
     setBotEscrevendo(false);
     setTextoInput("");
   };
 
   const enviarMensagem = async (textoSugerido = null) => {
-    const textoAEnviar = textoSugerido || textoInput;
-    if (!textoAEnviar.trim() || chatBloqueado || botEscrevendo) return;
-
-    const horaAtual = new Date().toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const textoAEnviar = (textoSugerido ?? textoInput).trim();
+    if (!textoAEnviar || envioRef.current || chatBloqueado) return;
+    if (textoAEnviar.length > 2000) {
+      setErroEnvio("A mensagem deve ter até 2000 caracteres.");
+      return;
+    }
+    envioRef.current = true;
+    const sessao = sessaoRef.current;
+    setErroEnvio("");
+    const anterior = conversaAtual.map((msg) => ({ ...msg, isNew: false }));
     const novaMensagemUsuario = {
-      id: Date.now(),
+      id: `user-${Date.now()}`,
       remetente: "user",
       texto: textoAEnviar,
-      hora: horaAtual,
+      hora: new Date().toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
     };
-
-    const novaConversa = [...conversaAtual, novaMensagemUsuario];
+    const novaConversa = [...anterior, novaMensagemUsuario];
     setConversaAtual(novaConversa);
     setTextoInput("");
     setModoConversa(true);
     setBotEscrevendo(true);
-
-    const respostaBot = await enviarMensagemChat(novaConversa);
-    setBotEscrevendo(false);
-
-    if (respostaBot.bloqueado) {
-      setChatBloqueado(true);
-      setConversaAtual((prev) => [
-        ...prev,
-        { id: Date.now() + 1, bloqueado: true },
+    try {
+      const respostaBot = await enviarMensagemChat(novaConversa, conversaId);
+      if (!ativoRef.current || sessao !== sessaoRef.current) return;
+      setConversaId(respostaBot.conversaId);
+      setConversaAtual([
+        ...novaConversa,
+        { ...respostaBot, isNew: !respostaBot.geracao_livre_bloqueada },
       ]);
-    } else {
-      setConversaAtual((prev) => [...prev, { ...respostaBot, isNew: true }]);
+      const dadosHistorico = await obterHistoricoChat();
+      if (ativoRef.current && sessao === sessaoRef.current)
+        setHistorico(dadosHistorico);
+    } catch (erro) {
+      if (!ativoRef.current || sessao !== sessaoRef.current) return;
+      setConversaAtual(anterior);
+      setTextoInput(textoAEnviar);
+      setErroEnvio(
+        erro?.status === 429
+          ? "Muitas mensagens. Aguarde um pouco e tente novamente."
+          : "Não foi possível enviar. Tente novamente. Se precisar de ajuda, use o SOS.",
+      );
+    } finally {
+      if (sessao === sessaoRef.current) {
+        envioRef.current = false;
+        if (ativoRef.current) setBotEscrevendo(false);
+      }
     }
   };
 
   const pressionarEnter = (e) => {
-    if (e.key === "Enter") enviarMensagem();
+    if (e.key === "Enter" && !e.nativeEvent?.isComposing) enviarMensagem();
   };
 
   return (
@@ -288,34 +335,6 @@ function Chatbot() {
               >
                 <AnimatePresence initial={false}>
                   {conversaAtual.map((msg, idx) => {
-                    if (msg.bloqueado) {
-                      return (
-                        <motion.div
-                          key={msg.id}
-                          className="avisoBloqueioChat"
-                          initial={{ opacity: 0, y: 12, scale: 0.94 }}
-                          animate={{
-                            opacity: 1,
-                            y: 0,
-                            scale: 1,
-                            x: [0, -5, 5, -3, 3, 0],
-                          }}
-                          transition={{
-                            duration: 0.45,
-                            ease: [0.16, 1, 0.3, 1],
-                          }}
-                        >
-                          <div className="iconeBloqueioCircular">
-                            <img src={iconeAlerta} alt="Alerta" />
-                          </div>
-                          <div className="textosBloqueio">
-                            <h4>Não posso ajudar com isso</h4>
-                            <p>Esse chat foi bloqueado</p>
-                          </div>
-                        </motion.div>
-                      );
-                    }
-
                     const isUser = msg.remetente === "user";
                     const isNewBotMsg =
                       !isUser && msg.isNew && idx === conversaAtual.length - 1;
@@ -369,16 +388,59 @@ function Chatbot() {
                               msg.texto
                             )}
                           </p>
+                          {!isUser &&
+                            ["ACOLHIMENTO_SEGURO", "BLOQUEIO"].includes(
+                              msg.modo,
+                            ) &&
+                            msg.exibir_sos && (
+                              <div
+                                role={
+                                  ["ACOLHIMENTO_SEGURO", "BLOQUEIO"].includes(
+                                    msg.modo,
+                                  )
+                                    ? "alert"
+                                    : undefined
+                                }
+                              >
+                                {["ACOLHIMENTO_SEGURO", "BLOQUEIO"].includes(
+                                  msg.modo,
+                                ) && (
+                                  <p>
+                                    <strong>Modo de acolhimento seguro</strong>
+                                  </p>
+                                )}
+                                {["ACOLHIMENTO_SEGURO", "BLOQUEIO"].includes(
+                                  msg.modo,
+                                ) &&
+                                  msg.recursos_apoio?.map((recurso) => (
+                                    <p key={recurso.telefone}>
+                                      <a href={`tel:${recurso.telefone}`}>
+                                        {recurso.nome} — {recurso.telefone}
+                                      </a>{" "}
+                                      · {recurso.finalidade}
+                                    </p>
+                                  ))}
+                              </div>
+                            )}
                           <span className="horaBalaoChat">{msg.hora}</span>
                         </div>
 
                         {isUser && (
                           <div className="molduraAvatarChat">
-                            {usuario.foto ? <img src={usuario.foto} alt={usuario.apelido || 'Usuário'}
-                              className="avatarChatAvatar" /> :
-                              <span className="avatarChatAvatar avatarIniciaisChat" aria-label={usuario.apelido || 'Usuário'}>
+                            {usuario.foto ? (
+                              <img
+                                src={usuario.foto}
+                                alt={usuario.apelido || "Usuário"}
+                                className="avatarChatAvatar"
+                              />
+                            ) : (
+                              <span
+                                className="avatarChatAvatar avatarIniciaisChat"
+                                aria-label={usuario.apelido || "Usuário"}
+                              >
                                 {iniciaisDoUsuario(usuarioBruto)}
-                              </span>}
+                              </span>
+                            )}
                           </div>
                         )}
                       </motion.div>
@@ -416,6 +478,32 @@ function Chatbot() {
                   )}
                 </AnimatePresence>
 
+                {chatBloqueado && (
+                  <motion.div
+                    key="bloqueio-conversa"
+                    role="alert"
+                    className="avisoBloqueioChat"
+                    initial={{ opacity: 0, y: 12, scale: 0.94 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      x: [0, -5, 5, -3, 3, 0],
+                    }}
+                    transition={{
+                      duration: 0.45,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                  >
+                    <div className="iconeBloqueioCircular">
+                      <img src={iconeAlerta} alt="Alerta" />
+                    </div>
+                    <div className="textosBloqueio">
+                      <h4>Não posso ajudar com isso</h4>
+                      <p>Esse chat foi bloqueado</p>
+                    </div>
+                  </motion.div>
+                )}
                 <div ref={fimDoChatRef} />
               </motion.div>
             )}
@@ -433,6 +521,7 @@ function Chatbot() {
                 placeholder={
                   chatBloqueado ? "Chat bloqueado" : "Escreva uma mensagem"
                 }
+                maxLength={2000}
                 value={textoInput}
                 onChange={(e) => setTextoInput(e.target.value)}
                 onKeyDown={pressionarEnter}
@@ -446,9 +535,13 @@ function Chatbot() {
                 <Icone imagem={iconeEnviar} largura="3.2rem" altura="3.2rem" />
               </button>
             </div>
+            {erroEnvio && (
+              <p className="avisoChatbot" role="alert">
+                {erroEnvio}
+              </p>
+            )}
             <p className="avisoChatbot">
-              Esta é uma conversa com um chatbot controlado por ia e não uma
-              pessoa real.
+              Essa é uma conversa com um chatbot e não uma pessoa real.
             </p>
           </div>
         </div>
@@ -460,13 +553,14 @@ function Chatbot() {
             </div>
             <div className="textosMeusBlooms">
               <h2>Meus Blooms</h2>
-              <p>Continue suas conversas.</p>
+              <p>Conversas temporárias desta aba.</p>
             </div>
           </header>
 
           <button
             className="botaoNovoBloom containerVerde"
             onClick={iniciarNovoBloom}
+            disabled={chatBloqueado || botEscrevendo}
           >
             <img src={iconeMais} alt="" />
             Novo Bloom

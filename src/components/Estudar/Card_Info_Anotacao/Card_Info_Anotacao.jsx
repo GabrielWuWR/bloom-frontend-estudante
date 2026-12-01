@@ -27,6 +27,18 @@ const redimensionarImagemParaDataUrl = (
   qualidade = 0.8,
 ) =>
   new Promise((resolve, reject) => {
+    if (
+      !["image/jpeg", "image/png", "image/webp", "image/gif"].includes(
+        arquivo.type,
+      )
+    ) {
+      reject(new Error("Use uma imagem JPG, PNG, WebP ou GIF."));
+      return;
+    }
+    if (arquivo.size > 15 * 1024 * 1024) {
+      reject(new Error("A imagem deve ter até 15 MB."));
+      return;
+    }
     const leitor = new FileReader();
     leitor.onerror = () => reject(new Error("Erro ao ler imagem."));
     leitor.onload = () => {
@@ -840,6 +852,8 @@ function Card_Info_Anotacao({
     anotacao?.imagem || ICONE_PADRAO_ANOTACAO,
   );
   const [salvoFeedback, setSalvoFeedback] = useState(false);
+  const [salvando, setSalvando] = useState(false);
+  const salvandoRef = useRef(false);
 
   const [popupLinkAberto, setPopupLinkAberto] = useState(false);
   const [linkInput, setLinkInput] = useState("");
@@ -1049,49 +1063,66 @@ function Card_Info_Anotacao({
         })
         .run();
     } catch (err) {
-      console.error("Erro ao carregar imagem:", err);
+      window.alert(err.message || "Não foi possível carregar a imagem.");
     }
   };
 
+  const salvar = async (dados = {}) => {
+    if (salvandoRef.current) return false;
+    const htmlAtual = editor ? editor.getHTML() : conteudo;
+    const payload = { nome, descricao, conteudo: htmlAtual, ...dados };
+    if (
+      dados.imagem === undefined &&
+      imagemCapa !== (anotacao.imagem || ICONE_PADRAO_ANOTACAO)
+    )
+      payload.imagem = imagemCapa;
+    salvandoRef.current = true;
+    setSalvando(true);
+    setSalvoFeedback(false);
+    try {
+      const resultado = await aoSalvarAnotacao(anotacao.id, payload);
+      if (!resultado)
+        throw new Error("A API não confirmou o salvamento da anotação.");
+      // Não sobrescrever mudanças feitas enquanto a requisição estava em andamento.
+      if (editor && !editor.isDestroyed && editor.getHTML() === htmlAtual) {
+        editor.commands.setContent(resultado.conteudo || htmlAtual, {
+          emitUpdate: false,
+        });
+        setConteudo(resultado.conteudo || htmlAtual);
+      }
+      if (dados.nome !== undefined) setNome(resultado.nome || dados.nome);
+      if (dados.imagem !== undefined)
+        setImagemCapa(resultado.imagem || ICONE_PADRAO_ANOTACAO);
+      exibirSalvo();
+      return true;
+    } catch (e) {
+      window.alert(e.message || "Não foi possível salvar a anotação.");
+      return false;
+    } finally {
+      salvandoRef.current = false;
+      setSalvando(false);
+    }
+  };
   const handleTrocarImagemCapa = async (e) => {
     const arquivo = e.target.files?.[0];
     e.target.value = "";
     if (!arquivo) return;
-
     try {
-      const novaCapa = await redimensionarImagemParaDataUrl(arquivo, 512, 0.8);
-      const htmlAtual = editor ? editor.getHTML() : conteudo;
-      setImagemCapa(novaCapa);
-      setConteudo(htmlAtual);
-      aoSalvarAnotacao(anotacao.id, {
-        nome,
-        descricao,
-        conteudo: htmlAtual,
-        imagem: novaCapa,
-      });
-      setPopoverOpcoesAberto(false);
-      setEtapaPopover("menu");
-      exibirSalvo();
+      const imagem = await redimensionarImagemParaDataUrl(arquivo, 512, 0.8);
+      if (await salvar({ imagem })) {
+        setPopoverOpcoesAberto(false);
+        setEtapaPopover("menu");
+      }
     } catch (err) {
-      console.error("Erro ao alterar foto da anotação:", err);
+      window.alert(err.message || "Não foi possível carregar a capa.");
     }
   };
-
-  const handleRestaurarIconePadrao = () => {
-    const htmlAtual = editor ? editor.getHTML() : conteudo;
-    setImagemCapa(ICONE_PADRAO_ANOTACAO);
-    setConteudo(htmlAtual);
-    aoSalvarAnotacao(anotacao.id, {
-      nome,
-      descricao,
-      conteudo: htmlAtual,
-      imagem: ICONE_PADRAO_ANOTACAO,
-    });
-    setPopoverOpcoesAberto(false);
-    setEtapaPopover("menu");
-    exibirSalvo();
+  const handleRestaurarIconePadrao = async () => {
+    if (await salvar({ imagem: ICONE_PADRAO_ANOTACAO })) {
+      setPopoverOpcoesAberto(false);
+      setEtapaPopover("menu");
+    }
   };
-
   const abrirRenomear = () => {
     setNomeTemp(nome);
     setEtapaPopover("renomear");
@@ -1100,35 +1131,15 @@ function Card_Info_Anotacao({
       inputRenomearRef.current?.select();
     }, 30);
   };
-
-  const handleConfirmarRenomear = () => {
+  const handleConfirmarRenomear = async () => {
     const novoNome = nomeTemp.trim();
     if (!novoNome) return;
-    const htmlAtual = editor ? editor.getHTML() : conteudo;
-    setNome(novoNome);
-    setConteudo(htmlAtual);
-    aoSalvarAnotacao(anotacao.id, {
-      nome: novoNome,
-      descricao,
-      conteudo: htmlAtual,
-      imagem: imagemCapa,
-    });
-    setPopoverOpcoesAberto(false);
-    setEtapaPopover("menu");
-    exibirSalvo();
+    if (await salvar({ nome: novoNome })) {
+      setPopoverOpcoesAberto(false);
+      setEtapaPopover("menu");
+    }
   };
-
-  const handleSalvarManual = () => {
-    const htmlAtual = editor ? editor.getHTML() : conteudo;
-    setConteudo(htmlAtual);
-    aoSalvarAnotacao(anotacao.id, {
-      nome,
-      descricao,
-      conteudo: htmlAtual,
-      imagem: imagemCapa,
-    });
-    exibirSalvo();
-  };
+  const handleSalvarManual = () => salvar();
 
   const handleConfirmarExclusao = () => {
     setPopoverOpcoesAberto(false);
@@ -1204,8 +1215,9 @@ function Card_Info_Anotacao({
             type="button"
             className={`infoAnot_botaoSalvar containerVerde ${temAlteracoes ? "destaque" : ""}`}
             onClick={handleSalvarManual}
+            disabled={salvando}
           >
-            Salvar
+            {salvando ? "Salvando..." : "Salvar"}
           </button>
 
           <div className="infoAnot_opcoesWrapper" ref={opcoesWrapperRef}>

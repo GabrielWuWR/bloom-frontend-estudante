@@ -5,11 +5,11 @@
   right: 0;
   width: 4.5rem;
   height: 4.5rem;
-  
+
   /* O pulo do gato: Arredonda o topo-esquerdo e deixa o inferior-direito zerado */
-  border-radius: 35px 0 0 0; 
-  border-bottom-right-radius: 0; 
-  
+  border-radius: 35px 0 0 0;
+  border-bottom-right-radius: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;

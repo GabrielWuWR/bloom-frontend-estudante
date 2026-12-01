@@ -406,7 +406,7 @@
   font-size: 1rem;
   line-height: 1.25;
   color: var(--cinza);
-  -webkit-text-stroke: .8px var(--cinza);
+  -webkit-text-stroke: 0.8px var(--cinza);
   margin: 0;
 }
 

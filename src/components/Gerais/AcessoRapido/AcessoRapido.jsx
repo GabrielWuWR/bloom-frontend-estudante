@@ -13,10 +13,34 @@ function AcessoRapido() {
   const alternarMenu = () => setMenuAberto(!menuAberto);
 
   const AcessoRapidoOpcoes = [
-    { id: "pomodoro", nome: "Pomodoro", cor: "#CBE5BD", icone: iconePomodoro, vaiPara: "/estudar/pomodoro" },
-    { id: "musicas", nome: "Músicas", cor: "#FBE0BC", icone: iconeMusicas, vaiPara: "/estudar/musicas" },
-    { id: "diario", nome: "Diário", cor: "#C4DDF4", icone: iconeDiario, vaiPara: "/organizar/registroDiario" },
-    { id: "ideias", nome: "Ideias", cor: "#F1DFF1", icone: iconeIdeias, vaiPara: "/organizar/anotacoes" },
+    {
+      id: "pomodoro",
+      nome: "Pomodoro",
+      cor: "#CBE5BD",
+      icone: iconePomodoro,
+      vaiPara: "/estudar/pomodoro",
+    },
+    {
+      id: "musicas",
+      nome: "Músicas",
+      cor: "#FBE0BC",
+      icone: iconeMusicas,
+      vaiPara: "/estudar/musicas",
+    },
+    {
+      id: "diario",
+      nome: "Diário",
+      cor: "#C4DDF4",
+      icone: iconeDiario,
+      vaiPara: "/organizar/registroDiario",
+    },
+    {
+      id: "ideias",
+      nome: "Ideias",
+      cor: "#F1DFF1",
+      icone: iconeIdeias,
+      vaiPara: "/organizar/anotacoes",
+    },
   ];
 
   return (
@@ -37,16 +61,17 @@ function AcessoRapido() {
 
       {/* Renderiza as opções apenas se o menu estiver aberto */}
       <AnimatePresence>
-        {menuAberto && AcessoRapidoOpcoes.map((item, index) => (
-          <OpcaoAcessoRapido
-            key={item.id}
-            nome={item.nome}
-            icone={item.icone}
-            cor={item.cor}
-            vaiPara={item.vaiPara}
-            index={index}
-          />
-        ))}
+        {menuAberto &&
+          AcessoRapidoOpcoes.map((item, index) => (
+            <OpcaoAcessoRapido
+              key={item.id}
+              nome={item.nome}
+              icone={item.icone}
+              cor={item.cor}
+              vaiPara={item.vaiPara}
+              index={index}
+            />
+          ))}
       </AnimatePresence>
 
       <BotaoAcessoRapido aberto={menuAberto} aoClicar={alternarMenu} />

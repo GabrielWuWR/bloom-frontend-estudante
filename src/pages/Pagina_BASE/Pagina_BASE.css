@@ -1,33 +1,33 @@
 .paginaVerRegistros {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
 }
 
 .containerConteudoVerRegistros {
-    flex: 1;
-    padding-top: 2rem;
-    min-height: 0;
-    display: flex;
-    flex-direction: row;
-    gap: 2vw;
+  flex: 1;
+  padding-top: 2rem;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 2vw;
 }
 
 .esquerdaVerRegistros {
-    flex: 1;
-    height: 100%;
-    border-radius: 30px !important;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
+  flex: 1;
+  height: 100%;
+  border-radius: 30px !important;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .direitaVerRegistros {
-    width: 25rem;
-    height: 100%;
-    border-radius: 30px !important;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
+  width: 25rem;
+  height: 100%;
+  border-radius: 30px !important;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
 }

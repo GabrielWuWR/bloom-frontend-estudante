@@ -17,7 +17,7 @@ import iconeLapis from "../../../img/icones/iconeLapis.svg";
 import iconeEnviar from "../../../img/icones/iconeEnviar.svg";
 
 import {
-  obterLocaisDenunciaInstituicao,
+  obterCatalogosDenunciaInstituicao,
   obterDenunciasInstituicao,
   enviarDenunciaInstituicao,
 } from "../../../js/Rotas_INSTITUICAO/Rotas_INSTITUICAO.js";
@@ -147,9 +147,14 @@ function Denuncia() {
 
   const location = useLocation();
   const instituicaoId =
-    location.state?.instituicao?.id ?? location.state?.instituicaoId ?? 1;
+    location.state?.instituicao?.id ??
+    location.state?.instituicaoId ??
+    new URLSearchParams(location.search).get("instituicao");
 
   const [locaisDenuncia, setLocaisDenuncia] = useState([]);
+  const [erroLocais, setErroLocais] = useState("");
+  const [tiposCatalogo, setTiposCatalogo] = useState([]);
+  const [envolvidosCatalogo, setEnvolvidosCatalogo] = useState([]);
   const [carregandoLocais, setCarregandoLocais] = useState(true);
 
   const [denuncias, setDenuncias] = useState([]);
@@ -173,13 +178,36 @@ function Denuncia() {
       setCarregandoDenuncias(true);
 
       try {
-        const [listaLocais, listaDenuncias] = await Promise.all([
-          obterLocaisDenunciaInstituicao(instituicaoId),
+        const [catalogosResult, denunciasResult] = await Promise.allSettled([
+          obterCatalogosDenunciaInstituicao(instituicaoId),
           obterDenunciasInstituicao(instituicaoId),
         ]);
 
         if (ativo) {
-          setLocaisDenuncia(Array.isArray(listaLocais) ? listaLocais : []);
+          const listaLocais =
+            catalogosResult.status === "fulfilled" ? catalogosResult.value : {};
+          const listaDenuncias =
+            denunciasResult.status === "fulfilled" ? denunciasResult.value : [];
+          if (catalogosResult.status === "rejected")
+            setErroLocais(catalogosResult.reason.message);
+          else setErroLocais("");
+          setLocaisDenuncia(listaLocais.locais || []);
+          setTiposCatalogo(
+            (listaLocais.tipos_denuncia || []).map((x) => ({
+              id: x.id,
+              titulo: x.nome,
+              icone:
+                TIPOS_DENUNCIA.find((t) => t.id === x.codigo)?.icone ||
+                iconeOutro,
+            })),
+          );
+          setEnvolvidosCatalogo(
+            (listaLocais.envolvidos || []).map((x) => ({
+              id: x.id,
+              titulo: x.nome,
+              codigo: x.codigo,
+            })),
+          );
           setDenuncias(Array.isArray(listaDenuncias) ? listaDenuncias : []);
         }
       } catch {
@@ -209,10 +237,9 @@ function Denuncia() {
 
   const alternarEnvolvido = (id) => {
     setEnvolvidosSelecionados((prev) => {
-      if (id === "nao_sei") {
-        return prev.includes("nao_sei") ? [] : ["nao_sei"];
-      }
-      const semNaoSei = prev.filter((item) => item !== "nao_sei");
+      const naoSei = envolvidosCatalogo.find((x) => x.codigo === "nao_sei")?.id;
+      if (id === naoSei) return prev.includes(id) ? [] : [id];
+      const semNaoSei = prev.filter((item) => item !== naoSei);
       return semNaoSei.includes(id)
         ? semNaoSei.filter((item) => item !== id)
         : [...semNaoSei, id];
@@ -252,15 +279,19 @@ function Denuncia() {
       setRelatoDenuncia("");
       setProvasAnexadas([]);
       setQueroMeIdentificar(false);
+    } catch (e) {
     } finally {
       setEnviandoDenuncia(false);
     }
   };
 
   const abrirDenuncia = (denuncia) => {
-    navigate("/instituicao/acompanhar-denuncia", {
-      state: { denuncia, instituicaoId, usuario: location.state?.usuario },
-    });
+    navigate(
+      `/instituicao/acompanhar-denuncia?instituicao=${encodeURIComponent(instituicaoId)}&denuncia=${encodeURIComponent(denuncia.id)}`,
+      {
+        state: { denuncia, instituicaoId, usuario: location.state?.usuario },
+      },
+    );
   };
 
   useEffect(() => {
@@ -315,7 +346,7 @@ function Denuncia() {
             </header>
 
             <div className="gradeTiposDenuncia">
-              {TIPOS_DENUNCIA.map((tipo) => (
+              {tiposCatalogo.map((tipo) => (
                 <Input
                   key={tipo.id}
                   tipo="selecao"
@@ -367,6 +398,14 @@ function Denuncia() {
               <h2>Onde aconteceu</h2>
             </header>
 
+            {erroLocais ? (
+              <p role="alert">{erroLocais}</p>
+            ) : !carregandoLocais && !locaisDenuncia.length ? (
+              <p>
+                Nenhum local foi cadastrado pela instituição. Você pode informar
+                o local no relato.
+              </p>
+            ) : null}
             <div className="containerSelectLocalDenuncia">
               <Input
                 tipo="select"
@@ -390,7 +429,7 @@ function Denuncia() {
             </header>
 
             <div className="gradeEnvolvidosDenuncia">
-              {ENVOLVIDOS_DENUNCIA.map((item) => (
+              {envolvidosCatalogo.map((item) => (
                 <Input
                   key={item.id}
                   tipo="selecao"

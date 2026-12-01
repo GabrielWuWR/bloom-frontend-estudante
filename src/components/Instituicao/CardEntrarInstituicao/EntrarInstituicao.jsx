@@ -18,9 +18,7 @@ function InstituicaoEntrar() {
         className="instituicao-entrar-icone"
       />
 
-      <h2 className="instituicao-entrar-titulo">
-        Entrar em uma instituição
-      </h2>
+      <h2 className="instituicao-entrar-titulo">Entrar em uma instituição</h2>
 
       <p className="instituicao-entrar-descricao">
         Receba um código de convite da sua escola, curso ou comunidade.

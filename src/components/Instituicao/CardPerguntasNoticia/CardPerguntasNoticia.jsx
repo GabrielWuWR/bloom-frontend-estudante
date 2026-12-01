@@ -83,7 +83,11 @@ function CheckAnimadoAnonimo({ ativo }) {
   );
 }
 
-function CardPerguntasNoticia({ noticiaId, usuarioLogado = null, permitirPerguntas = true }) {
+function CardPerguntasNoticia({
+  noticiaId,
+  usuarioLogado = null,
+  permitirPerguntas = false,
+}) {
   const [perguntas, setPerguntas] = useState([]);
   const [carregando, setCarregando] = useState(true);
 
@@ -120,42 +124,50 @@ function CardPerguntasNoticia({ noticiaId, usuarioLogado = null, permitirPergunt
     }
 
     carregarPerguntas();
-    const timer=setInterval(async()=>{try{const lista=await obterPerguntasNoticia(noticiaId);if(ativo)setPerguntas(lista||[]);}catch{}},4000);
-    return () => {clearInterval(timer);
+    const timer = setInterval(async () => {
+      try {
+        const lista = await obterPerguntasNoticia(noticiaId);
+        if (ativo) setPerguntas(lista || []);
+      } catch {}
+    }, 4000);
+    return () => {
+      clearInterval(timer);
       ativo = false;
     };
   }, [noticiaId]);
 
   const handleEnviarPergunta = async (e) => {
-  e.preventDefault();
-  if(!permitirPerguntas)return;
-  const textoLimpo = textoPergunta.trim();
+    e.preventDefault();
+    if (!permitirPerguntas) return;
+    const textoLimpo = textoPergunta.trim();
 
-  if (!textoLimpo) {
-    setErroInput(true);
-    setTimeout(() => setErroInput(false), 600);
-    return;
-  }
-
-  if (enviando) return;
-  setEnviando(true);
-
-  try {
-    const criada = await enviarPerguntaNoticia(noticiaId, {
-      texto: textoLimpo,
-      anonima,
-      usuarioLogado,
-    });
-
-    if (criada) {
-      setPerguntas((prev) => [criada, ...prev]);
-      setTextoPergunta("");
-      setAnonima(false);
+    if (!textoLimpo) {
+      setErroInput(true);
+      setTimeout(() => setErroInput(false), 600);
+      return;
     }
-  } finally {
-    setEnviando(false);
-  }
-};
+
+    if (enviando) return;
+    setEnviando(true);
+
+    try {
+      const criada = await enviarPerguntaNoticia(noticiaId, {
+        texto: textoLimpo,
+        anonima,
+        usuarioLogado,
+      });
+
+      if (criada) {
+        setPerguntas((prev) => [criada, ...prev]);
+        setTextoPergunta("");
+        setAnonima(false);
+      }
+    } catch (e) {
+      window.alert(e.message);
+    } finally {
+      setEnviando(false);
+    }
+  };
 
   const iniciarEdicao = (pergunta) => {
     setConfirmandoExclusaoId(null);
@@ -242,79 +254,92 @@ function CardPerguntasNoticia({ noticiaId, usuarioLogado = null, permitirPergunt
         </p>
       </div>
 
-      <form
-        className="formularioPerguntaNoticia"
-        onSubmit={handleEnviarPergunta}
-      >
-        <div className="cabecalhoSecaoPerguntas">
-          <Icone
-            imagem={iconePerguntaBolhaSvg}
-            largura="2.65rem"
-            altura="2.65rem"
-          />
-          <h3>Mandar pergunta</h3>
+      {!permitirPerguntas && (
+        <div className="estadoVazioPerguntas liquid">
+          <p>Novas perguntas foram desativadas pela instituição.</p>
         </div>
-
-        <Input
-          tipo="caixa"
-          placeholder="Digite sua pergunta..."
-          valor={textoPergunta}
-          aoAlterar={(e) => {
-            setTextoPergunta(e.target.value);
-            if (erroInput) setErroInput(false);
-          }}
-          imagem={iconePerguntaBolhaSvg}
-          altura="11.5rem"
-          maximo={500}
-          erro={erroInput}
-          classeName="inputCaixaPergunta"
-        />
-
-        <div className="rodapeFormularioPergunta">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={anonima}
-            className={`cardToggleAnonimo liquid ${
-              anonima ? "cardToggleAnonimo--ativo" : ""
-            }`}
-            onClick={() => setAnonima((prev) => !prev)}
-          >
+      )}
+      {permitirPerguntas && (
+        <form
+          className="formularioPerguntaNoticia"
+          onSubmit={handleEnviarPergunta}
+        >
+          <div className="cabecalhoSecaoPerguntas">
             <Icone
               imagem={iconePerguntaBolhaSvg}
-              largura="2.55rem"
-              altura="2.55rem"
+              largura="2.65rem"
+              altura="2.65rem"
             />
-
-            <div className="textosToggleAnonimo">
-              <span className="tituloToggleAnonimo">
-                Perguntar de forma anônima
-              </span>
-              <span className="subtituloToggleAnonimo">
-                Sua identidade não será revelada
-              </span>
-            </div>
-
-            <CheckAnimadoAnonimo ativo={anonima} />
-          </button>
-
-          <div className="linhaBotaoEnviarPergunta">
-            <button
-              type="submit"
-              className="botaoEnviarPergunta containerVerde"
-              disabled={enviando || !permitirPerguntas}
-            >
-              <img
-                src={enviarIcone}
-                alt=""
-                className="iconeBotaoEnviarPergunta"
-                aria-hidden="true"
-              />
-              <span>{!permitirPerguntas ? "Perguntas desativadas" : enviando ? "Enviando..." : "Enviar"}</span>
-            </button>
+            <h3>Mandar pergunta</h3>
           </div>
-        </div>
-      </form>
+
+          <Input
+            tipo="caixa"
+            placeholder="Digite sua pergunta..."
+            valor={textoPergunta}
+            aoAlterar={(e) => {
+              setTextoPergunta(e.target.value);
+              if (erroInput) setErroInput(false);
+            }}
+            imagem={iconePerguntaBolhaSvg}
+            altura="11.5rem"
+            maximo={500}
+            erro={erroInput}
+            classeName="inputCaixaPergunta"
+          />
+
+          <div className="rodapeFormularioPergunta">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={anonima}
+              className={`cardToggleAnonimo liquid ${
+                anonima ? "cardToggleAnonimo--ativo" : ""
+              }`}
+              onClick={() => setAnonima((prev) => !prev)}
+            >
+              <Icone
+                imagem={iconePerguntaBolhaSvg}
+                largura="2.55rem"
+                altura="2.55rem"
+              />
+
+              <div className="textosToggleAnonimo">
+                <span className="tituloToggleAnonimo">
+                  Perguntar de forma anônima
+                </span>
+                <span className="subtituloToggleAnonimo">
+                  Sua identidade não será revelada
+                </span>
+              </div>
+
+              <CheckAnimadoAnonimo ativo={anonima} />
+            </button>
+
+            <div className="linhaBotaoEnviarPergunta">
+              <button
+                type="submit"
+                className="botaoEnviarPergunta containerVerde"
+                disabled={enviando || !permitirPerguntas}
+              >
+                <img
+                  src={enviarIcone}
+                  alt=""
+                  className="iconeBotaoEnviarPergunta"
+                  aria-hidden="true"
+                />
+                <span>
+                  {!permitirPerguntas
+                    ? "Perguntas desativadas"
+                    : enviando
+                      ? "Enviando..."
+                      : "Enviar"}
+                </span>
+              </button>
+            </div>
+          </div>
+        </form>
+      )}
 
       <div className="blocoListaPerguntas">
         <div className="cabecalhoSecaoPerguntas">
@@ -501,7 +526,11 @@ function CardPerguntasNoticia({ noticiaId, usuarioLogado = null, permitirPergunt
                                   <button
                                     type="button"
                                     className="botaoAcaoPergunta liquid"
-                                    onClick={() => iniciarEdicao(pergunta)}
+                                    onClick={() =>
+                                      window.alert(
+                                        "A API não permite editar perguntas já enviadas.",
+                                      )
+                                    }
                                     title="Editar pergunta"
                                     aria-label="Editar pergunta"
                                   >
@@ -521,7 +550,9 @@ function CardPerguntasNoticia({ noticiaId, usuarioLogado = null, permitirPergunt
                                     type="button"
                                     className="botaoAcaoPergunta botaoAcaoPergunta--apagar liquid"
                                     onClick={() =>
-                                      setConfirmandoExclusaoId(pergunta.id)
+                                      window.alert(
+                                        "A API não permite apagar perguntas já enviadas.",
+                                      )
                                     }
                                     title="Apagar pergunta"
                                     aria-label="Apagar pergunta"
@@ -635,6 +666,22 @@ function CardPerguntasNoticia({ noticiaId, usuarioLogado = null, permitirPergunt
                           </motion.p>
                         )}
                       </AnimatePresence>
+                      {(pergunta.respostas || []).map((r) => (
+                        <div key={r.id} className="bannerInfoPerguntas liquid">
+                          <p>
+                            <strong>{r.autor?.nome || "Instituição"}:</strong>{" "}
+                            {r.texto}
+                          </p>
+                        </div>
+                      ))}
+                      {!pergunta.respostas?.length &&
+                        pergunta.resposta_instituicao && (
+                          <p>
+                            {typeof pergunta.resposta_instituicao === "string"
+                              ? pergunta.resposta_instituicao
+                              : pergunta.resposta_instituicao.conteudo}
+                          </p>
+                        )}
                     </div>
                   </motion.article>
                 );

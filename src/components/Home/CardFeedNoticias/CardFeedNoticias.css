@@ -74,7 +74,8 @@
   width: 2.4rem;
 }
 
-.carregandoNoticias, .semNoticias {
+.carregandoNoticias,
+.semNoticias {
   display: flex;
   flex-direction: column;
   align-items: center;

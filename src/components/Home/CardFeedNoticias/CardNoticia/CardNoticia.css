@@ -26,7 +26,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 0.2rem;
-  min-width: 0; 
+  min-width: 0;
 }
 
 .cimaNoticia {
@@ -53,23 +53,23 @@
   align-items: center;
   justify-content: center;
   border-radius: 100px;
-  flex-shrink: 0; 
-  max-width: none; 
+  flex-shrink: 0;
+  max-width: none;
 }
 
 .nomeInstituicao p {
   font-size: 0.75rem;
   color: var(--branco);
   -webkit-text-stroke: 0.5px var(--branco);
-  white-space: nowrap; 
+  white-space: nowrap;
 }
 
 .dataNoticia {
   font-size: 0.8rem;
   color: var(--cinza);
   -webkit-text-stroke: 0.1px var(--cinza);
-  flex-shrink: 0; 
-  white-space: nowrap; 
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .noticiaNome {
@@ -89,5 +89,5 @@
   flex-shrink: 0;
   transform: rotate(-180deg);
   opacity: 0.6;
-  margin-left: auto; 
+  margin-left: auto;
 }

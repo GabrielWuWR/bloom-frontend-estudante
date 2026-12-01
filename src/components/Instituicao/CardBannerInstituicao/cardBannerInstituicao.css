@@ -1,161 +1,171 @@
 .banner-instituicao {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3vh;
-    width: 100%;
-    min-height: 22vh;
-    padding: 2.2vh 3.2vh;
-    border-radius: 3vh !important;
-    overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3vh;
+  width: 100%;
+  min-height: 22vh;
+  padding: 2.2vh 3.2vh;
+  border-radius: 3vh !important;
+  overflow: hidden;
 }
 
 .banner-fundo {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 65%;
-    z-index: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0.38;
-    pointer-events: none;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 40%, black 100%);
-    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 40%, black 100%);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 65%;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.38;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 40%,
+    black 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 40%,
+    black 100%
+  );
 }
 
 .banner-conteudo {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 2.8vh;
-    min-width: 0;
-    flex: 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 2.8vh;
+  min-width: 0;
+  flex: 1;
 }
 
 .banner-anel-foto {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 14.5vh;
-    height: 14.5vh;
-    border-radius: 50% !important;
-    padding: 1.1vh;
-    flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 14.5vh;
+  height: 14.5vh;
+  border-radius: 50% !important;
+  padding: 1.1vh;
+  flex-shrink: 0;
 }
 
 .banner-foto-interna {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--branco);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--branco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .banner-foto-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .banner-foto-iniciais {
-    font-size: 1.8rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 1.1px var(--textoEscuro);
+  font-size: 1.8rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1.1px var(--textoEscuro);
 }
 
 .banner-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1vh;
-    min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1vh;
+  min-width: 0;
 }
 
 .banner-nome-linha {
-    display: flex;
-    align-items: center;
-    gap: 1vh;
+  display: flex;
+  align-items: center;
+  gap: 1vh;
 }
 
 .banner-nome {
-    font-size: 1.85rem;
-    -webkit-text-stroke: 1.15px var(--textoEscuro);
-    line-height: 1.1;
-    color: var(--textoEscuro);
-    margin: 0;
+  font-size: 1.85rem;
+  -webkit-text-stroke: 1.15px var(--textoEscuro);
+  line-height: 1.1;
+  color: var(--textoEscuro);
+  margin: 0;
 }
 
 .banner-verificada {
-    display: inline-flex;
-    align-items: center;
+  display: inline-flex;
+  align-items: center;
 }
 
 .banner-tipo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8vh;
-    padding: 0.4vh 1.6vh 0.4vh 0.7vh;
-    border-radius: 5vh !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8vh;
+  padding: 0.4vh 1.6vh 0.4vh 0.7vh;
+  border-radius: 5vh !important;
 }
 
 .banner-tipo span {
-    font-size: 0.98rem;
-    -webkit-text-stroke: 0.65px var(--verde);
-    color: var(--verde);
+  font-size: 0.98rem;
+  -webkit-text-stroke: 0.65px var(--verde);
+  color: var(--verde);
 }
 
 .banner-contatos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.2vh;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2vh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .banner-chip {
-    display: flex;
-    align-items: center;
-    gap: 0.8vh;
-    padding: 0.45vh 1.8vh 0.45vh 0.7vh;
-    border-radius: 5vh !important;
+  display: flex;
+  align-items: center;
+  gap: 0.8vh;
+  padding: 0.45vh 1.8vh 0.45vh 0.7vh;
+  border-radius: 5vh !important;
 }
 
 .banner-chip span {
-    font-size: 0.98rem;
-    -webkit-text-stroke: 0.65px var(--textoEscuro);
-    color: var(--textoEscuro);
+  font-size: 0.98rem;
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+  color: var(--textoEscuro);
 }
 
 .banner-acoes-capsula {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2vh;
-    padding: 1.2vh 0.8vh;
-    border-radius: 5vh !important;
-    flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2vh;
+  padding: 1.2vh 0.8vh;
+  border-radius: 5vh !important;
+  flex-shrink: 0;
 }
 
 .banner-acao {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border-radius: 50%;
-    cursor: pointer;
-    padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
 }
 
 /* =========================================
@@ -163,48 +173,52 @@
 ========================================= */
 
 .banner-skeleton {
-    pointer-events: none;
+  pointer-events: none;
 }
 
 .banner-skeleton-onda {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    background: linear-gradient(
-        100deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.42) 50%,
-        transparent 80%
-    );
-    transform: translateX(-120%);
-    animation: deslizarBrilhoBanner 2.6s infinite ease-in-out;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: deslizarBrilhoBanner 2.6s infinite ease-in-out;
 }
 
 @keyframes deslizarBrilhoBanner {
-    0% { transform: translateX(-120%); }
-    100% { transform: translateX(120%); }
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
 }
 
 .banner-skeleton-bloco {
-    background: rgba(255, 255, 255, 0.42) !important;
-    border-radius: 5vh;
+  background: rgba(255, 255, 255, 0.42) !important;
+  border-radius: 5vh;
 }
 
 .banner-skeleton-info {
-    width: 100%;
+  width: 100%;
 }
 
 .banner-skeleton-titulo {
-    width: 32%;
-    height: 1.85rem;
+  width: 32%;
+  height: 1.85rem;
 }
 
 .banner-skeleton-tipo {
-    width: 18%;
-    height: 3.6vh;
+  width: 18%;
+  height: 3.6vh;
 }
 
 .banner-skeleton-chip {
-    width: 20vh;
-    height: 3.6vh;
+  width: 20vh;
+  height: 3.6vh;
 }

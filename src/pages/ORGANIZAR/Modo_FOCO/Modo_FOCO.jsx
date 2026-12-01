@@ -8,7 +8,9 @@ import Icone from "../../../components/Gerais/Icone/Icone";
 import {
   obterEstadoAtualPomodoro,
   obterTarefasPomodoro,
-  atualizarEstadoAtualPomodoro, obterConfiguracaoPomodoro, salvarTarefasPomodoro,
+  atualizarEstadoAtualPomodoro,
+  obterConfiguracaoPomodoro,
+  salvarTarefasPomodoro,
 } from "../../../js/Rotas_ORGANIZAR/Rotas_POMODORO.js";
 import { escutarDadosOffline } from "../../../js/_cache/storage.js";
 import { obterMusicasBiblioteca } from "../../../js/Rotas_ORGANIZAR/Rotas_MUSICAS.js";
@@ -242,47 +244,76 @@ function Modo_FOCO() {
   const isFoco = modoId === "pomodoro";
 
   const concluirTarefaAnimada = async () => {
-    if (!tarefaAtual.id || tarefaAtual.concluida || todasTarefasConcluidas) return;
+    if (!tarefaAtual.id || tarefaAtual.concluida || todasTarefasConcluidas)
+      return;
     try {
       const lista = await obterTarefasPomodoro();
-      const atualizadas = lista.map(t => String(t.id) === String(tarefaAtual.id) ? { ...t, concluida: true, cicloAtual: t.ciclosTotais } : t);
+      const atualizadas = lista.map((t) =>
+        String(t.id) === String(tarefaAtual.id)
+          ? { ...t, concluida: true, cicloAtual: t.ciclosTotais }
+          : t,
+      );
       await salvarTarefasPomodoro(atualizadas);
-      const pendentes = atualizadas.filter(t => !t.concluida);
+      const pendentes = atualizadas.filter((t) => !t.concluida);
       setTarefas(pendentes);
       setIndiceTarefaAtual(0);
       setTodasTarefasConcluidas(pendentes.length === 0);
       setTransicaoAtiva(true);
       const duracaoInicial = configuracaoTimers.estudo * 60;
-      await atualizarEstadoAtualPomodoro({modoAtual:'pomodoro',tempoTotal:duracaoInicial,tempoRestante:duracaoInicial,rodando:false,tarefaAtualId:pendentes[0]?.id ?? null});
-      setModoId('pomodoro');
+      await atualizarEstadoAtualPomodoro({
+        modoAtual: "pomodoro",
+        tempoTotal: duracaoInicial,
+        tempoRestante: duracaoInicial,
+        rodando: false,
+        tarefaAtualId: pendentes[0]?.id ?? null,
+      });
+      setModoId("pomodoro");
       setTempoTotalMs(duracaoInicial * 1000);
       setTempoRestanteMs(duracaoInicial * 1000);
       setEstaRodando(false);
       setTimeout(() => setTransicaoAtiva(false), 1200);
-    } catch (erro) { console.error('Não foi possível concluir a tarefa:', erro); }
+    } catch (erro) {
+      console.error("Não foi possível concluir a tarefa:", erro);
+    }
   };
 
   // Modo Foco usa o mesmo relógio persistente do Pomodoro e do painel geral.
   // O cálculo por Date.now() evita zerar ao navegar ou deixar a aba em segundo plano.
   useEffect(() => {
-    let ativo=true;
-    const sincronizar = () => obterEstadoAtualPomodoro().then(estado => {
-      if(!ativo)return;
-      setModoId(estado.modoAtual);
-      setTempoTotalMs(estado.tempoTotal * 1000);
-      setTempoRestanteMs(estado.tempoRestante * 1000);
-      setEstaRodando(Boolean(estado.rodando));
-    }).catch(console.error);
+    let ativo = true;
+    const sincronizar = () =>
+      obterEstadoAtualPomodoro()
+        .then((estado) => {
+          if (!ativo) return;
+          setModoId(estado.modoAtual);
+          setTempoTotalMs(estado.tempoTotal * 1000);
+          setTempoRestanteMs(estado.tempoRestante * 1000);
+          setEstaRodando(Boolean(estado.rodando));
+        })
+        .catch(console.error);
     sincronizar();
-    const id=setInterval(sincronizar,500);
-    const desinscrever=escutarDadosOffline(recurso => {
-      if(recurso==='pomodoroTarefas'||recurso==='*') obterTarefasPomodoro().then(lista => { if(ativo) { const pendentes=lista.filter(t=>!t.concluida); setTarefas(pendentes); setIndiceTarefaAtual(0); setTodasTarefasConcluidas(pendentes.length===0); } });
+    const id = setInterval(sincronizar, 500);
+    const desinscrever = escutarDadosOffline((recurso) => {
+      if (recurso === "pomodoroTarefas" || recurso === "*")
+        obterTarefasPomodoro().then((lista) => {
+          if (ativo) {
+            const pendentes = lista.filter((t) => !t.concluida);
+            setTarefas(pendentes);
+            setIndiceTarefaAtual(0);
+            setTodasTarefasConcluidas(pendentes.length === 0);
+          }
+        });
     });
-    return () => {ativo=false;clearInterval(id);desinscrever();};
+    return () => {
+      ativo = false;
+      clearInterval(id);
+      desinscrever();
+    };
   }, []);
 
-  const fracaoDecorrida = (tempoTotalMs - tempoRestanteMs) / Math.max(1,tempoTotalMs);
-  const fracaoRestante = tempoRestanteMs / Math.max(1,tempoTotalMs);
+  const fracaoDecorrida =
+    (tempoTotalMs - tempoRestanteMs) / Math.max(1, tempoTotalMs);
+  const fracaoRestante = tempoRestanteMs / Math.max(1, tempoTotalMs);
 
   const progressoReal = isFoco
     ? Math.min(100, Math.max(0, fracaoDecorrida * 100))
@@ -1157,9 +1188,9 @@ function Modo_FOCO() {
               type="button"
               className="btnPausarSessao liquid"
               onClick={() => {
-                const proximo=!estaRodando;
+                const proximo = !estaRodando;
                 setEstaRodando(proximo);
-                atualizarEstadoAtualPomodoro({rodando:proximo});
+                atualizarEstadoAtualPomodoro({ rodando: proximo });
               }}
             >
               <div className="iconePausaContainer">

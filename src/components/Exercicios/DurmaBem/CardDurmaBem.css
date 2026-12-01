@@ -560,7 +560,9 @@
   cursor: pointer;
   overflow: hidden;
   flex-shrink: 0;
-  transition: opacity 0.45s ease, filter 0.45s ease;
+  transition:
+    opacity 0.45s ease,
+    filter 0.45s ease;
 }
 
 .botaoProximoDurmaBem--bloqueado {

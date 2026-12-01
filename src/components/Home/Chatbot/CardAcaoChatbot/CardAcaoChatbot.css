@@ -1,41 +1,41 @@
 .cardAcaoChatbot {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    padding: 1.5rem;
-    border-radius: 24px !important;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.5rem;
+  border-radius: 24px !important;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
 .textosCardAcao {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .textosCardAcao h3 {
-    font-size: 1.3rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: .5px;
-    margin: 0;
+  font-size: 1.3rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.5px;
+  margin: 0;
 }
 
 .textosCardAcao p {
-    font-size: 1.05rem;
-    color: var(--cinza);
-    -webkit-text-stroke: 1px var(--cinza);
-    margin: 0;
+  font-size: 1.05rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 1px var(--cinza);
+  margin: 0;
 }
 
 .setaCardAcao {
-    opacity: 0.8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .setaCardAcao img {
-    width: 2rem;
+  width: 2rem;
 }

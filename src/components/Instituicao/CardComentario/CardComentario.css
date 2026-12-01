@@ -266,7 +266,9 @@
   cursor: pointer;
   font-variant-numeric: tabular-nums;
   box-sizing: border-box;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .botaoCurtirComentario:active {
@@ -332,4 +334,24 @@
   .textoComentarioNoticia {
     font-size: 1.18rem;
   }
+}
+
+/* Citação: mantém a identidade visual do card original. */
+.conteudoCitacaoResposta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.nomeCitacaoResposta {
+  font-size: 0.98rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.45px var(--textoEscuro);
+  overflow-wrap: anywhere;
+}
+.caixaCitacaoResposta { max-width: min(30rem, 100%); }
+.caixaCitacaoResposta:disabled { cursor: default; }
+.itemComentarioNoticia--destacado {
+  outline: 2px solid var(--verde);
+  outline-offset: -2px;
 }

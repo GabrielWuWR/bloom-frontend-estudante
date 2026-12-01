@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useIsPresent } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { obterUsuarioLogado } from "../../../../js/Rotas_LOGIN/rotas_LOGIN.js";
@@ -42,21 +42,23 @@ const ALTURA_RELATO_RECOLHIDO = 42;
 
 function AcompanharDenuncia() {
   const location = useLocation();
+  const presente = useIsPresent();
+  const naTela = presente && location.pathname === "/instituicao/acompanhar-denuncia";
   const instituicaoId =
-    location.state?.instituicaoId ?? location.state?.instituicao?.id ?? 1;
+    location.state?.instituicaoId ?? location.state?.instituicao?.id ?? new URLSearchParams(location.search).get("instituicao");
   const denunciaId =
-    location.state?.denuncia?.id ?? location.state?.denunciaId ?? 1;
+    location.state?.denuncia?.id ?? location.state?.denunciaId ?? new URLSearchParams(location.search).get("denuncia");
 
   // Nunca ler perfis antigos e globais de outro usuário nesta tela sensível.
   const usuarioBruto = obterUsuarioLogado() || {};
   const usuario = {
-    apelido: usuarioBruto.apelido || usuarioBruto.nome,
+    apelido: usuarioBruto.nome || usuarioBruto.apelido || usuarioBruto.nome_usuario,
     foto:
       usuarioBruto.foto ||
       usuarioBruto.imagem ||
       usuarioBruto.avatar ||
       usuarioBruto.fotoPerfil ||
-      usuarioBruto.foto_perfil,
+      usuarioBruto.foto_perfil || usuarioBruto.foto_de_perfil || usuarioBruto.foto_aluno,
   };
 
   const [denuncia, setDenuncia] = useState(null);
@@ -71,6 +73,10 @@ function AcompanharDenuncia() {
   const [alturaRelatoCompleto, setAlturaRelatoCompleto] = useState(0);
   const [precisaRecolherRelato, setPrecisaRecolherRelato] = useState(false);
   const [processandoAcao, setProcessandoAcao] = useState(false);
+  const [erroIdentificacao,setErroIdentificacao]=useState("");
+  const [erroChat, setErroChat] = useState("");
+  const telaAtiva = useRef(naTela);
+  telaAtiva.current = naTela;
 
   const mensagensRef = useRef([]);
   const ultimoIdMensagemRef = useRef(0);
@@ -83,14 +89,21 @@ function AcompanharDenuncia() {
   }, [mensagens]);
 
   useEffect(() => {
+    if (!naTela) return;
+    if (!Number.isSafeInteger(Number(denunciaId)) || Number(denunciaId) <= 0) {
+      setErroChat("Denúncia não localizada. Volte à lista e selecione uma denúncia.");
+      setCarregando(false);
+      return;
+    }
     let ativo = true;
 
     async function carregarDenuncia() {
       setCarregando(true);
+      setErroChat("");
       setRelatoExpandido(false);
       try {
         const dados = await obterDetalhesDenuncia(instituicaoId, denunciaId);
-        if (!ativo) return;
+        if (!ativo || !telaAtiva.current) return;
 
         const listaMensagens = Array.isArray(dados?.mensagens)
           ? dados.mensagens
@@ -105,8 +118,8 @@ function AcompanharDenuncia() {
         setQtdNaoLidasSessao(naoLidasEquipe.length);
 
         await marcarMensagensDenunciaComoLidas(instituicaoId, denunciaId);
-      } finally {
-        if (ativo) setCarregando(false);
+      } catch(e) { if(ativo && telaAtiva.current) setErroChat(e.message); } finally {
+        if (ativo && telaAtiva.current) setCarregando(false);
       }
     }
 
@@ -114,16 +127,17 @@ function AcompanharDenuncia() {
     return () => {
       ativo = false;
     };
-  }, [instituicaoId, denunciaId]);
+  }, [instituicaoId, denunciaId, naTela]);
 
   useEffect(() => {
-    if (carregando || !denuncia) return;
+    if (!naTela || carregando || !denuncia || String(denuncia.id) !== String(denunciaId)) return;
 
     const cancelarEscuta = escutarNovasMensagensDenuncia(
       instituicaoId,
       denunciaId,
       () => ultimoIdMensagemRef.current,
       async (novas) => {
+        if (!telaAtiva.current) return;
         const idsExistentes = new Set(mensagensRef.current.map((m) => m.id));
         const filtradas = novas.filter((m) => !idsExistentes.has(m.id));
         if (filtradas.length === 0) return;
@@ -140,9 +154,9 @@ function AcompanharDenuncia() {
     );
 
     return cancelarEscuta;
-  }, [carregando, denuncia?.id, instituicaoId, denunciaId]);
+  }, [carregando, denuncia?.id, instituicaoId, denunciaId, naTela]);
 
-  useEffect(()=>{if(carregando||!denuncia?.id)return;let ativo=true;const timer=setInterval(async()=>{try{const atual=await obterDetalhesDenuncia(instituicaoId,denunciaId);if(ativo&&atual){setDenuncia(atual);setMensagens(atual.mensagens||[]);await marcarMensagensDenunciaComoLidas(instituicaoId,denunciaId);}}catch{}},4000);return()=>{ativo=false;clearInterval(timer);};},[carregando,denuncia?.id,instituicaoId,denunciaId]);
+  useEffect(()=>{if(!naTela||carregando||!denuncia?.id||String(denuncia.id)!==String(denunciaId))return;let ativo=true;const timer=setInterval(async()=>{try{const atual=await obterDetalhesDenuncia(instituicaoId,denunciaId);if(ativo&&telaAtiva.current&&atual){setDenuncia(atual);setMensagens(atual.mensagens||[]);await marcarMensagensDenunciaComoLidas(instituicaoId,denunciaId);}}catch{}},4000);return()=>{ativo=false;clearInterval(timer);};},[carregando,denuncia?.id,instituicaoId,denunciaId,naTela]);
 
   useEffect(() => {
     const medirRelato = () => {
@@ -192,13 +206,15 @@ function AcompanharDenuncia() {
             : prev,
         );
       }
-    } finally {
+    } catch(e) { if(telaAtiva.current) setErroChat(e.message); } finally {
       setEnviandoMensagem(false);
     }
   };
 
   const handleIdentificar = async () => {
     if (!denuncia?.anonimo || processandoAcao || encerrada) return;
+    if(!window.confirm("Identificar-se disponibiliza sua identidade à equipe institucional e não pode ser desfeito. Deseja continuar?"))return;
+    setErroIdentificacao("");
     setProcessandoAcao(true);
     try {
       const resposta = await identificarNaDenuncia(
@@ -207,26 +223,8 @@ function AcompanharDenuncia() {
         usuario,
       );
 
-      setDenuncia((prev) =>
-        prev
-          ? {
-              ...prev,
-              anonimo: false,
-              ultimaAtualizacao:
-                resposta?.ultimaAtualizacao || prev.ultimaAtualizacao,
-            }
-          : prev,
-      );
-
-      if (resposta?.mensagemSistema) {
-        setMensagens((prev) => {
-          const jaExiste = prev.some(
-            (m) => m.id === resposta.mensagemSistema.id,
-          );
-          return jaExiste ? prev : [...prev, resposta.mensagemSistema];
-        });
-      }
-    } finally {
+      if(resposta){setDenuncia(prev=>({...prev,...resposta}));if(Array.isArray(resposta.mensagens))setMensagens(resposta.mensagens);}
+    } catch(e) { setErroIdentificacao(e.message); } finally {
       setProcessandoAcao(false);
     }
   };
@@ -239,7 +237,7 @@ function AcompanharDenuncia() {
       if (atualizada) {
         setDenuncia({ ...atualizada });
       }
-    } finally {
+    } catch(e) { if(telaAtiva.current) setErroChat(e.message); } finally {
       setProcessandoAcao(false);
     }
   };
@@ -258,6 +256,7 @@ function AcompanharDenuncia() {
 
       <div className="containerConteudoAcompanhar">
         <ChatDenuncia
+          erroChat={erroChat}
           denuncia={denuncia}
           mensagens={mensagens}
           carregando={carregando}
@@ -486,6 +485,7 @@ function AcompanharDenuncia() {
                   </div>
                 </header>
 
+                {erroIdentificacao&&<p className="descricaoSegurancaMini liquid" role="alert">{erroIdentificacao}</p>}
                 <p className="descricaoSegurancaMini">
                   {denuncia?.anonimo
                     ? "Sua identidade permanece protegida e não foi compartilhada."

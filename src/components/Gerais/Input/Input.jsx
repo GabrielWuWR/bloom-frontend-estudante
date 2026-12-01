@@ -800,7 +800,15 @@ function Input({
           audio: true,
         });
         streamRef.current = stream;
-        mediaRecorderRef.current = new MediaRecorder(stream);
+        const formato = [
+          "audio/mp4",
+          "audio/ogg;codecs=opus",
+          "audio/webm;codecs=opus",
+          "audio/webm",
+        ].find((t) => MediaRecorder.isTypeSupported(t));
+        mediaRecorderRef.current = formato
+          ? new MediaRecorder(stream, { mimeType: formato })
+          : new MediaRecorder(stream);
         chunksRef.current = [];
         historicoPicosRef.current = [];
         duracaoFinalRef.current = 0;
@@ -819,7 +827,12 @@ function Input({
         };
 
         mediaRecorderRef.current.onstop = () => {
-          const audioBlob = new Blob(chunksRef.current, { type: "audio/webm" });
+          const audioBlob = new Blob(chunksRef.current, {
+            type:
+              mediaRecorderRef.current?.mimeType ||
+              chunksRef.current[0]?.type ||
+              "audio/webm",
+          });
           limparPlayerAtual();
           const url = URL.createObjectURL(audioBlob);
           urlObjetoRef.current = url;
@@ -2787,9 +2800,29 @@ function Input({
     const lidarUploadArquivoProprio = (e) => {
       const arquivo = e.target.files?.[0];
       if (arquivo) {
-        const url = URL.createObjectURL(arquivo);
-        if (aoAlterar) aoAlterar({ target: { value: url } });
-        setMostrarModalIcones(false);
+        if (
+          ![
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif",
+            "image/svg+xml",
+          ].includes(arquivo.type) ||
+          arquivo.size > 15 * 1024 * 1024
+        ) {
+          window.alert(
+            "Use uma imagem JPG, PNG, WebP, GIF ou SVG de até 15 MB.",
+          );
+          return;
+        }
+        const leitor = new FileReader();
+        leitor.onload = () => {
+          if (aoAlterar)
+            aoAlterar({ target: { value: String(leitor.result) } });
+          setMostrarModalIcones(false);
+        };
+        leitor.onerror = () => window.alert("Não foi possível ler o ícone.");
+        leitor.readAsDataURL(arquivo);
       }
     };
 
@@ -3003,10 +3036,10 @@ function Input({
     );
   } else if (tipo === "codigo") {
     const lidarAlteracaoCodigo = (e) => {
-      let val = e.target.value.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
-      if (val.length > 4) {
-        val = val.slice(0, 4) + "-" + val.slice(4, 8);
-      }
+      let val = e.target.value
+        .toUpperCase()
+        .replace(/[^A-HJ-NP-Z2-9]/g, "")
+        .slice(0, 6);
 
       const eventoFalso = { target: { value: val } };
       if (aoAlterar) aoAlterar(eventoFalso);
@@ -3029,13 +3062,13 @@ function Input({
         <input
           type="text"
           className="inputCodigoFormatado"
-          placeholder={placeholder || "XXXX-XXXX"}
+          placeholder={placeholder || "XXXXXX"}
           value={valor}
           onChange={lidarAlteracaoCodigo}
           onBlur={aoPerderFoco}
           onKeyDown={aoPressionarTecla}
           spellCheck={false}
-          maxLength={9}
+          maxLength={6}
         />
       </motion.div>
     );
@@ -3803,7 +3836,7 @@ function Input({
           ref={inputMultiArquivoRef}
           type="file"
           multiple
-          accept="image/*,video/*,audio/*,.pdf,.doc,.docx"
+          accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,audio/*,.pdf"
           style={{ display: "none" }}
           onChange={(e) => {
             adicionarArquivos(e.target.files);

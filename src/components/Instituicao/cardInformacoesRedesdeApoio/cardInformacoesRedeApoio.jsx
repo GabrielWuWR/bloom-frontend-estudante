@@ -32,7 +32,7 @@ const IMAGEM_FALLBACK =
       <rect width="800" height="450" fill="url(#g)"/>
       <circle cx="400" cy="210" r="56" fill="#ffffff" fill-opacity="0.35"/>
       <path d="M400 178c-17.6 0-32 14.4-32 32 0 22 32 54 32 54s32-32 32-54c0-17.6-14.4-32-32-32zm0 44c-6.6 0-12-5.4-12-12s5.4-12 12-12 12 5.4 12 12-5.4 12-12 12z" fill="#333e29" fill-opacity="0.65"/>
-    </svg>`
+    </svg>`,
   );
 
 function soNumeros(texto = "") {
@@ -77,7 +77,7 @@ function CardInformacoesRedeApoio({
   const [distanciaRealKm, setDistanciaRealKm] = useState(null);
   const [coordenadasDestino, setCoordenadasDestino] = useState(null);
   const [bannerState, setBannerState] = useState({
-    atual: organizacao?.imagem || IMAGEM_FALLBACK,
+    atual: organizacao?.banner || organizacao?.imagem || IMAGEM_FALLBACK,
     anterior: null,
     chave: organizacao?.id ?? "inicial",
   });
@@ -92,7 +92,8 @@ function CardInformacoesRedeApoio({
 
     if (!organizacao) return;
 
-    const novaImagem = organizacao.imagem || IMAGEM_FALLBACK;
+    const novaImagem =
+      organizacao.banner || organizacao.imagem || IMAGEM_FALLBACK;
     setBannerState((prev) => {
       if (prev.chave === organizacao.id && prev.atual === novaImagem) {
         return prev;
@@ -343,6 +344,7 @@ function CardInformacoesRedeApoio({
           <img
             src={bannerState.anterior}
             alt=""
+            referrerPolicy="no-referrer"
             aria-hidden="true"
             className="info-rede-banner info-rede-banner--anterior"
           />
@@ -350,7 +352,12 @@ function CardInformacoesRedeApoio({
         <img
           key={bannerState.chave}
           src={bannerState.atual}
-          alt={`Fachada de ${nome}`}
+          alt={
+            organizacao.foto_commons
+              ? `Foto associada a ${nome}`
+              : `Imagem de ${nome}`
+          }
+          referrerPolicy="no-referrer"
           className="info-rede-banner info-rede-banner--atual"
           onError={(e) => {
             e.currentTarget.onerror = null;
@@ -360,8 +367,50 @@ function CardInformacoesRedeApoio({
         <div className="info-rede-banner-sombra" aria-hidden="true" />
       </div>
 
+      {organizacao.foto_commons && (
+        <small style={{ overflowWrap: "anywhere" }}>
+          Foto:{" "}
+          <a
+            href={organizacao.foto_commons.pagina}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {organizacao.foto_commons.autor}
+          </a>{" "}
+          ·{" "}
+          <a
+            href={organizacao.foto_commons.licenca_url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {organizacao.foto_commons.licenca}
+          </a>{" "}
+          · Wikimedia Commons (imagem redimensionada)
+        </small>
+      )}
       <div className="info-rede-corpo">
         <div className="info-rede-esquerda">
+          {organizacao.fonte_dados === "openstreetmap" && (
+            <small>
+              Dados:{" "}
+              <a
+                href="https://www.geoapify.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Geoapify
+              </a>{" "}
+              ·{" "}
+              <a
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noreferrer"
+              >
+                © OpenStreetMap contributors
+              </a>
+              . Confirme os dados antes de procurar atendimento.
+            </small>
+          )}
           <div className="info-rede-titulo-linha">
             <div className="texto-troca-mascara">
               <h2
@@ -419,12 +468,17 @@ function CardInformacoesRedeApoio({
                     className="info-rede-avaliacoes texto-troca"
                     style={{ "--atraso": "125ms" }}
                   >
-                    ({avaliacoes}) Avaliações
+                    ({avaliacoes}) Avaliações do Bloom
                   </span>
                 )}
               </span>
             )}
 
+            {nota == null && (
+              <span className="info-rede-meta-texto">
+                Ainda sem avaliações no Bloom
+              </span>
+            )}
             {distanciaExibida != null && (
               <span className="info-rede-meta">
                 <Icone
@@ -443,6 +497,9 @@ function CardInformacoesRedeApoio({
             )}
           </div>
 
+          {organizacao.descricao && (
+            <p style={{ overflowWrap: "anywhere" }}>{organizacao.descricao}</p>
+          )}
           <ul className="info-rede-campos">
             {campos.map((campo, indice) => (
               <li key={campo.chave} className="info-card liquid">

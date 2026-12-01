@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
+import "../ESTUDAR/ANOTACOES/Anotacoes.css";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Cabecalho from "../../components/Gerais/Cabecalho/Cabecalho";
@@ -34,11 +36,19 @@ function Instituicao() {
   const navigate = useNavigate();
   const [minhasInstituicoes, setMinhasInstituicoes] = useState([]);
   const [carregando, setCarregando] = useState(true);
+  const [sairAlvo, setSairAlvo] = useState(null);
+  const [saindo, setSaindo] = useState(false);
+  const [erroSaida, setErroSaida] = useState("");
 
   const carregarInstituicoes = useCallback(async () => {
-    const dados = await obterMinhasInstituicoes();
-    setMinhasInstituicoes(Array.isArray(dados) ? dados : []);
-    setCarregando(false);
+    try {
+      const dados = await obterMinhasInstituicoes();
+      setMinhasInstituicoes(Array.isArray(dados) ? dados : []);
+    } catch (e) {
+      window.alert(e.message);
+    } finally {
+      setCarregando(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -65,15 +75,97 @@ function Instituicao() {
     console.log("Abrindo notificações de:", instituicao.nome);
   };
 
-  const handleRemover = async (instituicao) => {
-    setMinhasInstituicoes((prev) =>
-      prev.filter((item) => item.id !== instituicao.id),
-    );
-    await sairDaInstituicao(instituicao.id);
+  const handleRemover = (instituicao) => {
+    setErroSaida("");
+    setSairAlvo(instituicao);
   };
+  const confirmarSaida = async () => {
+    if (!sairAlvo || saindo) return;
+    setSaindo(true);
+    try {
+      await sairDaInstituicao(sairAlvo.id);
+      setSairAlvo(null);
+      await carregarInstituicoes();
+    } catch (e) {
+      setErroSaida(e.message);
+    } finally {
+      setSaindo(false);
+    }
+  };
+  const fechar = () => {
+    if (!saindo) setSairAlvo(null);
+  };
+  useEffect(() => {
+    if (!sairAlvo) return;
+    const f = (e) => {
+      if (e.key === "Escape" && !saindo) setSairAlvo(null);
+    };
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, [sairAlvo, saindo]);
 
   return (
     <div className="paginaInstituicao">
+      {createPortal(
+        <AnimatePresence>
+          {sairAlvo && (
+            <motion.div
+              className="backdropModalAnotacoes"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={fechar}
+            >
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="tituloSairInstituicao"
+                className="modalExcluirAnotacoes liquid"
+                initial={{ scale: 0.94, opacity: 0, y: 12 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.94, opacity: 0 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="iconeModalExcluirAnotacoes" aria-hidden="true">
+                  !
+                </div>
+                <h2
+                  className="tituloModalExcluirAnotacoes"
+                  id="tituloSairInstituicao"
+                >
+                  Sair da instituição?
+                </h2>
+                <p className="descricaoModalExcluirAnotacoes">
+                  Você realmente deseja sair de {sairAlvo.nome}? Seu vínculo
+                  será encerrado e você perderá acesso aos recursos
+                  institucionais vinculados.
+                </p>
+                {erroSaida && <p role="alert">{erroSaida}</p>}
+                <div className="acoesModalExcluirAnotacoes">
+                  <button
+                    autoFocus
+                    type="button"
+                    className="botaoCancelarModalAnotacoes liquid"
+                    onClick={fechar}
+                    disabled={saindo}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    className="botaoConfirmarModalAnotacoes"
+                    onClick={confirmarSaida}
+                    disabled={saindo}
+                  >
+                    {saindo ? "Saindo..." : "Sair"}
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body,
+      )}
       <div className="containerSecao">
         <Cabecalho
           voltar={false}

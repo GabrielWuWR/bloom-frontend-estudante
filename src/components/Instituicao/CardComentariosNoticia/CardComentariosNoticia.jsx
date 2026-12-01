@@ -13,6 +13,7 @@ import enviarIcone from "../../../img/icones/enviarIcone.svg";
 
 import {
   obterComentariosNoticia,
+  obterPerguntasNoticia,
   publicarComentarioNoticia,
   alternarCurtidaComentario,
 } from "../../../js/Rotas_INSTITUICAO/Rotas_INSTITUICAO.js";
@@ -50,29 +51,48 @@ function verificarSeEhMeuComentario(comentario, usuarioLogado) {
   if (!usuarioLogado) return false;
 
   const autor = comentario.autor || {};
-  if (usuarioLogado.id != null && autor.id != null) {
-    return String(usuarioLogado.id) === String(autor.id);
-  }
-
-  const nomeUsuario =
-    usuarioLogado.nome ||
-    usuarioLogado.apelido ||
-    usuarioLogado.nomeUsuario ||
-    usuarioLogado.username;
-
-  if (nomeUsuario && autor.nome) {
-    return nomeUsuario.trim().toLowerCase() === autor.nome.trim().toLowerCase();
+  if (usuarioLogado.id_aluno != null && autor.id != null) {
+    return String(usuarioLogado.id_aluno) === String(autor.id);
   }
 
   return false;
 }
 
-function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permitirComentarios = true, permitirPerguntas = true }) {
+// A API retorna o ID do comentário pai; a citação é derivada da lista atual.
+function montarCitacao(comentario, porId, usuarioLogado) {
+  const referencia = comentario.id_comentario_pai ?? comentario.emRespostaA;
+  const id = typeof referencia === "object" ? referencia?.id : referencia;
+  if (id == null || id === "" || String(id) === String(comentario.id)) return null;
+
+  const original = porId.get(String(id));
+  if (!original) {
+    return { id, autorNome: "", autorFoto: "", texto: "Comentário original indisponível.", disponivel: false };
+  }
+
+  const ehMeu = verificarSeEhMeuComentario(original, usuarioLogado);
+  return {
+    id: original.id,
+    autorNome: original.autor?.nome || original.autorNome || "Usuário",
+    autorFoto: original.autor?.foto || (ehMeu ? usuarioLogado?.foto || "" : ""),
+    texto: original.texto ?? original.conteudo ?? "",
+    disponivel: true,
+  };
+}
+
+function CardComentariosNoticia({
+  noticiaId,
+  usuarioLogado: usuarioProp,
+  permitirComentarios = true,
+  permitirPerguntas = false,
+}) {
   const [abaAtiva, setAbaAtiva] = useState("comentarios");
   const [ordenacao, setOrdenacao] = useState("recentes");
   const [menuOrdemAberto, setMenuOrdemAberto] = useState(false);
 
   const [comentarios, setComentarios] = useState([]);
+  const [temPerguntas, setTemPerguntas] = useState(false);
+  const [erroLeitura, setErroLeitura] = useState("");
+  const [erroEnvio, setErroEnvio] = useState("");
   const [carregando, setCarregando] = useState(true);
 
   const [textoNovo, setTextoNovo] = useState("");
@@ -88,18 +108,8 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
 
   const location = useLocation();
 
-  const usuarioSalvo = useMemo(() => {
-    try {
-      const salvo = localStorage.getItem("usuarioBloom");
-      return salvo ? JSON.parse(salvo) : null;
-    } catch {
-      return null;
-    }
-  }, []);
-
   const usuarioLogado = useMemo(() => {
-    const usuarioBruto =
-      obterUsuarioLogado() || usuarioProp || location.state?.usuario || usuarioSalvo || null;
+    const usuarioBruto = obterUsuarioLogado() || usuarioProp || null;
     if (!usuarioBruto) return null;
 
     return {
@@ -111,12 +121,9 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
         usuarioBruto.username ||
         "Usuário",
       foto:
-        usuarioBruto.foto ||
-        usuarioBruto.imagem ||
-        usuarioBruto.avatar ||
-        "",
+        usuarioBruto.foto || usuarioBruto.imagem || usuarioBruto.avatar || usuarioBruto.foto_de_perfil || "",
     };
-  }, [usuarioProp, location.state?.usuario, usuarioSalvo]);
+  }, [usuarioProp, location.state?.usuario]);
 
   useEffect(() => {
     return () => {
@@ -143,25 +150,63 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
       try {
         const lista = await obterComentariosNoticia(noticiaId);
         if (ativo) {
+          setErroLeitura("");
           setComentarios(Array.isArray(lista) ? lista : []);
         }
-      } catch {
-        if (ativo) setComentarios([]);
+      } catch (e) {
+        if (ativo) setErroLeitura(e.message);
       } finally {
         if (ativo) setCarregando(false);
       }
     }
 
     carregarComentarios();
-    const timer=setInterval(async()=>{try{const lista=await obterComentariosNoticia(noticiaId);if(ativo)setComentarios(lista||[]);}catch{}},4000);
-    return () => {clearInterval(timer);
+    const carregarPerguntas = () =>
+      obterPerguntasNoticia(noticiaId)
+        .then((p) => {
+          if (ativo) setTemPerguntas(p.length > 0);
+        })
+        .catch(() => {});
+    carregarPerguntas();
+    const timer = setInterval(async () => {
+      try {
+        const lista = await obterComentariosNoticia(noticiaId);
+        if (ativo) {
+          setComentarios(lista || []);
+          setErroLeitura("");
+        }
+      } catch (e) {
+        if (ativo) setErroLeitura(e.message);
+      }
+      if (!permitirPerguntas) carregarPerguntas();
+    }, 12000);
+    return () => {
+      clearInterval(timer);
       ativo = false;
     };
-  }, [noticiaId]);
+  }, [noticiaId, permitirPerguntas]);
 
-  useEffect(()=>{if(abaAtiva==='comentarios'&&!permitirComentarios&&permitirPerguntas)setAbaAtiva('perguntas');if(abaAtiva==='perguntas'&&!permitirPerguntas&&permitirComentarios)setAbaAtiva('comentarios');},[abaAtiva,permitirComentarios,permitirPerguntas]);
+  const abasVisiveis = ABAS.filter((a) =>
+    a.id === "comentarios"
+      ? permitirComentarios || comentarios.length > 0
+      : permitirPerguntas || temPerguntas,
+  );
+  useEffect(() => {
+    if (!abasVisiveis.some((a) => a.id === abaAtiva) && abasVisiveis.length)
+      setAbaAtiva(abasVisiveis[0].id);
+  }, [
+    abaAtiva,
+    permitirComentarios,
+    permitirPerguntas,
+    comentarios.length,
+    temPerguntas,
+  ]);
   const comentariosOrdenados = useMemo(() => {
-    return [...comentarios].sort((a, b) => {
+    const porId = new Map(comentarios.map((item) => [String(item.id), item]));
+    return comentarios.map((item) => ({
+      ...item,
+      emRespostaA: montarCitacao(item, porId, usuarioLogado),
+    })).sort((a, b) => {
       if (ordenacao === "curtidos") {
         return (b.curtidas || 0) - (a.curtidas || 0);
       }
@@ -169,9 +214,12 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
       const dataB = new Date(b.dataISO || 0).getTime();
       return ordenacao === "antigos" ? dataA - dataB : dataB - dataA;
     });
-  }, [comentarios, ordenacao]);
+  }, [comentarios, ordenacao, usuarioLogado]);
 
-  const abaIndex = ABAS.findIndex((a) => a.id === abaAtiva);
+  const abaIndex = Math.max(
+    0,
+    abasVisiveis.findIndex((a) => a.id === abaAtiva),
+  );
   const opcaoOrdemAtual =
     OPCOES_ORDEM.find((op) => op.id === ordenacao) || OPCOES_ORDEM[0];
 
@@ -205,7 +253,7 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
     if (!elemento) return;
 
     elemento.scrollIntoView({ behavior: "smooth", block: "center" });
-    setDestacadoId(comentarioId);
+    setDestacadoId(String(comentarioId));
 
     if (timerDestaqueRef.current) clearTimeout(timerDestaqueRef.current);
     timerDestaqueRef.current = setTimeout(() => {
@@ -223,7 +271,8 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
       return;
     }
 
-    if (enviando) return;
+    if (enviando || !permitirComentarios) return;
+    setErroEnvio("");
     setEnviando(true);
 
     let textoFinal = textoLimpo;
@@ -242,42 +291,41 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
         usuarioLogado,
       );
       if (criado) {
-        setComentarios((prev) => [criado, ...prev]);
+        setComentarios((prev) => [
+          criado,
+          ...prev.filter((x) => String(x.id) !== String(criado.id)),
+        ]);
         setTextoNovo("");
         setRespondendoA(null);
       }
+    } catch (e) {
+      setErroEnvio(e.message);
     } finally {
       setEnviando(false);
     }
   };
 
   const handleCurtir = async (comentarioId) => {
-    setComentarios((prev) =>
-      prev.map((item) =>
-        item.id === comentarioId
-          ? {
-              ...item,
-              curtidoPeloUsuario: !item.curtidoPeloUsuario,
-              curtidas:
-                (item.curtidas || 0) + (item.curtidoPeloUsuario ? -1 : 1),
-            }
-          : item,
-      ),
-    );
-
-    const resposta = await alternarCurtidaComentario(noticiaId, comentarioId);
-    if (resposta) {
-      setComentarios((prev) =>
-        prev.map((item) =>
-          item.id === comentarioId
-            ? {
-                ...item,
-                curtidas: resposta.curtidas,
-                curtidoPeloUsuario: resposta.curtidoPeloUsuario,
-              }
-            : item,
-        ),
-      );
+    try {
+      const resposta = await alternarCurtidaComentario(noticiaId, comentarioId);
+      if (resposta) {
+        setComentarios((prev) =>
+          prev.map((item) =>
+            item.id === comentarioId
+              ? {
+                  ...item,
+                  curtidas: resposta.curtidas,
+                  curtidoPeloUsuario: resposta.curtidoPeloUsuario,
+                }
+              : item,
+          ),
+        );
+      }
+    } catch (e) {
+      window.alert(e.message);
+      try {
+        setComentarios(await obterComentariosNoticia(noticiaId));
+      } catch {}
     }
   };
 
@@ -286,6 +334,7 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
     totalComentarios === 1 ? "Comentário" : "Comentários"
   }`;
 
+  if (!abasVisiveis.length) return null;
   return (
     <section className="cardComentariosNoticia liquid">
       <div className="topoAbasComentarios">
@@ -297,14 +346,14 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
           <motion.div
             className="indicadorAbaComentarios containerVerde"
             animate={{
-              left: `calc(${abaIndex * 50}% + 0.32rem)`,
-              width: "calc(50% - 0.64rem)",
+              left: `calc(${(abaIndex * 100) / abasVisiveis.length}% + 0.32rem)`,
+              width: `calc(${100 / abasVisiveis.length}% - 0.64rem)`,
             }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             aria-hidden="true"
           />
 
-          {ABAS.map((aba) => {
+          {abasVisiveis.map((aba) => {
             const ativa = abaAtiva === aba.id;
             return (
               <button
@@ -312,7 +361,7 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
                 type="button"
                 role="tab"
                 aria-selected={ativa}
-                disabled={aba.id === "comentarios" ? !permitirComentarios : !permitirPerguntas}
+                style={{ flex: 1 }}
                 className={`botaoAbaComentarios ${ativa ? "ativa" : ""}`}
                 onClick={() => {
                   setAbaAtiva(aba.id);
@@ -358,100 +407,111 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
             transition={{ duration: 0.24, ease: CURVA_SUAVE }}
             className="conteudoAbaComentarios"
           >
-            {permitirComentarios ? <form
-              ref={formularioRef}
-              className="formularioComentarioNoticia"
-              onSubmit={handlePublicar}
-            >
-              <AnimatePresence initial={false}>
-                {respondendoA && (
-                  <motion.div
-                    key="banner-resposta"
-                    initial={{ opacity: 0, y: -8, height: 0 }}
-                    animate={{ opacity: 1, y: 0, height: "auto" }}
-                    exit={{ opacity: 0, y: -8, height: 0 }}
-                    transition={{ duration: 0.24, ease: CURVA_SUAVE }}
-                    className="wrapperBannerRespondendo"
-                  >
-                    <div className="bannerRespondendoFormulario liquid">
-                      <div className="avatarBannerRespondendo">
-                        {respondendoA.autorFoto ? (
-                          <img
-                            src={respondendoA.autorFoto}
-                            alt={respondendoA.autorNome}
-                          />
-                        ) : (
-                          <span className="iniciaisBannerRespondendo containerVerde">
-                            {obterIniciais(respondendoA.autorNome)}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="textosBannerRespondendo">
-                        <span className="rotuloBannerRespondendo">
-                          Em resposta a{" "}
-                          <strong>{respondendoA.autorNome}</strong>
-                        </span>
-                        <p className="trechoBannerRespondendo">
-                          {respondendoA.texto}
-                        </p>
-                      </div>
-
-                      <button
-                        type="button"
-                        className="botaoCancelarRespondendo"
-                        onClick={() => setRespondendoA(null)}
-                        title="Cancelar resposta"
-                        aria-label="Cancelar resposta"
-                      >
-                        ✕
-                      </button>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <Input
-                tipo="caixa"
-                placeholder={
-                  respondendoA
-                    ? `Escreva sua resposta para ${respondendoA.autorNome}...`
-                    : "O que você achou da postagem?"
-                }
-                valor={textoNovo}
-                aoAlterar={(e) => {
-                  setTextoNovo(e.target.value);
-                  if (erroInput) setErroInput(false);
-                }}
-                imagem={bolhaMensagemIcone}
-                altura="11.5rem"
-                maximo={500}
-                erro={erroInput}
-                classeName="inputCaixaComentario"
-              />
-
-              <div className="linhaBotaoComentar">
-                <button
-                  type="submit"
-                  className="botaoEnviarComentario containerVerde"
-                  disabled={enviando}
-                >
-                  <img
-                    src={enviarIcone}
-                    alt=""
-                    className="iconeBotaoEnviarComentario"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {enviando
-                      ? "Enviando..."
-                      : respondendoA
-                        ? "Responder"
-                        : "Comentar"}
-                  </span>
-                </button>
+            {erroEnvio && (
+              <div className="estadoVazioComentarios liquid" role="alert">
+                <p>{erroEnvio}</p>
               </div>
-            </form> : <p>Comentários desativados pela instituição.</p>}
+            )}
+            {permitirComentarios ? (
+              <form
+                ref={formularioRef}
+                className="formularioComentarioNoticia"
+                onSubmit={handlePublicar}
+              >
+                <AnimatePresence initial={false}>
+                  {respondendoA && (
+                    <motion.div
+                      key="banner-resposta"
+                      initial={{ opacity: 0, y: -8, height: 0 }}
+                      animate={{ opacity: 1, y: 0, height: "auto" }}
+                      exit={{ opacity: 0, y: -8, height: 0 }}
+                      transition={{ duration: 0.24, ease: CURVA_SUAVE }}
+                      className="wrapperBannerRespondendo"
+                    >
+                      <div className="bannerRespondendoFormulario liquid">
+                        <div className="avatarBannerRespondendo">
+                          {respondendoA.autorFoto ? (
+                            <img
+                              src={respondendoA.autorFoto}
+                              alt={respondendoA.autorNome}
+                            />
+                          ) : (
+                            <span className="iniciaisBannerRespondendo containerVerde">
+                              {obterIniciais(respondendoA.autorNome)}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="textosBannerRespondendo">
+                          <span className="rotuloBannerRespondendo">
+                            Em resposta a{" "}
+                            <strong>{respondendoA.autorNome}</strong>
+                          </span>
+                          <p className="trechoBannerRespondendo">
+                            {respondendoA.texto}
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          className="botaoCancelarRespondendo"
+                          onClick={() => setRespondendoA(null)}
+                          title="Cancelar resposta"
+                          aria-label="Cancelar resposta"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <Input
+                  tipo="caixa"
+                  placeholder={
+                    respondendoA
+                      ? `Escreva sua resposta para ${respondendoA.autorNome}...`
+                      : "O que você achou da postagem?"
+                  }
+                  valor={textoNovo}
+                  aoAlterar={(e) => {
+                    setTextoNovo(e.target.value);
+                    if (erroInput) setErroInput(false);
+                  }}
+                  imagem={bolhaMensagemIcone}
+                  altura="11.5rem"
+                  maximo={500}
+                  erro={erroInput}
+                  classeName="inputCaixaComentario"
+                />
+
+                <div className="linhaBotaoComentar">
+                  <button
+                    type="submit"
+                    className="botaoEnviarComentario containerVerde"
+                    disabled={enviando}
+                  >
+                    <img
+                      src={enviarIcone}
+                      alt=""
+                      className="iconeBotaoEnviarComentario"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {enviando
+                        ? "Enviando..."
+                        : respondendoA
+                          ? "Responder"
+                          : "Comentar"}
+                    </span>
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <div className="estadoVazioComentarios liquid">
+                <p>Comentários desativados pela instituição.</p>
+              </div>
+            )}
 
             <div className="cabecalhoListaComentarios">
               <div className="grupoTituloComentarios">
@@ -603,8 +663,12 @@ function CardComentariosNoticia({ noticiaId, usuarioLogado: usuarioProp, permiti
                             usuarioLogado,
                           )}
                           fotoUsuarioLogado={usuarioLogado?.foto || ""}
-                          destacado={destacadoId === item.id}
-                          onResponder={handleIniciarResposta}
+                          destacado={destacadoId === String(item.id)}
+                          onResponder={
+                            permitirComentarios
+                              ? handleIniciarResposta
+                              : undefined
+                          }
                           onCurtir={handleCurtir}
                           onIrParaComentario={handleIrParaComentario}
                         />

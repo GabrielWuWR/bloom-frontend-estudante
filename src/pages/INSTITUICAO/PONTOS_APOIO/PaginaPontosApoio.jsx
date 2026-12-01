@@ -6,12 +6,17 @@ import "./PaginaPontosApoio.css";
 import CardEncontreRedesdeApoio from "../../../components/Instituicao/CardEncontreRedesdeApoio/cardEncontreRedesdeApoio.jsx";
 import CardInformacoesRedeApoio from "../../../components/Instituicao/cardInformacoesRedesdeApoio/cardInformacoesRedeApoio.jsx";
 
-import { obterRedesApoioInstituicao } from "../../../js/Rotas_INSTITUICAO/Rotas_INSTITUICAO.js";
+import {
+  obterRedesApoioInstituicao,
+  obterMinhaAvaliacaoRede,
+  avaliarRede,
+  obterRedeApoio,
+} from "../../../js/Rotas_INSTITUICAO/Rotas_INSTITUICAO.js";
 
-const LOCALIZACAO_PADRAO = { lat: -23.5284, lng: -46.9022 };
+const LOCALIZACAO_PADRAO = null;
 
 function calcularDistanciaKm(origem, destino) {
-  if (!origem || !destino?.lat || !destino?.lng) return null;
+  if (!origem || destino?.lat == null || destino?.lng == null) return null;
   const R = 6371;
   const dLat = ((destino.lat - origem.lat) * Math.PI) / 180;
   const dLng = ((destino.lng - origem.lng) * Math.PI) / 180;
@@ -29,12 +34,22 @@ function Pagina_Pontos_de_Apoio() {
   const { id } = useParams();
   const location = useLocation();
 
-  const instituicaoId = id ?? location.state?.instituicao?.id ?? 1;
+  const instituicaoId =
+    id ??
+    location.state?.instituicao?.id ??
+    new URLSearchParams(location.search).get("instituicao");
 
   const [organizacoes, setOrganizacoes] = useState([]);
   const [organizacaoSelecionada, setOrganizacaoSelecionada] = useState(null);
-  const [localizacaoUsuario, setLocalizacaoUsuario] = useState(LOCALIZACAO_PADRAO);
+  const [localizacaoUsuario, setLocalizacaoUsuario] =
+    useState(LOCALIZACAO_PADRAO);
   const [carregando, setCarregando] = useState(true);
+  const [erroLista, setErroLista] = useState("");
+  const [nota, setNota] = useState("");
+  const [comentario, setComentario] = useState("");
+  const [erro, setErro] = useState("");
+  const [salvando, setSalvando] = useState(false);
+  const [carregandoNota, setCarregandoNota] = useState(false);
 
   useEffect(() => {
     if (!navigator.geolocation) return;
@@ -43,13 +58,13 @@ function Pagina_Pontos_de_Apoio() {
       (pos) => {
         setLocalizacaoUsuario({
           lat: pos.coords.latitude,
-          lng: pos.coords.longitude
+          lng: pos.coords.longitude,
         });
       },
       () => {
         setLocalizacaoUsuario(LOCALIZACAO_PADRAO);
       },
-      { enableHighAccuracy: true, timeout: 6000 }
+      { enableHighAccuracy: true, timeout: 6000 },
     );
   }, []);
 
@@ -58,6 +73,7 @@ function Pagina_Pontos_de_Apoio() {
 
     async function carregarRedes() {
       setCarregando(true);
+      setErroLista("");
       try {
         const lista = await obterRedesApoioInstituicao(instituicaoId);
         if (ativo) {
@@ -65,8 +81,11 @@ function Pagina_Pontos_de_Apoio() {
           setOrganizacoes(itens);
           setOrganizacaoSelecionada(itens[0] || null);
         }
-      } catch {
+      } catch (e) {
         if (ativo) {
+          setErroLista(
+            e.message || "Não foi possível carregar as redes de apoio.",
+          );
           setOrganizacoes([]);
           setOrganizacaoSelecionada(null);
         }
@@ -88,21 +107,70 @@ function Pagina_Pontos_de_Apoio() {
       org.latitude != null && org.longitude != null
         ? calcularDistanciaKm(localizacaoUsuario, {
             lat: org.latitude,
-            lng: org.longitude
+            lng: org.longitude,
           })
         : org.distanciaKm;
 
     return {
       ...org,
-      distanciaKm: distanciaCalculada ?? org.distanciaKm
+      distanciaKm: distanciaCalculada ?? org.distanciaKm,
     };
   });
 
   const selecionadaAtualizada =
-    organizacoesComDistancia.find((org) => org.id === organizacaoSelecionada?.id) ||
+    organizacoesComDistancia.find(
+      (org) => org.id === organizacaoSelecionada?.id,
+    ) ||
     organizacoesComDistancia[0] ||
     null;
 
+  const idRede = selecionadaAtualizada?.id;
+  useEffect(() => {
+    let ativo = true;
+    setNota("");
+    setComentario("");
+    setErro("");
+    if (!idRede) return;
+    setCarregandoNota(true);
+    obterMinhaAvaliacaoRede(idRede)
+      .then((d) => {
+        if (ativo) {
+          setNota(d?.nota ?? "");
+          setComentario(d?.comentario ?? "");
+        }
+      })
+      .catch((e) => {
+        if (ativo && e.status !== 404) setErro(e.message);
+      })
+      .finally(() => {
+        if (ativo) setCarregandoNota(false);
+      });
+    return () => {
+      ativo = false;
+    };
+  }, [idRede]);
+  const salvarNota = async (e) => {
+    e.preventDefault();
+    if (salvando || !idRede || !Number(nota)) return;
+    setSalvando(true);
+    setErro("");
+    try {
+      await avaliarRede(idRede, nota, comentario);
+      try {
+        const atualizado = await obterRedeApoio(idRede);
+        setOrganizacoes((prev) =>
+          prev.map((x) => (x.id === idRede ? atualizado : x)),
+        );
+        setErro("Avaliação salva.");
+      } catch {
+        setErro("Avaliação salva. Atualize a lista para consultar a média.");
+      }
+    } catch (e) {
+      setErro(e.message);
+    } finally {
+      setSalvando(false);
+    }
+  };
   return (
     <div className="paginaPontosDeApoio">
       <div className="containerSecao">

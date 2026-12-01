@@ -75,12 +75,12 @@ const SKELETON_HISTORICO = [1, 2, 3];
 const CURVA_SUAVE = [0.22, 1, 0.36, 1];
 
 const AULA_PADRAO = {
-  nome: "Sistemas operacionais",
-  sigla: "SOP",
-  curso: "Desenvolvimento de sistemas",
-  inicio: "13:00",
-  fim: "13:45",
-  sala: "B09",
+  nome: "Aula",
+  sigla: "",
+  curso: "",
+  inicio: "",
+  fim: "",
+  sala: "",
 };
 
 const PARADAS_COR_ESTRESSE = [
@@ -217,32 +217,6 @@ function obterIniciais(nome = "") {
   return (palavras[0][0] + palavras[1][0]).toUpperCase();
 }
 
-const arquivoParaDataUrl = (arquivo) =>
-  new Promise((resolve, reject) => {
-    if (arquivo == null || arquivo === "sim") {
-      resolve(null);
-      return;
-    }
-    if (typeof arquivo === "string") {
-      resolve(arquivo || null);
-      return;
-    }
-    if (!(arquivo instanceof Blob)) {
-      reject(new Error("Formato de mídia inválido."));
-      return;
-    }
-    if (arquivo.size > 2 * 1024 * 1024) {
-      reject(
-        new Error("A mídia deve ter até 2 MB para salvar neste navegador."),
-      );
-      return;
-    }
-    const leitor = new FileReader();
-    leitor.onload = () => resolve(leitor.result);
-    leitor.onerror = () => reject(new Error("Não foi possível ler a mídia."));
-    leitor.readAsDataURL(arquivo);
-  });
-
 function Avaliar_Aula() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -257,11 +231,9 @@ function Avaliar_Aula() {
     aulaRecebida?.instituicaoId ??
     params.get("instituicao") ??
     sessionStorage.getItem("instituicaoAtualId") ??
-    1;
+    null;
 
-  const instituicaoId = Number.isFinite(Number(idCandidato))
-    ? Number(idCandidato)
-    : 1;
+  const instituicaoId = Number(idCandidato) > 0 ? Number(idCandidato) : null;
 
   const aulaAtual = {
     id: aulaRecebida?.id ?? null,
@@ -319,7 +291,8 @@ function Avaliar_Aula() {
 
   useEffect(() => {
     return () => {
-      if (timerNotificacaoRef.current) clearTimeout(timerNotificacaoRef.current);
+      if (timerNotificacaoRef.current)
+        clearTimeout(timerNotificacaoRef.current);
     };
   }, []);
 
@@ -336,7 +309,8 @@ function Avaliar_Aula() {
   useEffect(() => {
     let ativo = true;
 
-    sessionStorage.setItem("instituicaoAtualId", String(instituicaoId));
+    if (instituicaoId)
+      sessionStorage.setItem("instituicaoAtualId", String(instituicaoId));
     setHistorico([]);
     setRegistroEmEdicao(null);
     setCarregandoHistorico(true);
@@ -466,6 +440,28 @@ function Avaliar_Aula() {
     }
 
     const editando = registroEmEdicao != null;
+    if (
+      !editando &&
+      (!Number.isSafeInteger(Number(aulaAtual.id)) ||
+        Number(aulaAtual.id) <= 0 ||
+        aulaRecebida?.avaliavel === false ||
+        aulaRecebida?.status === "futura")
+    ) {
+      exibirNotificacao(
+        "erro",
+        "Selecione uma aula",
+        "Abra uma ocorrência real em Minhas aulas.",
+      );
+      return;
+    }
+    if (!editando && !impactosSelecionados.length) {
+      exibirNotificacao(
+        "erro",
+        "Selecione um impacto",
+        "A API exige pelo menos um impacto do dia.",
+      );
+      return;
+    }
     setSalvando(true);
 
     try {
@@ -476,8 +472,8 @@ function Avaliar_Aula() {
         curso: aulaAtual.curso,
         humor: humorSelecionado,
         conteudo: textoAvaliacao.trim(),
-        foto: await arquivoParaDataUrl(imagemAvaliacao),
-        audio: await arquivoParaDataUrl(audioAvaliacao),
+        foto: imagemAvaliacao,
+        audio: audioAvaliacao,
         estresse: Math.round(nivelEstresse),
         influencias: influenciasSelecionadas,
         impactos: impactosSelecionados,
@@ -1309,7 +1305,11 @@ function Avaliar_Aula() {
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.25 }}
                   >
-                    <Icone imagem={iconePapel} largura="3.5rem" altura="3.5rem" />
+                    <Icone
+                      imagem={iconePapel}
+                      largura="3.5rem"
+                      altura="3.5rem"
+                    />
                     <div className="textosSemHistoricoAvaliacao">
                       <h3 className="tituloSemHistoricoAvaliacao">
                         Nenhum registro ainda

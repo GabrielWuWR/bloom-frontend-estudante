@@ -719,7 +719,9 @@
   transition: transform 0.95s linear;
 }
 .svgProgressoAnelFoco .trilhaCipoFoco {
-  transition: stroke-dashoffset 0.95s linear, stroke 1s ease;
+  transition:
+    stroke-dashoffset 0.95s linear,
+    stroke 1s ease;
 }
 .svgProgressoAnelFoco .decoracaoAnelFoco {
   pointer-events: none;

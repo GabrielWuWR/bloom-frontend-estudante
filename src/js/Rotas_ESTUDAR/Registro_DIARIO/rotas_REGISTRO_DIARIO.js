@@ -1,99 +1,94 @@
-import { ler, gravar, alterar, novoIdNumerico } from '../../_cache/storage.js';
+import { aluno, post, patch, del, urlOriginal } from "../../integracao/api.js";
+import {
+  humores,
+  humorVisual,
+  corpoComMidia,
+} from "../../integracao/mapeamento.js";
 
-export const historicoExemplo = [
-  {
-    id: 1,
-    data: "2026-07-06",
-    conteudo:
-      "Vi meu amigo Manoel hoje, amo esse cara! Já fazia muito tempo que não nos falávamos. O que mais me surpreendeu foi o fato dele ter me dito que perdeu sua caneta azul. Todo dia ele sempre ia pra escola com sua caneta azul e uma amarela, ele ficou no portão na saída gritando para todos ouvirem: “Quem encontrou minha caneta azul devolva ela”. Mas enfim, hoje o relato foi mais curto, amanhã provavelmente vou escrever mais, boa noite.",
-    foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTf6Jx_UiCXxmZuxVbS_e-ODTtju-Mr4TDsGAlN7JII5g&s",
-    audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3",
-    humor: "bem"
-  },
-  {
-    id: 2,
-    data: "2026-07-05",
-    conteudo:
-      "Hoje o dia foi bem mais tranquilo. Fiquei em casa o dia todo estudando React, entendendo melhor sobre hooks customizados e otimização de performance com useMemo e useCallback. Aproveitei também para estruturar e dar uma boa avançada na parte visual do meu diário virtual. À tarde fiz uma pausa para tomar um café e assistir a alguns vídeos de arquitetura de software. Estou gostando bastante de ver o projeto tomar forma e funcionar exatamente como eu imaginava na minha cabeça.",
-    audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3",
-    humor: "normal"
-  },
-  {
-    id: 3,
-    data: "2026-07-04",
-    conteudo:
-      "Fui ao parque municipal no final da tarde e tirei várias fotos legais da paisagem e do pôr do sol. O céu estava com um tom alaranjado incrível.",
-    foto: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80",
-    humor: "naoMuitoBem"
-  },
-  {
-    id: 4,
-    data: "2026-07-03",
-    conteudo:
-      "Dia extremamente longo e produtivo no trabalho. Tivemos uma reunião de alinhamento estratégico pela manhã que durou quase três horas. Parecia que não ia acabar nunca, mas conseguimos definir metas muito claras para o próximo trimestre. Depois do almoço, fui direto resolver algumas pendências no banco e aproveitei para passar na livraria do shopping. Queria comprar aquele livro de ficção científica que todo mundo está comentando, mas infelizmente estava em falta na prateleira. Voltei para casa cansado, mas com a sensação de dever cumprido.",
-    foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtaRbScu12x3qSZgbEBYuE9Dvz2SSfMXPBgKEpgc4_xiXs9NCL-bzuAnHj&s=10",
-    audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3",
-    humor: "sobrecarregado"
-  },
-  {
-    id: 5,
-    data: "2026-07-02",
-    conteudo:
-      "Domingo costuma ser um dia mais calmo, mas hoje decidi me desafiar na cozinha. Tentei fazer aquela receita complexa de massa fresca do zero que vi na internet semana passada. O resultado final ficou até surpreendentemente bom, com direito a molho rústico de tomate fresco e manjericão, embora eu tenha sujado absolutamente todas as panelas da pia e quase incendiado o pano de prato por distração. Depois passei o resto da noite deitado no sofá maratonando aquela série policial.",
-    humor: "bem"
-  }
-];
+const impactos = {
+  sobrecarga: 1,
+  sono: 2,
+  ansiedade: 3,
+  organizacao: 4,
+  pertencimento: 5,
+};
 
+const impactoVisual = (v) =>
+  ({
+    "sobrecarga acadêmica": "sobrecarga",
+    "qualidade do sono": "sono",
+    "ansiedade aos estudos": "ansiedade",
+    organização: "organizacao",
+    pertencimento: "pertencimento",
+  })[String(v).toLowerCase()];
 
-function listaAtual() {
-  return ler('registrosDiario', historicoExemplo);
-}
-
-export async function NovaentradaDiario(entrada) {
-  if (!entrada || typeof entrada !== 'object') throw new Error('Entrada do diário inválida.');
-  const agora = new Date();
-  const novo = {
-    ...entrada,
-    id: novoIdNumerico(),
-    data: entrada.data || `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, '0')}-${String(agora.getDate()).padStart(2, '0')}`,
-    hora: entrada.hora || agora.toTimeString().slice(0, 5),
-    conteudo: entrada.conteudo ?? entrada.relato ?? '',
-    relato: entrada.relato ?? entrada.conteudo ?? '',
-    humor: entrada.humor || 'normal',
-    instituicaoId: entrada.instituicaoId ?? null
+export function diarioVisual(d) {
+  const data = new Date(d.data_hora_registro);
+  const local = Number.isNaN(data.getTime())
+    ? String(d.data_hora_registro || "")
+    : new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "America/Sao_Paulo",
+      dateStyle: "short",
+      timeStyle: "short",
+    }).format(data);
+  return {
+    ...d,
+    id: d.id_diario,
+    data: local.slice(0, 10),
+    hora: local.slice(11, 16),
+    conteudo: d.relato_do_dia || "",
+    relato: d.relato_do_dia || "",
+    humor: humorVisual(d.codigo_humor || d.humor),
+    foto: d.fotos?.[0]?.url_foto || null,
+    audio: d.audio_url || null,
+    impactos: (d.fatores_impacto || []).map(impactoVisual).filter(Boolean),
+    instituicaoId: d.id_instituicao ?? null,
   };
-  alterar('registrosDiario', historicoExemplo, registros => [novo, ...registros]);
-  return novo;
 }
 
-export async function atualizarRegistroDiario(id, dados) {
-  let atualizado = null;
-  alterar('registrosDiario', historicoExemplo, registros => registros.map(r => {
-    if (String(r.id) !== String(id)) return r;
-    atualizado = {
-      ...r, ...dados, id: r.id,
-      conteudo: dados.conteudo ?? dados.relato ?? r.conteudo,
-      relato: dados.relato ?? dados.conteudo ?? r.relato ?? r.conteudo
-    };
-    return atualizado;
-  }));
-  return atualizado;
+async function payload(d) {
+  const campos = {
+    relato_do_dia: d.conteudo ?? d.relato,
+    id_humor: d.humor === undefined ? undefined : humores[d.humor],
+    id_instituicao: d.instituicaoId,
+    fatores_impacto: d.impactos?.map((i) => impactos[i]).filter(Boolean),
+  };
+  const arquivos = {};
+  if (d.foto !== undefined) {
+    if (d.foto instanceof Blob || String(d.foto).startsWith("data:")) {
+      arquivos.fotos = d.foto;
+      campos.fotos = [];
+    } else campos.fotos = d.foto ? [urlOriginal(d.foto)] : [];
+  }
+  if (d.audio !== undefined) {
+    if (d.audio instanceof Blob || String(d.audio).startsWith("data:"))
+      arquivos.audio = d.audio;
+    else campos.audio_url = urlOriginal(d.audio) || null;
+  }
+  return Object.keys(arquivos).length
+    ? corpoComMidia(campos, arquivos)
+    : campos;
+}
+
+export async function NovaentradaDiario(d) {
+  return diarioVisual((await aluno("/diarios", post(await payload(d)))).diario);
+}
+
+export async function atualizarRegistroDiario(id, d) {
+  return diarioVisual(
+    (await aluno(`/diarios/${id}`, patch(await payload(d)))).diario,
+  );
 }
 
 export async function excluirRegistroDiario(id) {
-  let excluido = false;
-  alterar('registrosDiario', historicoExemplo, registros => {
-    const restantes = registros.filter(r => String(r.id) !== String(id));
-    excluido = restantes.length !== registros.length;
-    return restantes;
-  });
-  return excluido;
+  await aluno(`/diarios/${id}`, del);
+  return true;
 }
 
 export async function obterRegistrosDiario() {
-  return listaAtual().sort((a,b) => (b.data || '').localeCompare(a.data || '') || String(b.hora || '').localeCompare(a.hora || ''));
+  return (await aluno("/diarios")).diarios.map(diarioVisual);
 }
 
 export async function obterRegistroDiarioPorId(id) {
-  return listaAtual().find(r => String(r.id) === String(id)) || null;
+  return diarioVisual((await aluno(`/diarios/${id}`)).diario);
 }

@@ -1,131 +1,131 @@
 .painelTarefasWrapper {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .cabecalhoPainelTarefas {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
 }
 
 .tituloTarefasInterno {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .tituloTarefasInterno h3 {
-    font-size: 1.4rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 1.2px var(--textoEscuro);
-    margin: 0;
+  font-size: 1.4rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1.2px var(--textoEscuro);
+  margin: 0;
 }
 
 .botaoNovaTarefa {
-    padding: 0.6rem 1.2rem;
-    border-radius: 12px;
-    border: none;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--branco);
-    -webkit-text-stroke: 0.5px var(--branco);
-    cursor: pointer;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--branco);
+  -webkit-text-stroke: 0.5px var(--branco);
+  cursor: pointer;
 }
 
 .listaDeTarefas {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    flex: 1;
-    overflow-y: auto;
-    padding-right: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.5rem;
 }
 
 .itemTarefaList {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    padding: 1.2rem;
-    border-radius: 16px !important;
-    background: rgba(255, 255, 255, 0.45) !important;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.45) !important;
 }
 
 .itemTarefaList.tarefaConcluida {
-    opacity: 0.7;
+  opacity: 0.7;
 }
 
 .circuloStatusVazioTarefa {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    border: 2px solid var(--cinza);
-    opacity: 0.6;
-    flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid var(--cinza);
+  opacity: 0.6;
+  flex-shrink: 0;
 }
 
 .circuloStatusCheioTarefa {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .conteudoDetalheTarefa {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .nomeTarefaList {
-    font-size: 1.15rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 1px var(--textoEscuro);
+  font-size: 1.15rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1px var(--textoEscuro);
 }
 
 .barraProgressoTarefa {
-    width: 100%;
-    height: 6px;
-    border-radius: 10px;
-    background: rgba(0,0,0,0.1);
-    overflow: hidden;
+  width: 100%;
+  height: 6px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.1);
+  overflow: hidden;
 }
 
 .progressoPreenchido {
-    height: 100%;
-    background: #3A9D6C;
-    border-radius: 10px;
+  height: 100%;
+  background: #3a9d6c;
+  border-radius: 10px;
 }
 
 .controlesTarefa {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: rgba(255,255,255,0.6);
-    padding: 0.4rem 0.8rem;
-    border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
 }
 
 .btnAjusteTarefa {
-    background: transparent;
-    border: none;
-    font-size: 1.2rem;
-    color: var(--cinza);
-    -webkit-text-stroke: 1px var(--cinza);
-    cursor: pointer;
-    padding: 0 0.3rem;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 1px var(--cinza);
+  cursor: pointer;
+  padding: 0 0.3rem;
 }
 
 .textoFracaoTarefa {
-    font-size: 1rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 0.8px var(--textoEscuro);
-    min-width: 2rem;
-    text-align: center;
+  font-size: 1rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.8px var(--textoEscuro);
+  min-width: 2rem;
+  text-align: center;
 }

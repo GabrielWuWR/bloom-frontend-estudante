@@ -8,11 +8,7 @@ import { AutenticacaoNormal } from "./AutenticacaoNormal.js";
 import { AutenticacaoGoogle } from "./AutenticacaoGoogle.js";
 import { AutenticacaoFacebook } from "./AutenticacaoFacebook.js";
 
-function CardLogin({
-  irParaCadastro,
-  irParaEsqueciSenha,
-  aoIniciarTransicao,
-}) {
+function CardLogin({ irParaCadastro, irParaEsqueciSenha, aoIniciarTransicao }) {
   const {
     email,
     senha,
@@ -42,7 +38,6 @@ function CardLogin({
   ]);
 
   const lidarSucessoGoogle = (usuario) => {
-    localStorage.setItem("usuarioBloom", JSON.stringify(usuario));
     sessionStorage.removeItem("animacaoHomeTocou");
     sessionStorage.removeItem("dadosHomeCarregados");
     aoIniciarTransicao(usuario, finalizarTransicao);
@@ -53,7 +48,6 @@ function CardLogin({
   });
 
   const lidarSucessoFacebook = (usuario) => {
-    localStorage.setItem("usuarioBloom", JSON.stringify(usuario));
     sessionStorage.removeItem("animacaoHomeTocou");
     sessionStorage.removeItem("dadosHomeCarregados");
     aoIniciarTransicao(usuario, finalizarTransicao);
@@ -63,7 +57,7 @@ function CardLogin({
     lidarSucessoFacebook,
     (msg) => {
       if (setMensagemErro) setMensagemErro(msg);
-    }
+    },
   );
 
   return (

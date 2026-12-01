@@ -86,8 +86,12 @@
 }
 
 @keyframes pulsarHaloVitrola {
-  0% { transform: scale(0.95); }
-  100% { transform: scale(1.07); }
+  0% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1.07);
+  }
 }
 
 .camadaParticulasVitrola {
@@ -150,7 +154,7 @@
   position: absolute;
   inset: 0;
   filter: blur(var(--fundo-capa-blur));
-  transform: scale(1.15); 
+  transform: scale(1.15);
 }
 
 .imgBaseVitrola {

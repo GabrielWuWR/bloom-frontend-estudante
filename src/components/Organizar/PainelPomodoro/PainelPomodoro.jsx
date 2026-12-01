@@ -62,13 +62,31 @@ function PainelPomodoro() {
 
   useEffect(() => {
     let ativo = true;
-    const atualizar = () => obterEstadoAtualPomodoro().then(dados => {if(ativo) setEstado(dados);}).catch(console.error);
+    const atualizar = () =>
+      obterEstadoAtualPomodoro()
+        .then((dados) => {
+          if (ativo) setEstado(dados);
+        })
+        .catch(console.error);
     atualizar();
-    const intervalo = setInterval(atualizar,1000);
-    const t1=setTimeout(() => setAnimacaoPronta(true), 100);
-    const t2=setTimeout(() => setIsEntrada(false), 2000);
-    const desinscrever = escutarDadosOffline(recurso => {if (recurso==='pomodoroEstado' || recurso==='pomodoroTarefas' || recurso==='*') atualizar();});
-    return () => {ativo=false;clearInterval(intervalo);clearTimeout(t1);clearTimeout(t2);desinscrever();};
+    const intervalo = setInterval(atualizar, 1000);
+    const t1 = setTimeout(() => setAnimacaoPronta(true), 100);
+    const t2 = setTimeout(() => setIsEntrada(false), 2000);
+    const desinscrever = escutarDadosOffline((recurso) => {
+      if (
+        recurso === "pomodoroEstado" ||
+        recurso === "pomodoroTarefas" ||
+        recurso === "*"
+      )
+        atualizar();
+    });
+    return () => {
+      ativo = false;
+      clearInterval(intervalo);
+      clearTimeout(t1);
+      clearTimeout(t2);
+      desinscrever();
+    };
   }, []);
 
   const centro = 168;
@@ -153,8 +171,8 @@ function PainelPomodoro() {
   const isFoco = estado.modoAtual === "pomodoro";
 
   const fracaoDecorrida =
-    (estado.tempoTotal - estado.tempoRestante) / Math.max(1,estado.tempoTotal);
-  const fracaoRestante = estado.tempoRestante / Math.max(1,estado.tempoTotal);
+    (estado.tempoTotal - estado.tempoRestante) / Math.max(1, estado.tempoTotal);
+  const fracaoRestante = estado.tempoRestante / Math.max(1, estado.tempoTotal);
 
   const progressoReal = isFoco
     ? Math.min(100, Math.max(0, fracaoDecorrida * 100))
@@ -465,7 +483,7 @@ function PainelPomodoro() {
           </div>
         ) : (
           <div className="capsulaTarefaPomodoro liquid">
-            <p style={{ marginLeft: "0", color: "var(--cinza)"}}>
+            <p style={{ marginLeft: "0", color: "var(--cinza)" }}>
               Nenhuma tarefa vinculada ao pomodoro ativo.
             </p>
           </div>

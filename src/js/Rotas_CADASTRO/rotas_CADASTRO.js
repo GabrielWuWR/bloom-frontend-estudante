@@ -1,23 +1,32 @@
-import { alterar, novoIdNumerico } from '../_cache/storage.js';
-
-/** Cadastro apenas neste navegador. Não cria conta em servidor. */
-export async function cadastrarUsuario(usuario) {
-  if (!usuario?.email?.trim() || !usuario?.senha) return false;
-  const email = usuario.email.trim().toLowerCase();
-  const { hashSenha, usuarioPorEmail } = await import('../_cache/usuarios.js');
-  if (usuarioPorEmail(email)) return false;
-  const salt = novoIdNumerico().toString(36);
-  const senhaHash = await hashSenha(usuario.senha, salt);
-  let cadastrado = false;
-  alterar('usuarios', [], lista => {
-    if (lista.some(u => u.email?.toLowerCase() === email)) return lista;
-    cadastrado = true;
-    return [...lista, {
-      id: novoIdNumerico(), nome: usuario.nome || usuario.apelido || '',
-      apelido: usuario.apelido || usuario.nome || '', email,
-      telefone: usuario.telefone || '', foto: usuario.foto || null,
-      salt, senhaHash, criadoEm: new Date().toISOString()
-    }];
-  }, false);
-  return cadastrado;
+import {
+  auth,
+  post,
+  patch,
+  aluno,
+  abrirSessao,
+  encerrarSessao,
+} from "../integracao/api.js";
+export async function cadastrarUsuario({ nome, email, senha, telefone }) {
+  email = email.trim().toLowerCase();
+  const u = await auth(
+    "/cadastro/aluno",
+    post({ nome: nome.trim(), email, senha }),
+  );
+  if (telefone) {
+    try {
+      await abrirSessao(await auth("/login", post({ email, senha })));
+      await aluno("/perfil", patch({ telefone: telefone.replace(/\D/g, "") }));
+    } catch (e) {
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem(
+          `bloom:telefone-pendente:${u.id}`,
+          telefone.replace(/\D/g, ""),
+        );
+      }
+      console.warn("Cadastro criado; telefone pendente de sincronização.");
+    } finally {
+      encerrarSessao();
+    }
+  }
+  return true;
 }

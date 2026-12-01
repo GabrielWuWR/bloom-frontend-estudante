@@ -1,3 +1,4 @@
+import { registrarExercicio } from "../../../js/integracao/exercicios.js";
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
@@ -138,11 +139,20 @@ function AquiEAgora() {
       </div>
 
       <div className="wrapperBotaoAquiEAgora">
-        <BotaoVoltar/>
+        <BotaoVoltar />
       </div>
 
       <div className="layoutCentralAquiEAgora">
-        <CardAquiEAgora onFinalizar={() => navigate("/exercicios")} />
+        <CardAquiEAgora
+          onFinalizar={async () => {
+            try {
+              await registrarExercicio("Aqui e agora");
+              navigate("/exercicios");
+            } catch (e) {
+              window.alert(e.message);
+            }
+          }}
+        />
       </div>
     </div>
   );

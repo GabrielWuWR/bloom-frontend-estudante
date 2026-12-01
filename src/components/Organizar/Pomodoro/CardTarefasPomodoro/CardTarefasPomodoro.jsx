@@ -7,7 +7,7 @@ import CardItemTarefaPomodoro from "../CardItemTarefaPomodoro/CardItemTarefaPomo
 
 import iconeTarefa from "../../../../img/icones/tarefasIcone.svg";
 import iconeMais from "../../../../img/icones/maisIconeBranco.svg";
-import iconeRelogioCheck from "../../../../img/icones/relogioIcone.svg"; 
+import iconeRelogioCheck from "../../../../img/icones/relogioIcone.svg";
 
 function CardTarefasPomodoro({
   tarefas = [],
@@ -103,10 +103,17 @@ function CardTarefasPomodoro({
                 className="containerZeroTarefasPomodoro"
               >
                 <div className="wrapperIconeZero">
-                  <Icone imagem={iconeRelogioCheck} largura="5.5rem" altura="5.5rem" />
+                  <Icone
+                    imagem={iconeRelogioCheck}
+                    largura="5.5rem"
+                    altura="5.5rem"
+                  />
                 </div>
                 <h3>Tudo limpo por aqui!</h3>
-                <p>Você não possui tarefas pendentes. Que tal adicionar uma nova meta para o seu ciclo de foco?</p>
+                <p>
+                  Você não possui tarefas pendentes. Que tal adicionar uma nova
+                  meta para o seu ciclo de foco?
+                </p>
                 <button
                   type="button"
                   className="btnCriarPrimeiraTarefa containerVerdeClaro"

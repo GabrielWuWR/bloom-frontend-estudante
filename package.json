@@ -14,7 +14,7 @@
     "branch-mudar": "git switch",
     "fazer-merge": "git checkout main && git merge",
     "mac-arrumar": "npm install && chmod +x node_modules/.bin/* && npm run dev",
-    "test:offline": "node tests/integracao-offline.mjs && node tests/contas-isoladas.mjs && node tests/turmas-compartilhadas.mjs"
+    "test:integracao": "node --test tests/integracao.test.mjs"
   },
   "dependencies": {
     "@react-oauth/google": "^0.13.5",

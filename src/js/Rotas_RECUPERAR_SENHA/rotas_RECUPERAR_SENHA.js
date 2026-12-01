@@ -1,29 +1,50 @@
-import { ler, gravar, novoIdNumerico } from '../_cache/storage.js';
-import { usuarioPorEmail, atualizarSenhaLocal, hashSenha } from '../_cache/usuarios.js';
-
-/** Sem backend não é possível enviar e-mail. Código de TESTE retornado ao chamador. */
+import { auth, post } from "../integracao/api.js";
+let recuperacao = null,
+  geracao = 0;
+export function limparRecuperacao() {
+  geracao++;
+  recuperacao = null;
+}
 export async function enviarEmail(email) {
-  const usuario = usuarioPorEmail(email);
-  if (!usuario) return false;
-  const dadosAleatorios = new Uint32Array(1);
-  if (!crypto?.getRandomValues) throw new Error('Esta função requer um contexto seguro (HTTPS/localhost).');
-  crypto.getRandomValues(dadosAleatorios);
-  const codigo = String(100000 + (dadosAleatorios[0] % 900000));
-  gravar('recuperacao', { email: usuario.email, codigo, expiraEm: Date.now() + 10 * 60 * 1000, validado: false }, false);
-  return { sucesso: true, modoOffline: true, codigoTeste: codigo, mensagem: 'Modo local: nenhum e-mail foi enviado; utilize o código de teste.' };
+  limparRecuperacao();
+  const g = geracao;
+  const normal = email.trim().toLowerCase();
+  const d = await auth("/recuperar-senha", post({ email: normal }));
+  if (g === geracao) recuperacao = { email: normal };
+  return d;
 }
 export async function verificarCodigo(codigo) {
-  const dados = ler('recuperacao', null, false);
-  if (!dados || Date.now() > dados.expiraEm || String(codigo).trim() !== dados.codigo) return false;
-  gravar('recuperacao', { ...dados, validado: true }, false);
+  if (!recuperacao) throw new Error("Solicite um novo código.");
+  if (!/^\d{4}$/.test(codigo)) throw new Error("Informe os quatro dígitos.");
+  const g = geracao;
+  const d = await auth(
+    "/recuperar-senha/validar-codigo",
+    post({ email: recuperacao.email, codigo }),
+  );
+  if (g !== geracao) throw new Error("Solicitação substituída.");
+  if (!d.token_redefinicao) throw new Error("Token de redefinição ausente.");
+  recuperacao = {
+    ...recuperacao,
+    token_redefinicao: d.token_redefinicao,
+    expira: Date.now() + Number(d.expires_in) * 1000,
+  };
   return true;
 }
-export async function mudarSenha(novaSenha) {
-  const dados = ler('recuperacao', null, false);
-  if (!dados?.validado || Date.now() > dados.expiraEm || !novaSenha) return false;
-  const salt = novoIdNumerico().toString(36);
-  const senhaHash = await hashSenha(novaSenha, salt);
-  atualizarSenhaLocal(dados.email, novaSenha, salt, senhaHash);
-  gravar('recuperacao', null, false);
+export async function mudarSenha(
+  nova_senha,
+  confirmar_nova_senha = nova_senha,
+) {
+  if (!recuperacao?.token_redefinicao || Date.now() >= recuperacao.expira)
+    throw new Error("Código expirado. Solicite um novo código.");
+  await auth(
+    "/recuperar-senha/redefinir",
+    post({
+      email: recuperacao.email,
+      token_redefinicao: recuperacao.token_redefinicao,
+      nova_senha,
+      confirmar_nova_senha,
+    }),
+  );
+  limparRecuperacao();
   return true;
 }

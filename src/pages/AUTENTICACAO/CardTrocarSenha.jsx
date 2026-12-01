@@ -4,7 +4,12 @@ import Icone from "../../components/Gerais/Icone/Icone.jsx";
 import setaVoltar from "../../img/icones/setaVoltar.svg";
 import { AutenticacaoTrocarSenha } from "./AutenticacaoTrocarSenha";
 
-function CardTrocarSenha({ email, codigo, voltarParaInserirCodigo, aoTrocarSucesso }) {
+function CardTrocarSenha({
+  email,
+  codigo,
+  voltarParaInserirCodigo,
+  aoTrocarSucesso,
+}) {
   const {
     senha,
     repetirSenha,
@@ -43,16 +48,16 @@ function CardTrocarSenha({ email, codigo, voltarParaInserirCodigo, aoTrocarSuces
         </header>
 
         <div className="contaienerInputsNovaSenha">
-          <Input 
-            placeholder={"Nova senha"} 
+          <Input
+            placeholder={"Nova senha"}
             tipo={"senha"}
             valor={senha}
             aoAlterar={atualizarSenha}
             aoPressionarTecla={verificarTeclaEnter}
             erro={erroSenha}
           />
-          <Input 
-            placeholder={"Confirmar senha"} 
+          <Input
+            placeholder={"Confirmar senha"}
             tipo={"senha"}
             valor={repetirSenha}
             aoAlterar={atualizarRepetirSenha}
@@ -65,10 +70,13 @@ function CardTrocarSenha({ email, codigo, voltarParaInserirCodigo, aoTrocarSuces
           <span className="mensagemErro">{mensagemErro}</span>
         </div>
 
-        <div 
+        <div
           className="botaoVerificar containerVerde"
           onClick={!carregando ? realizarTrocaSenha : undefined}
-          style={{ cursor: carregando ? "not-allowed" : "pointer", opacity: carregando ? 0.7 : 1 }}
+          style={{
+            cursor: carregando ? "not-allowed" : "pointer",
+            opacity: carregando ? 0.7 : 1,
+          }}
         >
           <h1>Confirmar</h1>
         </div>

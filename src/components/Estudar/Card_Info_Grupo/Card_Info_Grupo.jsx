@@ -64,10 +64,17 @@ const SetaDireita = () => (
   </svg>
 );
 
-function Card_Info_Grupo({ grupo, aoSalvarGrupo, aoSelecionarAnotacao, aoExcluirGrupo }) {
+function Card_Info_Grupo({
+  grupo,
+  aoSalvarGrupo,
+  aoSelecionarAnotacao,
+  aoExcluirGrupo,
+}) {
   const [nome, setNome] = useState(grupo?.nome || "");
   const [descricao, setDescricao] = useState(grupo?.descricao || "");
-  const [imagemPreview, setImagemPreview] = useState(grupo?.imagem || ICONE_PADRAO_GRUPO);
+  const [imagemPreview, setImagemPreview] = useState(
+    grupo?.imagem || ICONE_PADRAO_GRUPO,
+  );
   const [salvoFeedback, setSalvoFeedback] = useState(false);
   const fileInputRef = useRef(null);
 
@@ -166,7 +173,8 @@ function Card_Info_Grupo({ grupo, aoSalvarGrupo, aoSelecionarAnotacao, aoExcluir
               <span>{grupo.nome}</span>
               <span>•</span>
               <span>
-                {totalAnotacoes} {totalAnotacoes === 1 ? "anotação" : "anotações"}
+                {totalAnotacoes}{" "}
+                {totalAnotacoes === 1 ? "anotação" : "anotações"}
               </span>
             </p>
           </div>

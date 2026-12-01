@@ -15,6 +15,7 @@ import Card_Info_Anotacao from "../../../components/Estudar/Card_Info_Anotacao/C
 import { useSearchParams } from "react-router-dom";
 import {
   obterGruposAnotacoes,
+  sincronizarAnotacoes,
   criarGrupoAnotacoes,
   atualizarGrupoAnotacoes,
   excluirGrupoAnotacoes,
@@ -27,6 +28,11 @@ import { escutarDadosOffline } from "../../../js/_cache/storage.js";
 function Anotacoes() {
   const [params, setParams] = useSearchParams();
   const [grupos, setGrupos] = useState(() => obterGruposAnotacoes());
+  useEffect(() => {
+    sincronizarAnotacoes()
+      .then(setGrupos)
+      .catch((e) => window.alert(e.message));
+  }, []);
   const atualizarLista = () => setGrupos(obterGruposAnotacoes());
 
   useEffect(
@@ -95,9 +101,17 @@ function Anotacoes() {
     atualizarLista();
   };
 
-  const atualizarDadosAnotacao = (id, dados) => {
-    atualizarAnotacao(grupoAtivoId, id, dados);
+  const atualizarDadosAnotacao = async (id, dados) => {
+    const dono = obterGruposAnotacoes().find((g) =>
+      g.anotacoes?.some((a) => String(a.id) === String(id)),
+    );
+    const resultado = await atualizarAnotacao(
+      dono?.id ?? grupoAtivoId,
+      id,
+      dados,
+    );
     atualizarLista();
+    return resultado;
   };
 
   const adicionarGrupo = () => {
@@ -107,16 +121,27 @@ function Anotacoes() {
     selecionarGrupoParaEdicao(grupo.id);
   };
 
-  const adicionarAnotacao = (idGrupo = grupoAtivoId) => {
+  const adicionarAnotacao = async (idGrupo = grupoAtivoId) => {
     const alvo = idGrupo || criarGrupoAnotacoes().id;
-    const nova = criarAnotacao(alvo);
+    let nova;
+    try {
+      nova = await criarAnotacao(alvo);
+    } catch (e) {
+      window.alert(e.message);
+      return;
+    }
     atualizarLista();
     setGrupoExpandido(alvo);
     mudarSelecao(nova.id, alvo);
   };
 
-  const removerAnotacao = (id) => {
-    excluirAnotacao(grupoAtivoId, id);
+  const removerAnotacao = async (id) => {
+    try {
+      await excluirAnotacao(grupoAtivoId, id);
+    } catch (e) {
+      window.alert(e.message);
+      return;
+    }
     atualizarLista();
     selecionarGrupoParaEdicao(grupoAtivoId);
   };
@@ -125,9 +150,14 @@ function Anotacoes() {
     setGrupoParaExcluir(id);
   };
 
-  const confirmarExclusaoGrupo = () => {
+  const confirmarExclusaoGrupo = async () => {
     if (grupoParaExcluir == null) return;
-    excluirGrupoAnotacoes(grupoParaExcluir);
+    try {
+      await excluirGrupoAnotacoes(grupoParaExcluir);
+    } catch (e) {
+      window.alert(e.message);
+      return;
+    }
     atualizarLista();
     const proximo = obterGruposAnotacoes()[0]?.id || null;
     setGrupoAtivoId(proximo);

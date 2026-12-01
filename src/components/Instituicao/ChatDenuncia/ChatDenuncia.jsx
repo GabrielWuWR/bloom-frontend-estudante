@@ -58,12 +58,17 @@ function ChatDenuncia({
   carregando = false,
   encerrada = false,
   usuario = {},
+  erroChat = "",
   primeiroIdNaoLido = null,
   qtdNaoLidasSessao = 0,
   enviandoMensagem = false,
   onEnviarMensagem,
 }) {
   const [textoMensagem, setTextoMensagem] = useState("");
+  const [fotoFalhou, setFotoFalhou] = useState(false);
+  useEffect(() => setFotoFalhou(false), [usuario?.foto]);
+  const identificado = denuncia?.anonimo === false;
+  const iniciais = String(usuario?.apelido || "Você").trim().split(/\s+/).filter(Boolean).map(p => p[0]).slice(0, 2).join("").toUpperCase();
   const [mostrarBotaoDescer, setMostrarBotaoDescer] = useState(false);
   const [novasEnquantoRolado, setNovasEnquantoRolado] = useState(0);
 
@@ -548,7 +553,7 @@ function ChatDenuncia({
                               }`}
                             >
                               <AnimatePresence mode="wait" initial={false}>
-                                {!denuncia?.anonimo && usuario?.foto ? (
+                                {identificado ? (
                                   <motion.div
                                     key="avatar-identificado"
                                     initial={{
@@ -573,11 +578,11 @@ function ChatDenuncia({
                                     }}
                                     className="molduraAvatarUsuarioChat liquid"
                                   >
-                                    <img
-                                      src={usuario.foto}
-                                      alt={usuario.apelido || "Você"}
-                                      className="fotoAvatarUsuarioChat"
-                                    />
+                                    {usuario.foto && !fotoFalhou ? (
+                                      <img src={usuario.foto} alt={usuario.apelido || "Você"}
+                                        referrerPolicy="no-referrer" onError={() => setFotoFalhou(true)}
+                                        className="fotoAvatarUsuarioChat" />
+                                    ) : <span className="iniciaisDenunciaChat containerVerde">{iniciais}</span>}
                                   </motion.div>
                                 ) : (
                                   <motion.div
@@ -622,6 +627,7 @@ function ChatDenuncia({
             )}
           </AnimatePresence>
 
+          {erroChat && <p className="erroDenunciaChat liquid" role="alert">{erroChat}</p>}
           <div ref={fimMensagensRef} />
         </div>
 

@@ -1,3 +1,4 @@
+import { senhaValida, regraSenha } from "../../js/integracao/api.js";
 import { useState } from "react";
 import { mudarSenha } from "../../js/Rotas_RECUPERAR_SENHA/rotas_RECUPERAR_SENHA.js";
 
@@ -33,9 +34,9 @@ export function AutenticacaoTrocarSenha(email, codigo, aoAlterarSucesso) {
       return;
     }
 
-    if (senha.length < 6) {
+    if (!senhaValida(senha)) {
       setErroSenha(true);
-      setMensagemErro("A senha deve ter no mínimo 6 caracteres.");
+      setMensagemErro(regraSenha);
       return;
     }
 
@@ -54,7 +55,7 @@ export function AutenticacaoTrocarSenha(email, codigo, aoAlterarSucesso) {
 
     setCarregando(true);
     try {
-      const sucesso = await mudarSenha(senha);
+      const sucesso = await mudarSenha(senha, repetirSenha);
 
       if (sucesso) {
         if (aoAlterarSucesso) aoAlterarSucesso();
@@ -62,7 +63,7 @@ export function AutenticacaoTrocarSenha(email, codigo, aoAlterarSucesso) {
         setMensagemErro("Erro ao alterar a senha. Tente novamente mais tarde.");
       }
     } catch (erro) {
-      setMensagemErro("Ocorreu um erro inesperado.");
+      setMensagemErro(erro.message);
     } finally {
       setCarregando(false);
     }

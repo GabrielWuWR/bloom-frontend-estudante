@@ -1,3 +1,4 @@
+import { senhaValida, regraSenha } from "../../js/integracao/api.js";
 import { useState, useEffect } from "react";
 import { cadastrarUsuario } from "../../js/Rotas_CADASTRO/rotas_CADASTRO.js";
 
@@ -20,7 +21,8 @@ export function AutenticacaoCadastro(aoCadastrarSucesso, irParaLogin) {
   const [statusFormatoTelefone, setStatusFormatoTelefone] = useState("vazio");
 
   useEffect(() => {
-    const temDadosDigitados = nome || email || telefone || senha || repetirSenha;
+    const temDadosDigitados =
+      nome || email || telefone || senha || repetirSenha;
 
     const lidarAntesDeDescarregar = (e) => {
       if (temDadosDigitados) {
@@ -82,14 +84,15 @@ export function AutenticacaoCadastro(aoCadastrarSucesso, irParaLogin) {
     const val = e.target.value;
     setSenha(val);
     if (erroSenha) setErroSenha(false);
-    if (mensagemErro.includes("senha") || mensagemErro.includes("coincidem")) setMensagemErro("");
+    if (mensagemErro.includes("senha") || mensagemErro.includes("coincidem"))
+      setMensagemErro("");
     if (val === repetirSenha) setErroRepetirSenha(false);
   };
 
   const lidarPerderFocoSenha = () => {
-    if (senha.length > 0 && senha.length < 6) {
+    if (senha.length > 0 && !senhaValida(senha)) {
       setErroSenha(true);
-      setMensagemErro("A senha deve ter no mínimo 6 caracteres.");
+      setMensagemErro(regraSenha);
     }
   };
 
@@ -116,7 +119,10 @@ export function AutenticacaoCadastro(aoCadastrarSucesso, irParaLogin) {
     setErroSenha(false);
     setErroRepetirSenha(false);
 
-    if (statusFormatoNome === "minimo_nao_atingido" || statusFormatoNome === "vazio") {
+    if (
+      statusFormatoNome === "minimo_nao_atingido" ||
+      statusFormatoNome === "vazio"
+    ) {
       setErroNome(true);
       setMensagemErro("O nome deve ter no mínimo 3 caracteres.");
       return;
@@ -133,15 +139,18 @@ export function AutenticacaoCadastro(aoCadastrarSucesso, irParaLogin) {
       return;
     }
 
-    if (statusFormatoTelefone === "invalido" || statusFormatoTelefone === "vazio") {
+    if (
+      statusFormatoTelefone === "invalido" ||
+      statusFormatoTelefone === "vazio"
+    ) {
       setErroTelefone(true);
       setMensagemErro("Por favor, insira um telefone válido.");
       return;
     }
 
-    if (!senha || senha.length < 6) {
+    if (!senha || !senhaValida(senha)) {
       setErroSenha(true);
-      setMensagemErro("A senha deve ter no mínimo 6 caracteres.");
+      setMensagemErro(regraSenha);
       return;
     }
 
@@ -154,13 +163,21 @@ export function AutenticacaoCadastro(aoCadastrarSucesso, irParaLogin) {
 
     const dadosUsuario = { nome, email, telefone, senha };
 
-    const sucesso = await cadastrarUsuario(dadosUsuario);
+    let sucesso;
+    try {
+      sucesso = await cadastrarUsuario(dadosUsuario);
+    } catch (e) {
+      setMensagemErro(e.message);
+      return;
+    }
 
     if (sucesso) {
       if (aoCadastrarSucesso) aoCadastrarSucesso(dadosUsuario);
       if (irParaLogin) irParaLogin();
     } else {
-      setMensagemErro("Erro ao realizar o cadastro. Tente novamente mais tarde.");
+      setMensagemErro(
+        "Erro ao realizar o cadastro. Tente novamente mais tarde.",
+      );
     }
   };
 

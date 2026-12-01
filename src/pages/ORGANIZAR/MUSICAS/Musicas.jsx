@@ -14,12 +14,14 @@ function Musicas() {
   const [estaTocando, setEstaTocando] = useState(false);
 
   useEffect(() => {
-    obterMusicasBiblioteca().then((dados) => {
-      if (dados && dados.length > 0) {
-        setMusicas(dados);
-        setMusicaAtivaId(dados[0].id);
-      }
-    });
+    obterMusicasBiblioteca({ aoAvisar: (msg) => window.alert(msg) })
+      .then((dados) => {
+        if (dados && dados.length > 0) {
+          setMusicas(dados);
+          setMusicaAtivaId(dados[0].id);
+        }
+      })
+      .catch((e) => window.alert(e.message));
   }, []);
 
   const musicaAtiva =
@@ -64,15 +66,18 @@ function Musicas() {
     const novoStatus = !musicaAlvo.favorita;
 
     setMusicas((prev) =>
-      prev.map((m) =>
-        m.id === musicaId ? { ...m, favorita: novoStatus } : m
-      )
+      prev.map((m) => (m.id === musicaId ? { ...m, favorita: novoStatus } : m)),
     );
 
     try {
       await alternarFavoritoMusica(musicaId, novoStatus);
     } catch (error) {
-      console.error("Erro ao favoritar música:", error);
+      setMusicas((prev) =>
+        prev.map((m) =>
+          m.id === musicaId ? { ...m, favorita: !novoStatus } : m,
+        ),
+      );
+      window.alert(error.message);
     }
   };
 
@@ -98,6 +103,7 @@ function Musicas() {
             musica={musicaAtiva}
             estaTocando={estaTocando}
             onPlayPause={() => setEstaTocando((prev) => !prev)}
+            onErroAudio={() => setEstaTocando(false)}
             onProxima={lidarProximaMusica}
             onAnterior={lidarMusicaAnterior}
             onToggleFavorito={lidarToggleFavorito}

@@ -77,6 +77,7 @@ function RegistroDiario() {
   const [modalExcluirAberto, setModalExcluirAberto] = useState(false);
 
   const formularioRef = useRef(null);
+  const midiasOriginaisRef = useRef({ foto: null, audio: null });
   const historicoScrollRef = useRef(null);
   const timerNotificacaoRef = useRef(null);
 
@@ -104,7 +105,8 @@ function RegistroDiario() {
 
   useEffect(() => {
     return () => {
-      if (timerNotificacaoRef.current) clearTimeout(timerNotificacaoRef.current);
+      if (timerNotificacaoRef.current)
+        clearTimeout(timerNotificacaoRef.current);
     };
   }, []);
 
@@ -112,14 +114,23 @@ function RegistroDiario() {
     setRegistros(await obterRegistrosDiario());
 
   useEffect(() => {
-    carregarHistorico();
+    carregarHistorico().catch((e) =>
+      exibirNotificacao("erro", "Não foi possível carregar", e.message),
+    );
     return escutarDadosOffline((recurso) => {
-      if (recurso === "registrosDiario" || recurso === "*") carregarHistorico();
+      if (recurso === "registrosDiario" || recurso === "*")
+        carregarHistorico().catch((e) =>
+          exibirNotificacao("erro", "Não foi possível carregar", e.message),
+        );
     });
   }, []);
 
   const preencherFormulario = (registro) => {
     setRegistroEmEdicao(registro.id);
+    midiasOriginaisRef.current = {
+      foto: registro.foto || null,
+      audio: registro.audio || null,
+    };
     setHumorSelecionado(registro.humor || null);
     setTextoDiario(registro.conteudo || registro.relato || "");
     setImagemDiario(registro.foto || null);
@@ -148,6 +159,7 @@ function RegistroDiario() {
 
   const limparFormulario = () => {
     setRegistroEmEdicao(null);
+    midiasOriginaisRef.current = { foto: null, audio: null };
     setHumorSelecionado(null);
     setTextoDiario("");
     setImagemDiario(null);
@@ -155,28 +167,6 @@ function RegistroDiario() {
     setImpactosSelecionados([]);
     setParams({}, { replace: true });
   };
-
-  const arquivoParaDataUrl = (arquivo) =>
-    new Promise((resolve, reject) => {
-      if (arquivo == null || typeof arquivo === "string") {
-        resolve(arquivo || null);
-        return;
-      }
-      if (!(arquivo instanceof Blob)) {
-        reject(new Error("Formato de mídia inválido."));
-        return;
-      }
-      if (arquivo.size > 2 * 1024 * 1024) {
-        reject(
-          new Error("A mídia deve ter até 2 MB para salvar neste navegador."),
-        );
-        return;
-      }
-      const leitor = new FileReader();
-      leitor.onload = () => resolve(leitor.result);
-      leitor.onerror = () => reject(new Error("Não foi possível ler a mídia."));
-      leitor.readAsDataURL(arquivo);
-    });
 
   const salvarRegistro = async () => {
     if (!humorSelecionado) {
@@ -203,8 +193,14 @@ function RegistroDiario() {
         humor: humorSelecionado,
         conteudo: textoDiario.trim(),
         impactos: impactosSelecionados,
-        foto: await arquivoParaDataUrl(imagemDiario),
-        audio: await arquivoParaDataUrl(audioDiario),
+        foto:
+          editando && imagemDiario === midiasOriginaisRef.current.foto
+            ? undefined
+            : imagemDiario,
+        audio:
+          editando && audioDiario === midiasOriginaisRef.current.audio
+            ? undefined
+            : audioDiario,
       };
 
       if (editando) {

@@ -1,3 +1,4 @@
+import { registrarExercicio } from "../../../js/integracao/exercicios.js";
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
@@ -142,7 +143,16 @@ function DurmaBem() {
       </div>
 
       <div className="layoutCentralDurmaBem">
-        <CardDurmaBem onFinalizar={() => navigate("/exercicios")} />
+        <CardDurmaBem
+          onFinalizar={async () => {
+            try {
+              await registrarExercicio("Durma bem");
+              navigate("/exercicios");
+            } catch (e) {
+              window.alert(e.message);
+            }
+          }}
+        />
       </div>
     </div>
   );

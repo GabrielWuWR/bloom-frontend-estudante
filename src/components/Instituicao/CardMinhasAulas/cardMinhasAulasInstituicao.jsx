@@ -75,6 +75,70 @@ function capitalizarPrimeiraLetra(texto = "") {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
+function normalizarHorarioCronograma(valor) {
+  const horario = String(valor ?? "").trim();
+  const partes = /^(\d{1,2}):([0-5]\d)(?::[0-5]\d)?$/.exec(horario);
+  if (!partes || Number(partes[1]) > 23) return "";
+  return `${partes[1].padStart(2, "0")}:${partes[2]}`;
+}
+
+function montarCronogramaDoDia(aulas) {
+  const cronograma = aulas.map((aula) => ({
+    tipo: "aula",
+    inicio: normalizarHorarioCronograma(aula.inicio),
+    aula,
+  }));
+  const limitesPorTurma = new Map();
+  const chaveTurma = (aula) => String(aula.id_turma ?? aula.turma?.id ?? "");
+
+  for (const aula of aulas) {
+    const inicio = normalizarHorarioCronograma(aula.inicio);
+    const fim = normalizarHorarioCronograma(aula.fim);
+    if (!inicio || !fim || inicio >= fim) continue;
+
+    const chave = chaveTurma(aula);
+    const limites = limitesPorTurma.get(chave);
+    limitesPorTurma.set(chave, {
+      inicio: limites && limites.inicio < inicio ? limites.inicio : inicio,
+      fim: limites && limites.fim > fim ? limites.fim : fim,
+    });
+  }
+
+  const intervalos = new Map();
+  for (const aula of aulas) {
+    const limites = limitesPorTurma.get(chaveTurma(aula));
+    if (!limites || !Array.isArray(aula.intervalos)) continue;
+
+    for (const intervalo of aula.intervalos) {
+      const inicio = normalizarHorarioCronograma(intervalo?.horario_inicio);
+      const fim = normalizarHorarioCronograma(intervalo?.horario_fim);
+      // Não exibe intervalos fora do período de aulas daquela turma no dia.
+      if (
+        !inicio ||
+        !fim ||
+        inicio >= fim ||
+        inicio <= limites.inicio ||
+        fim >= limites.fim
+      )
+        continue;
+
+      const chave = `${inicio}-${fim}`;
+      intervalos.set(chave, {
+        tipo: "intervalo",
+        id: `intervalo-${chave}`,
+        inicio,
+        fim,
+      });
+    }
+  }
+
+  return [...cronograma, ...intervalos.values()].sort(
+    (a, b) =>
+      a.inicio.localeCompare(b.inicio) ||
+      (a.tipo === b.tipo ? 0 : a.tipo === "intervalo" ? -1 : 1),
+  );
+}
+
 function IndicadorPendente({ tamanho = "2.7rem" }) {
   return (
     <span
@@ -101,40 +165,33 @@ const listaVariantes = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.075,
-      delayChildren: 0.03,
+      staggerChildren: 0.045,
+      delayChildren: 0.02,
     },
   },
   exit: {
     opacity: 0,
-    transition: { duration: 0.16, ease: "easeIn" },
+    transition: { duration: 0.18, ease: CURVA_SUAVE },
   },
 };
 
 const itemVariantes = {
   hidden: (direcao) => ({
     opacity: 0,
-    x: direcao * 22,
-    y: 8,
-    scale: 0.985,
-    filter: "blur(3px)",
+    x: direcao * 18,
   }),
   visible: {
     opacity: 1,
     x: 0,
-    y: 0,
-    scale: 1,
-    filter: "blur(0px)",
     transition: {
-      duration: 0.38,
+      duration: 0.3,
       ease: CURVA_SUAVE,
     },
   },
   exit: (direcao) => ({
     opacity: 0,
-    x: direcao * -14,
-    scale: 0.99,
-    transition: { duration: 0.16, ease: "easeIn" },
+    x: direcao * -12,
+    transition: { duration: 0.16, ease: CURVA_SUAVE },
   }),
 };
 
@@ -143,6 +200,7 @@ function CardMinhasAulas({
   carregando = false,
   dataInicial,
   onAvaliarAula,
+  onSemana,
   onVerAvaliacao,
 }) {
   const navigate = useNavigate();
@@ -151,12 +209,28 @@ function CardMinhasAulas({
     () => dataInicial ?? obterDataInicial(),
   );
   const [direcao, setDirecao] = useState(1);
+  const [jaCarregou, setJaCarregou] = useState(!carregando);
+  const [gradeExibida, setGradeExibida] = useState(gradeAulas);
+  const [dataExibida, setDataExibida] = useState(
+    () => dataInicial ?? obterDataInicial(),
+  );
 
   useEffect(() => {
     if (dataInicial) {
       setDataSelecionada(dataInicial);
     }
   }, [dataInicial]);
+
+  useEffect(() => {
+    if (!carregando) {
+      setJaCarregou(true);
+      setGradeExibida(gradeAulas);
+      setDataExibida(dataSelecionada);
+    }
+  }, [carregando, gradeAulas, dataSelecionada]);
+
+  const mostrarSkeleton = carregando && !jaCarregou;
+  const atualizandoSemana = carregando && jaCarregou;
 
   const diasSemana = useMemo(
     () => gerarDiasSemana(dataSelecionada),
@@ -174,13 +248,31 @@ function CardMinhasAulas({
     setDataSelecionada(novaData);
   };
 
-  const chaveDiaSelecionado = diasSemana[indiceSelecionado]?.chave || "segunda";
+  const mudarSemana = (deslocamento) => {
+    const d = converterData(dataSelecionada);
+    d.setDate(d.getDate() + deslocamento * 7);
+    const novaData = formatarDataISO(d);
+
+    setDirecao(deslocamento > 0 ? 1 : -1);
+    setDataSelecionada(novaData);
+    onSemana?.(novaData);
+  };
+
+  const chaveDiaExibido = useMemo(() => {
+    const dias = gerarDiasSemana(dataExibida);
+    return dias.find((d) => d.data === dataExibida)?.chave || "segunda";
+  }, [dataExibida]);
 
   const aulasDoDia = useMemo(() => {
-    const listaDia = gradeAulas?.[chaveDiaSelecionado];
+    const listaDia = gradeExibida?.[chaveDiaExibido];
     if (!Array.isArray(listaDia)) return [];
     return [...listaDia].sort((a, b) => a.inicio.localeCompare(b.inicio));
-  }, [gradeAulas, chaveDiaSelecionado]);
+  }, [gradeExibida, chaveDiaExibido]);
+
+  const cronogramaDoDia = useMemo(
+    () => montarCronogramaDoDia(aulasDoDia),
+    [aulasDoDia],
+  );
 
   const totalAulas = aulasDoDia.length;
 
@@ -206,15 +298,21 @@ function CardMinhasAulas({
   const statusTexto = {
     avaliada: "Avaliada",
     pendente: "Avaliar aula",
-    futura: "Futura",
+    futura: "Aula prevista",
+    sem_ocorrencia: "Aula prevista",
   };
 
   const abrirAvaliacaoAula = (aula) => {
+    if (
+      !["pendente", "avaliada"].includes(aula.status) ||
+      aula.avaliavel === false
+    )
+      return;
     onAvaliarAula?.(aula);
     navigate("/instituicao/avaliacaoAula", {
       state: {
         aula,
-        data: dataSelecionada,
+        data: dataExibida,
       },
     });
   };
@@ -230,34 +328,84 @@ function CardMinhasAulas({
         </div>
       </header>
 
-      <nav
-        className="minhas-aulas-semana liquid"
-        aria-label="Dias da semana"
-        style={{ "--indice": indiceSelecionado }}
-      >
-        <span
-          className="minhas-aulas-semana-indicador containerVerde"
-          aria-hidden="true"
-        />
+      <div className="minhas-aulas-semana-barra liquid">
+        <button
+          type="button"
+          className="minhas-aulas-semana-seta minhas-aulas-semana-seta--anterior"
+          aria-label="Semana anterior"
+          onClick={() => mudarSemana(-1)}
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M15 6L9 12L15 18"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
 
-        {diasSemana.map((dia, indice) => {
-          const ativo = dataSelecionada === dia.data;
-          return (
-            <button
-              key={dia.data}
-              type="button"
-              className={`minhas-aulas-dia ${ativo ? "ativo" : ""}`}
-              onClick={() => selecionarDia(dia.data, indice)}
-              aria-pressed={ativo}
-            >
-              <span className="minhas-aulas-dia-nome">{dia.nome}</span>
-              <span className="minhas-aulas-dia-numero">{dia.numero}</span>
-            </button>
-          );
-        })}
-      </nav>
+        <nav
+          className="minhas-aulas-semana"
+          aria-label="Dias da semana"
+          style={{ "--indice": indiceSelecionado }}
+        >
+          <span
+            className="minhas-aulas-semana-indicador containerVerde"
+            aria-hidden="true"
+          />
 
-      {carregando ? (
+          {diasSemana.map((dia, indice) => {
+            const ativo = dataSelecionada === dia.data;
+            return (
+              <button
+                key={dia.chave}
+                type="button"
+                className={`minhas-aulas-dia ${ativo ? "ativo" : ""}`}
+                onClick={() => selecionarDia(dia.data, indice)}
+                aria-pressed={ativo}
+              >
+                <span className="minhas-aulas-dia-nome">{dia.nome}</span>
+                <span className="minhas-aulas-dia-numero-janela">
+                  <AnimatePresence mode="wait" custom={direcao} initial={false}>
+                    <motion.span
+                      key={dia.data}
+                      custom={direcao}
+                      initial={{ opacity: 0, x: direcao * 8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: direcao * -8 }}
+                      transition={{ duration: 0.2, ease: CURVA_SUAVE }}
+                      className="minhas-aulas-dia-numero"
+                    >
+                      {dia.numero}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <button
+          type="button"
+          className="minhas-aulas-semana-seta minhas-aulas-semana-seta--proxima"
+          aria-label="Próxima semana"
+          onClick={() => mudarSemana(1)}
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M9 6L15 12L9 18"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      {mostrarSkeleton ? (
         <>
           <div className="minhas-aulas-resumo liquid minhas-aulas-skeleton-card">
             <div className="minhas-aulas-skeleton-onda" />
@@ -301,14 +449,10 @@ function CardMinhasAulas({
                   <motion.span
                     key={dataSelecionada}
                     custom={direcao}
-                    initial={{
-                      opacity: 0,
-                      y: direcao * 8,
-                      filter: "blur(2px)",
-                    }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: direcao * -8, filter: "blur(2px)" }}
-                    transition={{ duration: 0.24, ease: CURVA_SUAVE }}
+                    initial={{ opacity: 0, y: direcao * 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: direcao * -6 }}
+                    transition={{ duration: 0.22, ease: CURVA_SUAVE }}
                     className="minhas-aulas-resumo-data-texto"
                   >
                     {ehHoje && <strong>Hoje • </strong>}
@@ -368,11 +512,15 @@ function CardMinhasAulas({
             </div>
           </div>
 
-          <div className="minhas-aulas-lista">
-            <AnimatePresence mode="wait" custom={direcao}>
+          <div
+            className={`minhas-aulas-lista ${
+              atualizandoSemana ? "minhas-aulas-lista--atualizando" : ""
+            }`}
+          >
+            <AnimatePresence mode="wait" custom={direcao} initial={false}>
               {aulasDoDia.length === 0 ? (
                 <motion.div
-                  key={`vazio-${dataSelecionada}`}
+                  key={`vazio-${dataExibida}`}
                   custom={direcao}
                   variants={itemVariantes}
                   initial="hidden"
@@ -384,16 +532,42 @@ function CardMinhasAulas({
                 </motion.div>
               ) : (
                 <motion.div
-                  key={dataSelecionada}
+                  key={dataExibida}
                   className="minhas-aulas-lista-grupo"
                   variants={listaVariantes}
                   initial="hidden"
                   animate="visible"
                   exit="exit"
                 >
-                  {aulasDoDia.map((aula) => {
+                  {cronogramaDoDia.map((item) => {
+                    if (item.tipo === "intervalo") {
+                      return (
+                        <motion.article
+                          key={item.id}
+                          custom={direcao}
+                          variants={itemVariantes}
+                          className="minhas-aulas-intervalo liquid"
+                        >
+                          <div className="minhas-aulas-intervalo-titulo">
+                            <Icone
+                              imagem={RelogioIcone}
+                              largura="2.15rem"
+                              altura="2.15rem"
+                            />
+                            <span>Intervalo</span>
+                          </div>
+                          <span className="minhas-aulas-intervalo-horario">
+                            {item.inicio} – {item.fim}
+                          </span>
+                        </motion.article>
+                      );
+                    }
+
+                    const aula = item.aula;
                     const pendente = aula.status === "pendente";
-                    const clicavel = aula.status !== "futura";
+                    const clicavel =
+                      ["pendente", "avaliada"].includes(aula.status) &&
+                      aula.avaliavel !== false;
 
                     const acao = pendente
                       ? abrirAvaliacaoAula
@@ -413,7 +587,10 @@ function CardMinhasAulas({
                         }`}
                         onClick={() => pendente && abrirAvaliacaoAula(aula)}
                         onKeyDown={(e) => {
-                          if (pendente && (e.key === "Enter" || e.key === " ")) {
+                          if (
+                            pendente &&
+                            (e.key === "Enter" || e.key === " ")
+                          ) {
                             e.preventDefault();
                             abrirAvaliacaoAula(aula);
                           }

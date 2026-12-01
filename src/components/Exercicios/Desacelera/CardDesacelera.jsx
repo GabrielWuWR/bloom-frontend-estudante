@@ -212,7 +212,7 @@ function CardDesacelera({ onFinalizar }) {
   const marcadosNaEtapa = itensMarcados[etapaAtual.id] || [];
   const metaAtingida = Boolean(
     etapaAtual.metaContagem &&
-      marcadosNaEtapa.length >= etapaAtual.metaContagem,
+    marcadosNaEtapa.length >= etapaAtual.metaContagem,
   );
 
   const irParaEtapa = (novoIndice) => {
@@ -712,14 +712,24 @@ function CardDesacelera({ onFinalizar }) {
             <motion.div
               key="wrapper-botao-secundario"
               className="wrapperBotaoSecundarioDesacelera"
-              initial={{ width: 0, marginRight: 0, opacity: 0, filter: "blur(6px)" }}
+              initial={{
+                width: 0,
+                marginRight: 0,
+                opacity: 0,
+                filter: "blur(6px)",
+              }}
               animate={{
                 width: "16.5rem",
                 marginRight: "1.25rem",
                 opacity: 1,
                 filter: "blur(0px)",
               }}
-              exit={{ width: 0, marginRight: 0, opacity: 0, filter: "blur(6px)" }}
+              exit={{
+                width: 0,
+                marginRight: 0,
+                opacity: 0,
+                filter: "blur(6px)",
+              }}
               transition={{ duration: 0.72, ease: CURVA_CALMA }}
             >
               <button

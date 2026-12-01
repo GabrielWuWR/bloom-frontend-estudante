@@ -78,11 +78,21 @@
 
 /* Avatar sem foto: duas iniciais do perfil conectado, sem imagens quebradas. */
 .iniciaisFotoPerfil {
-  width: 85%; aspect-ratio: 1; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
+  width: 85%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(145deg, #497351, #254931);
-  color: white; border: 2.5px solid var(--branco);
-  font-size: clamp(1.6rem, 2.2vw, 3rem); font-weight: 800;
-  letter-spacing: .04em; text-shadow: 0 1px 4px #13281b70;
+  color: white;
+  border: 2.5px solid var(--branco);
+  font-size: clamp(1.6rem, 2.2vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 4px #13281b70;
 }
-.iconeFotoPerfil img { aspect-ratio: 1; object-fit: cover; }
+.iconeFotoPerfil img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}

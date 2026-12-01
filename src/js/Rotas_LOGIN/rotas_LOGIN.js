@@ -1,54 +1,72 @@
-import { validarCredenciais, criarSessao, registrarUsuarioExterno } from '../_cache/usuarios.js';
-import { encerrarSessaoLocal, ler } from '../_cache/storage.js';
-
+import {
+  auth,
+  abrirSessao,
+  usuarioAtual,
+  encerrarSessao,
+  post,
+  patch,
+  aluno,
+  consultarSessao,
+} from "../integracao/api.js";
 export async function autenticarUsuario(email, senha) {
-  const usuario = await validarCredenciais(email, senha);
-  return usuario ? criarSessao(usuario) : false;
+  const u = await abrirSessao(
+    await auth("/login", post({ email: email.trim().toLowerCase(), senha })),
+  );
+  if (typeof window !== "undefined") {
+    const k = `bloom:telefone-pendente:${u.id}`;
+    const t = window.localStorage.getItem(k);
+    if (t) {
+      try {
+        await aluno("/perfil", patch({ telefone: t }));
+        window.localStorage.removeItem(k);
+        return consultarSessao();
+      } catch (e) {
+        console.warn("Telefone ainda pendente.");
+      }
+    }
+  }
+  return u;
 }
-
-export function obterUsuarioLogado() {
-  return ler('sessao', null, false);
-}
-
+export const obterUsuarioLogado = usuarioAtual;
 export function sairDaConta() {
-  encerrarSessaoLocal();
+  encerrarSessao();
   return true;
 }
-
-const emailsGooglePermitidos = ['gabriel5678uo@gmail.com', 'marcel.google@gmail.com', 'leonid.google@gmail.com'];
-const emailsFacebookPermitidos = ['gabriel5678uo@facebook.com', 'marcel.facebook@gmail.com', 'leonid.facebook@gmail.com'];
-
-export async function autenticarUsuarioGoogle(token) {
-  if (!token) return { sucesso: false, mensagem: 'Token ausente.' };
+async function social(provider, token) {
   try {
-    const resposta = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-      headers: { Authorization: `Bearer ${token}` }
-    });
-    if (!resposta.ok) throw new Error('Token Google inválido.');
-    const dados = await resposta.json();
-    if (!dados?.email || !emailsGooglePermitidos.includes(dados.email.toLowerCase())) {
-      return { sucesso: false, mensagem: 'Usuário não autorizado na verificação estática.' };
+    const body = {
+      provider,
+      [provider === "Google" ? "id_token" : "access_token"]: token,
+    };
+    let d;
+    try {
+      d = await auth("/login/social", post(body));
+    } catch (e) {
+      if (e.status !== 401 && e.status !== 404) throw e;
+      if (
+        typeof window === "undefined" ||
+        !window.confirm(
+          "Não foi possível entrar com esta conta social. Deseja tentar criar uma nova conta de aluno com este provedor?",
+        )
+      )
+        throw e;
+      await auth("/cadastro/social", post(body));
+      d = await auth("/login/social", post(body));
     }
-    const usuario = registrarUsuarioExterno({ id: dados.sub, email: dados.email, apelido: dados.name, foto: dados.picture }, 'google');
-    return { sucesso: true, usuario };
-  } catch {
-    return { sucesso: false, mensagem: 'Não foi possível validar o token com o Google.' };
+    return { sucesso: true, usuario: await abrirSessao(d) };
+  } catch (e) {
+    return { sucesso: false, mensagem: e.message };
   }
 }
-
-export async function autenticarUsuarioFacebook(token) {
-  if (!token) return { sucesso: false, mensagem: 'Token ausente.' };
-  try {
-    const url = `https://graph.facebook.com/me?fields=id,name,email,picture.type(large)&access_token=${encodeURIComponent(token)}`;
-    const resposta = await fetch(url);
-    if (!resposta.ok) throw new Error('Token Facebook inválido.');
-    const dados = await resposta.json();
-    if (!dados?.email || !emailsFacebookPermitidos.includes(dados.email.toLowerCase())) {
-      return { sucesso: false, mensagem: 'Usuário não autorizado na verificação estática.' };
-    }
-    const usuario = registrarUsuarioExterno({ id: dados.id, email: dados.email, apelido: dados.name, foto: dados.picture?.data?.url }, 'facebook');
-    return { sucesso: true, usuario };
-  } catch {
-    return { sucesso: false, mensagem: 'Não foi possível validar o token com o Facebook.' };
-  }
+export const autenticarUsuarioGoogle = (token) => social("Google", token);
+export const autenticarUsuarioFacebook = (token) => social("Facebook", token);
+export async function cadastrarSocial(provider, token) {
+  await auth(
+    "/cadastro/social",
+    post({
+      provider,
+      [provider === "Google" ? "id_token" : "access_token"]: token,
+    }),
+  );
+  return social(provider, token);
 }

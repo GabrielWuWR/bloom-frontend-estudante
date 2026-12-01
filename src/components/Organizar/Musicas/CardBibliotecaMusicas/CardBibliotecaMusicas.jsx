@@ -64,7 +64,9 @@ function CardBibliotecaMusicas({
     if (categoriaId === "favoritas") {
       return musicasFiltradas.filter((m) => m.favorita);
     }
-    return musicasFiltradas.filter((m) => m.categoria === categoriaId);
+    return musicasFiltradas.filter((m) =>
+      (m.categorias || [m.categoria]).includes(categoriaId),
+    );
   };
 
   const alternarVerTodas = (id) => {

@@ -32,7 +32,8 @@ function CardEsqueciSenha({ irParaLogin, aoEnviarSucesso }) {
       <header className="cabecalhoAut">
         <h1 className="textoGradiente">Recupere seu acesso</h1>
         <p className="textoCabecalho">
-          Insira seu e-mail e enviaremos um código para confirmar sua identidade.
+          Insira seu e-mail e enviaremos um código para confirmar sua
+          identidade.
         </p>
       </header>
       <Input

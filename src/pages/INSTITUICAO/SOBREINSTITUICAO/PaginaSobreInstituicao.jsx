@@ -1,3 +1,6 @@
+import { createPortal } from "react-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import "../../ESTUDAR/ANOTACOES/Anotacoes.css";
 import { useState, useEffect } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 
@@ -10,8 +13,9 @@ import CardSuaParticipacao from "../../../components/Instituicao/CardSuaParticip
 import CardAulasInstituicaoComp from "../../../components/Instituicao/CardAulasInstituicao/cardAulasInstituicao.jsx";
 
 import {
+  sairDaInstituicao,
   obterInstituicaoId,
-  obterNoticiasInstituicao,
+  obterProximosEventosInstituicao,
   obterParticipacaoInstituicao,
   obterAulasInstituicao,
   marcarNoticiaComoLida,
@@ -27,8 +31,13 @@ function Pagina_SobreInstituicao() {
   const [instituicaoDados, setInstituicaoDados] = useState(
     instituicaoEstado || null,
   );
+  const [sairAlvo, setSairAlvo] = useState(null),
+    [saindo, setSaindo] = useState(false),
+    [erroSaida, setErroSaida] = useState("");
   const [participacao, setParticipacao] = useState(null);
   const [aulas, setAulas] = useState([]);
+  const [falhaAulas, setFalhaAulas] = useState(false),
+    [falhaEventos, setFalhaEventos] = useState(false);
   const [noticias, setNoticias] = useState([]);
 
   const [carregandoBanner, setCarregandoBanner] = useState(!instituicaoEstado);
@@ -46,25 +55,37 @@ function Pagina_SobreInstituicao() {
         setCarregandoAulas(true);
         setCarregandoNoticias(true);
 
-        const idAlvo = id ?? instituicaoEstado?.id ?? 1;
+        const idAlvo = id ?? instituicaoEstado?.id ?? null;
 
         let dadosInst = instituicaoEstado;
-        if (dadosInst?.integrado || !dadosInst || Number(dadosInst.id) !== Number(idAlvo)) {
+        if (
+          dadosInst?.integrado ||
+          !dadosInst ||
+          Number(dadosInst.id) !== Number(idAlvo)
+        ) {
           dadosInst = await obterInstituicaoId(idAlvo);
         }
 
-        const [dadosParticipacao, listaAulas, listaNoticias] =
-          await Promise.all([
-            obterParticipacaoInstituicao(dadosInst?.id || idAlvo),
-            obterAulasInstituicao(dadosInst?.id || idAlvo),
-            obterNoticiasInstituicao(dadosInst?.id || idAlvo),
-          ]);
-
+        const resultados = await Promise.allSettled([
+          obterParticipacaoInstituicao(dadosInst?.id || idAlvo),
+          obterAulasInstituicao(dadosInst?.id || idAlvo),
+          obterProximosEventosInstituicao(dadosInst?.id || idAlvo),
+        ]);
         if (ativo) {
-          setInstituicaoDados(dadosInst || null);
-          setParticipacao(dadosParticipacao || null);
-          setAulas(Array.isArray(listaAulas) ? listaAulas : []);
-          setNoticias(Array.isArray(listaNoticias) ? listaNoticias : []);
+          setFalhaAulas(resultados[1].status === "rejected");
+          setFalhaEventos(resultados[2].status === "rejected");
+          setInstituicaoDados(dadosInst);
+          if (resultados[0].status === "fulfilled")
+            setParticipacao(resultados[0].value);
+          if (resultados[1].status === "fulfilled")
+            setAulas(resultados[1].value);
+          if (resultados[2].status === "fulfilled")
+            setNoticias(resultados[2].value);
+          resultados
+            .filter((x) => x.status === "rejected")
+            .forEach((x) =>
+              console.warn("Bloom: recurso institucional", x.reason?.message),
+            );
         }
       } catch (erro) {
         console.error(
@@ -85,8 +106,31 @@ function Pagina_SobreInstituicao() {
     }
 
     carregarDadosPagina();
-    const timer=setInterval(async()=>{try{const alvo=id??instituicaoEstado?.id;if(!alvo)return;const [inst,aulas,news]=await Promise.all([obterInstituicaoId(alvo),obterAulasInstituicao(alvo),obterNoticiasInstituicao(alvo)]);if(ativo){setInstituicaoDados(inst);setAulas(aulas||[]);setNoticias(news||[]);}}catch{}},5000);
-    return () => {clearInterval(timer);
+    let atualizando = false;
+    const timer = setInterval(async () => {
+      if (atualizando || document.hidden) return;
+      atualizando = true;
+      try {
+        const alvo = id ?? instituicaoEstado?.id;
+        if (!alvo) return;
+        const rs = await Promise.allSettled([
+          obterInstituicaoId(alvo),
+          obterAulasInstituicao(alvo),
+          obterProximosEventosInstituicao(alvo),
+        ]);
+        if (ativo) {
+          setFalhaAulas(rs[1].status === "rejected");
+          setFalhaEventos(rs[2].status === "rejected");
+          if (rs[0].status === "fulfilled") setInstituicaoDados(rs[0].value);
+          if (rs[1].status === "fulfilled") setAulas(rs[1].value);
+          if (rs[2].status === "fulfilled") setNoticias(rs[2].value);
+        }
+      } finally {
+        atualizando = false;
+      }
+    }, 20000);
+    return () => {
+      clearInterval(timer);
       ativo = false;
     };
   }, [id, instituicaoEstado]);
@@ -96,17 +140,38 @@ function Pagina_SobreInstituicao() {
   };
 
   const handleRemover = (instituicao) => {
-    console.log("Removendo:", instituicao?.nome);
+    if (instituicao?.id) {
+      setErroSaida("");
+      setSairAlvo(instituicao);
+    }
+  };
+  const fechar = () => {
+    if (!saindo) setSairAlvo(null);
+  };
+  const confirmarSaida = async () => {
+    if (!sairAlvo || saindo) return;
+    setSaindo(true);
+    try {
+      await sairDaInstituicao(sairAlvo.id);
+      setSairAlvo(null);
+      navigate("/instituicao", { replace: true });
+    } catch (e) {
+      setErroSaida(e.message);
+    } finally {
+      setSaindo(false);
+    }
   };
 
   const handleAbrirAula = (aula) => {
-    console.log("Abrindo aula:", aula.nome);
+    navigate("/instituicao/avaliarAulas", {
+      state: { ...location.state, instituicao: instituicaoDados },
+    });
   };
 
   const handleAbrirEvento = async (evento) => {
     if (!evento?.id) return;
 
-    if (evento.nova) {
+    if (!evento.somenteEvento && evento.nova) {
       setNoticias((prev) =>
         prev.map((item) =>
           Number(item.id) === Number(evento.id)
@@ -114,15 +179,20 @@ function Pagina_SobreInstituicao() {
             : item,
         ),
       );
-      await marcarNoticiaComoLida(evento.id);
+      try {
+        await marcarNoticiaComoLida(evento.id);
+      } catch {}
     }
 
-    navigate(`/instituicao/noticias/detalhesNoticia/${evento.id}`, {
-      state: {
-        ...location.state,
-        noticia: { ...evento, nova: false },
+    navigate(
+      `/instituicao/noticias/detalhesNoticia/${evento.id}${evento.somenteEvento ? "?evento=1" : ""}`,
+      {
+        state: {
+          ...location.state,
+          noticia: { ...evento, nova: false },
+        },
       },
-    });
+    );
   };
 
   const handleAbrirEventosInstituicao = () => {
@@ -133,15 +203,74 @@ function Pagina_SobreInstituicao() {
     navigate("/instituicao/noticias", {
       state: {
         ...location.state,
-        instituicaoIdFiltro: Number.isNaN(idInstituicao)
-          ? null
-          : idInstituicao,
+        instituicaoIdFiltro: Number.isNaN(idInstituicao) ? null : idInstituicao,
       },
     });
   };
 
   return (
     <div className="paginaSobreInstiuicao">
+      {createPortal(
+        <AnimatePresence>
+          {sairAlvo && (
+            <motion.div
+              className="backdropModalAnotacoes"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={fechar}
+            >
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="tituloSairInstituicao"
+                className="modalExcluirAnotacoes liquid"
+                initial={{ scale: 0.94, opacity: 0, y: 12 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.94, opacity: 0 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="iconeModalExcluirAnotacoes" aria-hidden="true">
+                  !
+                </div>
+                <h2
+                  className="tituloModalExcluirAnotacoes"
+                  id="tituloSairInstituicao"
+                >
+                  Sair da instituição?
+                </h2>
+                <p className="descricaoModalExcluirAnotacoes">
+                  Você realmente deseja sair de {sairAlvo.nome}? Seu vínculo
+                  será encerrado e você perderá acesso aos recursos
+                  institucionais vinculados.
+                </p>
+                {erroSaida && <p role="alert">{erroSaida}</p>}
+                <div className="acoesModalExcluirAnotacoes">
+                  <button
+                    autoFocus
+                    type="button"
+                    className="botaoCancelarModalAnotacoes liquid"
+                    onClick={fechar}
+                    disabled={saindo}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    className="botaoConfirmarModalAnotacoes"
+                    onClick={confirmarSaida}
+                    disabled={saindo}
+                  >
+                    {saindo ? "Saindo..." : "Sair"}
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body,
+      )}
+
       <div className="containerSecao">
         <Cabecalho voltar={true} />
       </div>
@@ -166,6 +295,7 @@ function Pagina_SobreInstituicao() {
           <div className="container-AulasInstituicao liquid">
             <CardAulasInstituicaoComp
               aulas={aulas}
+              falha={falhaAulas}
               carregando={carregandoAulas}
               onAbrirAula={handleAbrirAula}
             />
@@ -182,6 +312,7 @@ function Pagina_SobreInstituicao() {
           <div className="ContainerProximosRegistros liquid">
             <CardProximosEventos
               eventos={noticias}
+              falha={falhaEventos}
               carregando={carregandoNoticias}
               onAbrirEvento={handleAbrirEvento}
             />

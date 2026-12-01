@@ -38,7 +38,10 @@ function Continue_Onde_Parou({ ondeParou, aoContinuar }) {
             <span className="cardContinueTag">{ondeParou.grupo}</span>
           </div>
 
-          <button className="botaoContinuarEdicao containerVerde" onClick={aoContinuar}>
+          <button
+            className="botaoContinuarEdicao containerVerde"
+            onClick={aoContinuar}
+          >
             <img src={playIcone} alt="" />
             Continuar edição
           </button>

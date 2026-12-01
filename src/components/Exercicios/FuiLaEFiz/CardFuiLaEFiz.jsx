@@ -168,7 +168,8 @@ const ETAPAS_FUI_LA_E_FIZ = {
     etapaBarra: 3,
     totalBarra: 9,
     titulo: "Trabalhar sem ansiedade é muito mais proveitoso.",
-    subtitulo: "Antes de colocar a mão na massa, dê uma olhada na sua ansiedade.",
+    subtitulo:
+      "Antes de colocar a mão na massa, dê uma olhada na sua ansiedade.",
     tipo: "emblema",
     midia: fuiLaEmblemaImg,
     altMidia: "Verificação de ansiedade",
@@ -391,8 +392,7 @@ const ETAPAS_FUI_LA_E_FIZ = {
     altMidia: "Levantar e sentar na cadeira 20 vezes",
     dicaIcone: dicaIcone,
     dicaTitulo: "Dica",
-    dicaTexto:
-      "Mantenha a coluna alinhada e faça cada repetição no seu ritmo.",
+    dicaTexto: "Mantenha a coluna alinhada e faça cada repetição no seu ritmo.",
     botaoPrincipal: {
       texto: "Próximo passo",
       mostrarSeta: true,
@@ -607,7 +607,7 @@ function CardFuiLaEFiz({ onFinalizar }) {
   const marcadosNaEtapa = itensMarcados[etapaAtual.id] || [];
   const metaAtingida = Boolean(
     etapaAtual.metaContagem &&
-      marcadosNaEtapa.length >= etapaAtual.metaContagem,
+    marcadosNaEtapa.length >= etapaAtual.metaContagem,
   );
 
   const etapaCompleta = (() => {
@@ -766,7 +766,9 @@ function CardFuiLaEFiz({ onFinalizar }) {
       ? "Próximo passo"
       : etapaAtual.botaoPrincipal.texto;
 
-  const passosPreenchidos = passosTarefa.filter((p) => p.trim().length > 0).length;
+  const passosPreenchidos = passosTarefa.filter(
+    (p) => p.trim().length > 0,
+  ).length;
 
   return (
     <motion.div
@@ -982,9 +984,7 @@ function CardFuiLaEFiz({ onFinalizar }) {
                       className={`botaoOpcaoMovimentoFuiLaEFiz ${
                         selecionada ? "containerVerde" : "liquid"
                       } ${
-                        selecionada
-                          ? "botaoOpcaoMovimentoFuiLaEFiz--ativa"
-                          : ""
+                        selecionada ? "botaoOpcaoMovimentoFuiLaEFiz--ativa" : ""
                       }`}
                       onClick={() => escolherMovimento(opcao)}
                       initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}

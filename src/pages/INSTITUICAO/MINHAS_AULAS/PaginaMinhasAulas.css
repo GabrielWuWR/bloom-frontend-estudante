@@ -1,276 +1,280 @@
 .paginaMinhasAulas {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    width: 100%;
-    min-height: 0;
-    overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .containerConteudoMinhasAulas {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    flex: 1;
-    gap: 1.8vw;
-    padding-top: 2vh;
-    min-height: 0;
-    width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  flex: 1;
+  gap: 1.8vw;
+  padding-top: 2vh;
+  min-height: 0;
+  width: 100%;
 }
 
 .esquerdaAvaliarAula {
-    flex: 1;
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
-    border-radius: 3vh !important;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  border-radius: 3vh !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .direitaVerHistoricoAula {
-    display: flex;
-    flex-direction: column;
-    flex: 0 0 32%;
-    min-width: 24rem;
-    min-height: 0;
-    height: 100%;
-    padding: 2.2vh 2.4vh;
-    gap: 1.2vh;
-    overflow: hidden;
-    border-radius: 3vh !important;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 32%;
+  min-width: 24rem;
+  min-height: 0;
+  height: 100%;
+  padding: 2.2vh 2.4vh;
+  gap: 1.2vh;
+  overflow: hidden;
+  border-radius: 3vh !important;
 }
 
 .titulo-historico-div-container {
-    display: flex;
-    align-items: center;
-    gap: 1.2vh;
-    width: 100%;
-    flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.2vh;
+  width: 100%;
+  flex-shrink: 0;
 }
 
 .seus-registros-textos {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2vh;
-    min-width: 0;
-    text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2vh;
+  min-width: 0;
+  text-align: left;
 }
 
 .seus-registros-titulo {
-    font-size: 1.5rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 1.1px var(--textoEscuro);
-    margin: 0;
-    line-height: 1.15;
+  font-size: 1.5rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 1.1px var(--textoEscuro);
+  margin: 0;
+  line-height: 1.15;
 }
 
 .seus-registros-subtitulo {
-    font-size: 1rem;
-    color: var(--cinza);
-    -webkit-text-stroke: 0.55px var(--cinza);
-    margin: 0;
+  font-size: 1rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.55px var(--cinza);
+  margin: 0;
 }
 
 .listaHistoricoAulas {
-    flex: 1;
-    min-height: 0;
-    min-width: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding-top: 0.8rem;
-    padding-right: 0.4rem;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 0.8rem;
+  padding-right: 0.4rem;
 }
 
 .historico-vazio {
-    padding: 2rem 1.4rem;
-    border-radius: 2.4vh !important;
-    text-align: center;
-    font-size: 1rem;
-    color: var(--verde);
-    -webkit-text-stroke: 0.55px var(--verde);
+  padding: 2rem 1.4rem;
+  border-radius: 2.4vh !important;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--verde);
+  -webkit-text-stroke: 0.55px var(--verde);
 }
 
 .direitaVerHistoricoAula .conteudoTimeline {
-    position: relative;
-    padding-bottom: 1rem;
+  position: relative;
+  padding-bottom: 1rem;
 }
 
 .direitaVerHistoricoAula .conteudoTimeline::before {
-    content: "";
-    position: absolute;
-    top: 0.8rem;
-    bottom: 1.5rem;
-    left: 0.75rem;
-    width: 2.5px;
-    background-color: rgba(255, 255, 255, 0.55);
-    z-index: 0;
+  content: "";
+  position: absolute;
+  top: 0.8rem;
+  bottom: 1.5rem;
+  left: 0.75rem;
+  width: 2.5px;
+  background-color: rgba(255, 255, 255, 0.55);
+  z-index: 0;
 }
 
 .direitaVerHistoricoAula .cabecalhoTimeline {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1.1rem;
-    position: relative;
-    z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.1rem;
+  position: relative;
+  z-index: 1;
 }
 
 .direitaVerHistoricoAula .marcadorData {
-    position: absolute;
-    left: 0.75rem;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 50% !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-    padding: 0 !important;
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  padding: 0 !important;
 }
 
 .direitaVerHistoricoAula .bolinhaInterna {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background-color: var(--branco);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--branco);
 }
 
 .direitaVerHistoricoAula .textoDataTimeline {
-    font-size: 1.05rem;
-    color: var(--textoEscuro);
-    -webkit-text-stroke: 0.65px var(--textoEscuro);
-    margin: 0;
-    padding-left: 2.4rem;
+  font-size: 1.05rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+  margin: 0;
+  padding-left: 2.4rem;
 }
 
 .direitaVerHistoricoAula .itemTimeline {
-    position: relative;
-    padding-left: 2.4rem;
-    margin-bottom: 1rem;
-    z-index: 1;
+  position: relative;
+  padding-left: 2.4rem;
+  margin-bottom: 1rem;
+  z-index: 1;
 }
 
 .direitaVerHistoricoAula .pontoTimeline {
-    position: absolute;
-    top: 3.1rem;
-    left: 0.75rem;
-    transform: translate(-50%, -50%);
-    width: 0.95rem;
-    height: 0.95rem;
-    border-radius: 50% !important;
-    z-index: 2;
-    padding: 0 !important;
+  position: absolute;
+  top: 3.1rem;
+  left: 0.75rem;
+  transform: translate(-50%, -50%);
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50% !important;
+  z-index: 2;
+  padding: 0 !important;
 }
 
 .direitaVerHistoricoAula .pontoFinalTimeline {
-    position: absolute;
-    bottom: 1.5rem;
-    left: 0.75rem;
-    transform: translate(-50%, 50%);
-    width: 1.1rem;
-    height: 1.1rem;
-    border-radius: 50% !important;
-    z-index: 2;
-    padding: 0 !important;
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0.75rem;
+  transform: translate(-50%, 50%);
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50% !important;
+  z-index: 2;
+  padding: 0 !important;
 }
 
 .historico-skeleton-wrapper {
-    pointer-events: none;
+  pointer-events: none;
 }
 
 .historico-skeleton-data {
-    margin-left: 2.4rem;
-    width: 5.5rem;
-    height: 1.1rem;
+  margin-left: 2.4rem;
+  width: 5.5rem;
+  height: 1.1rem;
 }
 
 .historico-skeleton-card {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 0.9rem 1.2rem;
-    border-radius: 30px !important;
-    width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 30px !important;
+  width: 100%;
 }
 
 .historico-skeleton-onda {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    background: linear-gradient(
-        100deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.45) 50%,
-        transparent 80%
-    );
-    transform: translateX(-120%);
-    animation: deslizarBrilhoHistorico 2.4s infinite ease-in-out;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: deslizarBrilhoHistorico 2.4s infinite ease-in-out;
 }
 
 @keyframes deslizarBrilhoHistorico {
-    0% { transform: translateX(-120%); }
-    100% { transform: translateX(120%); }
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
 }
 
 .historico-skeleton-bloco {
-    background: rgba(255, 255, 255, 0.42);
-    border-radius: 5vh;
+  background: rgba(255, 255, 255, 0.42);
+  border-radius: 5vh;
 }
 
 .historico-skeleton-icone {
-    width: 4.5rem;
-    height: 4.5rem;
-    border-radius: 20px;
-    flex-shrink: 0;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 20px;
+  flex-shrink: 0;
 }
 
 .historico-skeleton-linhas {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
 }
 
 .historico-skeleton-titulo {
-    width: 68%;
-    height: 1.2rem;
+  width: 68%;
+  height: 1.2rem;
 }
 
 .historico-skeleton-texto {
-    width: 92%;
-    height: 0.95rem;
+  width: 92%;
+  height: 0.95rem;
 }
 
 .historico-skeleton-tag {
-    width: 42%;
-    height: 1.6rem;
-    margin-top: 0.2rem;
+  width: 42%;
+  height: 1.6rem;
+  margin-top: 0.2rem;
 }
 
 .containerBotaoFixoHistorico {
-    padding-top: 0.6rem;
-    flex-shrink: 0;
-    display: flex;
-    justify-content: center;
+  padding-top: 0.6rem;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
 }
 
 .botaoVerTodosRegistrosAulas {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.8rem;
-    width: 88%;
-    height: 3.6rem;
-    padding: 0 1.4rem;
-    border-radius: 23px !important;
-    font-size: 1.15rem;
-    color: var(--branco);
-    -webkit-text-stroke: 0.65px var(--branco);
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 88%;
+  height: 3.6rem;
+  padding: 0 1.4rem;
+  border-radius: 23px !important;
+  font-size: 1.15rem;
+  color: var(--branco);
+  -webkit-text-stroke: 0.65px var(--branco);
+  cursor: pointer;
 }

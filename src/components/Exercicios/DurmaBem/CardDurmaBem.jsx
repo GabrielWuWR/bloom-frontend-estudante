@@ -28,8 +28,14 @@ const ETAPAS_DURMA_BEM = [
       { id: "luzes", texto: "Minhas luzes estão apagadas." },
       { id: "tv", texto: "Minha TV está desligada." },
       { id: "barulhos", texto: "Eliminei barulhos incômodos ao meu redor." },
-      { id: "despertador", texto: "Meu despertador de amanhã está programado." },
-      { id: "temperatura", texto: "A temperatura do meu quarto está agradável." },
+      {
+        id: "despertador",
+        texto: "Meu despertador de amanhã está programado.",
+      },
+      {
+        id: "temperatura",
+        texto: "A temperatura do meu quarto está agradável.",
+      },
     ],
     textoBotaoPrincipal: "Próximo passo",
   },
@@ -503,7 +509,10 @@ function CardDurmaBem({ onFinalizar }) {
                         ease: CURVA_CALMA,
                       }}
                     >
-                      <span className="caixaCheckDurmaBem liquid" aria-hidden="true">
+                      <span
+                        className="caixaCheckDurmaBem liquid"
+                        aria-hidden="true"
+                      >
                         <span className="mascaraFundoCheckDurmaBem">
                           <motion.span
                             className="fundoMarcadoCheckDurmaBem containerVerde"

@@ -5,7 +5,9 @@ function formatarDataRelativa(dataString, horaString) {
   try {
     if (!dataString) return "";
 
-    const dataNoticiaZerada = new Date(`${dataString}T00:00:00`);
+    const dataNoticiaZerada = new Date(
+      `${String(dataString).slice(0, 10)}T00:00:00`,
+    );
     if (isNaN(dataNoticiaZerada.getTime())) return "";
 
     const dataAtualZerada = new Date();
@@ -53,15 +55,8 @@ function CardNoticia({ noticia, onAbrir }) {
   );
 
   return (
-    <div
-      className="containerNoticia liquid"
-      onClick={() => onAbrir?.(noticia)}
-    >
-      <img
-        className="fotoNoticia"
-        src={noticia.imagem}
-        alt={tituloNoticia}
-      />
+    <div className="containerNoticia liquid" onClick={() => onAbrir?.(noticia)}>
+      <img className="fotoNoticia" src={noticia.imagem} alt={tituloNoticia} />
 
       <div className="conteudoNoticia">
         <div className="cimaNoticia">

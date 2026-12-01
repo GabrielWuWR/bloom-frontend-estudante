@@ -61,7 +61,7 @@ function Estudar() {
                 <h2>Música</h2>
                 <p>Trilha sonora para o seu foco.</p>
               </div>
-              <button 
+              <button
                 className="botaoAcaoEstudo containerVerde"
                 onClick={() => navigate("/estudar/musicas")}
               >

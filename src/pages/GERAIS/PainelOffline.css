@@ -1,14 +1,72 @@
-.paginaGeralOffline { min-height:100%; width:100%; }
-.conteudoPainelOffline { display:flex; flex-direction:column; gap:1.2rem; padding:1.8rem 2.5rem 4rem; max-width:1100px; margin:auto; }
-.cartaoPainelOffline { padding:1.6rem 1.9rem; border-radius:1.3rem; background:rgba(255,255,255,.07); }
-.cartaoPainelOffline h1 { font-size:clamp(1.5rem,2.5vw,2.25rem); margin:0 0 .7rem; }
-.cartaoPainelOffline h2 {font-size:1.25rem;margin:0 0 .6rem;}
-.cartaoPainelOffline p { line-height:1.55; margin:.45rem 0 1rem; }
-.acoesPainelOffline {display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem;}
-.acoesPainelOffline button,.cartaoPainelOffline>button {border:0;border-radius:.9rem;padding:.9rem 1.2rem;cursor:pointer;font:inherit;font-weight:700;}
-.acoesPainelOffline button:hover,.cartaoPainelOffline>button:hover {filter:brightness(1.08);}
-.itemLido {opacity:.73;}
-.dataPainelOffline {font-size:.85rem;opacity:.78;}
-.avisoPainelOffline {padding:1rem;font-weight:600;}
-.gradePainelOffline {display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;}
-@media(max-width:640px){.conteudoPainelOffline {padding:1rem .9rem 3rem;}.cartaoPainelOffline {padding:1.2rem;}}
+.paginaGeralOffline {
+  min-height: 100%;
+  width: 100%;
+}
+.conteudoPainelOffline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 1.8rem 2.5rem 4rem;
+  max-width: 1100px;
+  margin: auto;
+}
+.cartaoPainelOffline {
+  padding: 1.6rem 1.9rem;
+  border-radius: 1.3rem;
+  background: rgba(255, 255, 255, 0.07);
+}
+.cartaoPainelOffline h1 {
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  margin: 0 0 0.7rem;
+}
+.cartaoPainelOffline h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.6rem;
+}
+.cartaoPainelOffline p {
+  line-height: 1.55;
+  margin: 0.45rem 0 1rem;
+}
+.acoesPainelOffline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.acoesPainelOffline button,
+.cartaoPainelOffline > button {
+  border: 0;
+  border-radius: 0.9rem;
+  padding: 0.9rem 1.2rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.acoesPainelOffline button:hover,
+.cartaoPainelOffline > button:hover {
+  filter: brightness(1.08);
+}
+.itemLido {
+  opacity: 0.73;
+}
+.dataPainelOffline {
+  font-size: 0.85rem;
+  opacity: 0.78;
+}
+.avisoPainelOffline {
+  padding: 1rem;
+  font-weight: 600;
+}
+.gradePainelOffline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 640px) {
+  .conteudoPainelOffline {
+    padding: 1rem 0.9rem 3rem;
+  }
+  .cartaoPainelOffline {
+    padding: 1.2rem;
+  }
+}

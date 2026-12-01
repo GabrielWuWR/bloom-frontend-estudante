@@ -24,6 +24,7 @@ import "./Organizar.css";
 import { NovaentradaDiario } from "../../js/Rotas_ESTUDAR/Registro_DIARIO/rotas_REGISTRO_DIARIO.js";
 import {
   obterAnotacoesRecentes,
+  sincronizarAnotacoes,
   obterOuCriarGrupoRascunhos,
   criarAnotacao,
 } from "../../js/Rotas_ESTUDAR/Anotacoes/rotas_ANOTACOES.js";
@@ -48,6 +49,11 @@ function Organizar() {
     obterAnotacoesRecentes(),
   );
 
+  useEffect(() => {
+    sincronizarAnotacoes()
+      .then(() => setListaAnotacoes(obterAnotacoesRecentes()))
+      .catch(console.error);
+  }, []);
   const exibirNotificacao = (tipo, titulo, texto) => {
     if (timerNotificacaoRef.current) clearTimeout(timerNotificacaoRef.current);
     setNotificacao({ id: Date.now(), tipo, titulo, texto });
@@ -58,7 +64,8 @@ function Organizar() {
 
   useEffect(() => {
     return () => {
-      if (timerNotificacaoRef.current) clearTimeout(timerNotificacaoRef.current);
+      if (timerNotificacaoRef.current)
+        clearTimeout(timerNotificacaoRef.current);
     };
   }, []);
 
@@ -79,9 +86,15 @@ function Organizar() {
       )}&anotacao=${encodeURIComponent(a.id)}`,
     );
 
-  const criarNovaAnotacao = () => {
+  const criarNovaAnotacao = async () => {
     const grupoRascunhos = obterOuCriarGrupoRascunhos();
-    const nova = criarAnotacao(grupoRascunhos.id);
+    let nova;
+    try {
+      nova = await criarAnotacao(grupoRascunhos.id);
+    } catch (e) {
+      window.alert(e.message);
+      return;
+    }
     irParaNota({ ...nova, grupoId: grupoRascunhos.id });
   };
 

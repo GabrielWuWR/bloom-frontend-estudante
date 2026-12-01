@@ -17,7 +17,7 @@ import "./CardMinhasInstituicoes.css";
 const RECURSOS = {
   apoio: { label: "Apoio psicológico", icone: CoracaoIcone },
   avaliacoes: { label: "Avaliações", icone: PranchaIcone },
-  denuncias: { label: "Denúncias", icone: AvisoIcone }
+  denuncias: { label: "Denúncias", icone: AvisoIcone },
 };
 
 const CURVA_SUAVE = [0.22, 1, 0.36, 1];
@@ -73,7 +73,7 @@ function InstituicaoCard({
   carregando = false,
   onAcessar,
   onNotificacoes,
-  onRemover
+  onRemover,
 }) {
   const navigate = useNavigate();
 
@@ -90,13 +90,13 @@ function InstituicaoCard({
     integrantes = 0,
     recursos = [],
     foto,
-    fundo
+    fundo,
   } = instituicao;
 
   const acessarInstituicao = () => {
     onAcessar?.(instituicao);
     navigate("/instituicao/instituicaoSobre", {
-      state: { instituicao }
+      state: { instituicao },
     });
   };
 
@@ -119,11 +119,7 @@ function InstituicaoCard({
       <div className="instituicao-foto-moldura liquid">
         <div className="instituicao-foto-interna">
           {foto ? (
-            <img
-              src={foto}
-              alt={nome}
-              className="instituicao-foto-perfil"
-            />
+            <img src={foto} alt={nome} className="instituicao-foto-perfil" />
           ) : (
             <span className="instituicao-foto-iniciais">
               {obterIniciais(nome)}
@@ -149,7 +145,11 @@ function InstituicaoCard({
               if (!recurso) return null;
               return (
                 <li key={chave} className="instituicao-chip liquid">
-                  <Icone imagem={recurso.icone} largura="3.8vh" altura="3.8vh" />
+                  <Icone
+                    imagem={recurso.icone}
+                    largura="3.8vh"
+                    altura="3.8vh"
+                  />
                   <span>{recurso.label}</span>
                 </li>
               );

@@ -75,7 +75,11 @@ function CardInformacoesEvento({ evento }) {
           </div>
 
           <div className="itemInfoEvento liquid itemInfoEvento--observacoes">
-            <Icone imagem={iconeAvisoNormalSvg} largura="2.5rem" altura="2.5rem" />
+            <Icone
+              imagem={iconeAvisoNormalSvg}
+              largura="2.5rem"
+              altura="2.5rem"
+            />
             <div className="textosItemInfoEvento">
               <span className="rotuloItemInfo">Observações</span>
               <span className="valorItemInfo valorItemInfo--bloco">

@@ -1,5 +1,11 @@
-import { ehContaDemonstracao } from '../_cache/storage.js';
-import { ler, gravar, alterar, novoIdNumerico } from '../_cache/storage.js';
+import { aluno, post, patch, del, urlOriginal } from "../integracao/api.js";
+import {
+  humores,
+  humorVisual,
+  corpoComMidia,
+} from "../integracao/mapeamento.js";
+import { ehContaDemonstracao } from "../_cache/storage.js";
+import { ler, gravar, alterar, novoIdNumerico } from "../_cache/storage.js";
 export const LIMITE_ATIVIDADES_AVISO = 20;
 
 export const ICONE_ESTUDO_PADRAO =
@@ -319,19 +325,22 @@ const PADRAO_DIAS_MOCK = [
     humorPosTarefa: null,
     reflexaoPosTarefa: "",
     imagem: ICONE_PLANTA_PADRAO,
-  }
+  },
 ];
 
-
-
 function normalizarItemTarefa(item, idPadrao, dataPadrao) {
-  const etapasTotais = Math.max(1, Number(item.etapasTotais ?? item.partesTotais ?? 1));
+  const etapasTotais = Math.max(
+    1,
+    Number(item.etapasTotais ?? item.partesTotais ?? 1),
+  );
   const etapasConcluidas = Math.min(
     etapasTotais,
-    Math.max(0, Number(item.etapasConcluidas ?? item.partes ?? 0))
+    Math.max(0, Number(item.etapasConcluidas ?? item.partes ?? 0)),
   );
   const concluida =
-    item.concluida !== undefined ? Boolean(item.concluida) : etapasConcluidas >= etapasTotais;
+    item.concluida !== undefined
+      ? Boolean(item.concluida)
+      : etapasConcluidas >= etapasTotais;
 
   const imagemFinal = item.imagem || item.icone || ICONE_ESTUDO_PADRAO;
   const tituloFinal = item.titulo || item.nome || "Nova tarefa";
@@ -358,87 +367,145 @@ function normalizarItemTarefa(item, idPadrao, dataPadrao) {
   };
 }
 
-function chaveMes(ano, mes) {
-  return `${ano}-${String(mes).padStart(2, '0')}`;
+const caminho = "/calendario/compromissos";
+function visual(c) {
+  const data = String(c.data_e_hora || "");
+  return normalizarItemTarefa(
+    {
+      ...c,
+      id: c.id_compromisso,
+      data: data.slice(0, 10),
+      horario: data.slice(11, 16),
+      etapasTotais: Math.max(1, c.total_etapas),
+      etapasConcluidas: c.etapas_concluidas,
+      concluida: !!c.concluido_em,
+      nivelEstresse: humorVisual(c.humor_antes),
+      expectativaTexto: c.expectativa,
+      humorPosTarefa: c.humor_depois ? humorVisual(c.humor_depois) : null,
+      reflexaoPosTarefa: c.experiencia,
+      imagem: ler("iconesCalendario", {})[c.id_compromisso] || c.icone_url,
+    },
+    c.id_compromisso,
+    data.slice(0, 10),
+  );
 }
-
-function garantirTarefasMes(ano, mes) {
-  const chave = chaveMes(ano, mes);
-  const cache = ler('tarefasCalendario', {});
-  if (Object.prototype.hasOwnProperty.call(cache, chave)) return cache[chave];
-  const hoje = new Date();
-  const dataHoje = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}-${String(hoje.getDate()).padStart(2,'0')}`;
-  const padrao = ehContaDemonstracao() ? PADRAO_DIAS_MOCK.filter(t => t.data?.startsWith(chave)) : [];
-  const atual = ano === hoje.getFullYear() && mes === hoje.getMonth() + 1;
-  if (ehContaDemonstracao() && atual && !padrao.some(t => t.data === dataHoje)) {
-    padrao.push({ data: dataHoje, titulo: 'Estudar React', descricao: 'Revisar hooks e framer-motion.', horario: '14:00', etapasConcluidas: 3, etapasTotais: 5, nivelEstresse: 'bem', imagem: ICONE_ESTUDO_PADRAO });
-    padrao.push({ data: dataHoje, titulo: 'Regar as plantas', descricao: 'Cuidar dos vasos da janela e varanda.', horario: '18:00', etapasConcluidas: 0, etapasTotais: 1, nivelEstresse: 'muitoBem', imagem: ICONE_PLANTA_PADRAO });
-  }
-  const itens = padrao.map((item, idx) => normalizarItemTarefa(item, Number(`${ano}${String(mes).padStart(2,'0')}${idx + 1}`), item.data));
-  gravar('tarefasCalendario', { ...cache, [chave]: itens });
-  return itens;
+async function listar(query = "") {
+  return (await aluno(caminho + query)).compromissos.map(visual);
 }
-
 export async function obterTarefasCalendarioMes(ano, mes) {
-  const tarefas = garantirTarefasMes(Number(ano), Number(mes));
+  const inicio = `${ano}-${String(mes).padStart(2, "0")}-01`;
+  const fim = `${ano}-${String(mes).padStart(2, "0")}-${new Date(ano, mes, 0).getDate()}`;
+  const tarefas = await listar(`?inicio=${inicio}&fim=${fim}`);
   return {
     tarefas,
     totalRegistradasMes: tarefas.length,
-    totalConcluidasMes: tarefas.filter(t => t.concluida).length
+    totalConcluidasMes: tarefas.filter((t) => t.concluida).length,
   };
 }
-
-export async function obterTodasTarefasCalendario() {
-  const hoje = new Date();
-  for (const deslocamento of [-1, 0, 1]) {
-    const ref = new Date(hoje.getFullYear(), hoje.getMonth() + deslocamento, 1);
-    garantirTarefasMes(ref.getFullYear(), ref.getMonth() + 1);
-  }
-  const meses = ler('tarefasCalendario', {});
-  return Object.values(meses).flat().sort((a, b) => (a.data || '').localeCompare(b.data || '') || (a.horario || '').localeCompare(b.horario || ''));
-}
-
+export const obterTodasTarefasCalendario = () => listar();
 export async function obterResumoSemanaReal() {
   const hoje = new Date();
-  const inicio = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - ((hoje.getDay() + 6) % 7));
-  const fim = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + 7);
+  const inicio = new Date(
+    hoje.getFullYear(),
+    hoje.getMonth(),
+    hoje.getDate() - ((hoje.getDay() + 6) % 7),
+  );
+  const fim = new Date(
+    inicio.getFullYear(),
+    inicio.getMonth(),
+    inicio.getDate() + 7,
+  );
   const tarefas = await obterTodasTarefasCalendario();
-  const semana = tarefas.filter(t => {
+  const semana = tarefas.filter((t) => {
     const data = new Date(`${t.data}T12:00:00`);
     return data >= inicio && data < fim;
   });
-  return { atividadesSemanaReal: semana.length ? Math.round(semana.filter(t => t.concluida).length / semana.length * 100) : 0 };
+  return {
+    atividadesSemanaReal: semana.length
+      ? Math.round(
+          (semana.filter((t) => t.concluida).length / semana.length) * 100,
+        )
+      : 0,
+  };
 }
 
-export async function salvarTarefaCalendario(dadosTarefa) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dadosTarefa?.data || '')) throw new Error('A tarefa precisa de uma data no formato AAAA-MM-DD.');
-  const [ano, mes] = dadosTarefa.data.split('-').map(Number);
-  garantirTarefasMes(ano, mes);
-  const id = dadosTarefa.id ?? novoIdNumerico();
-  const nova = normalizarItemTarefa(dadosTarefa, id, dadosTarefa.data);
-  alterar('tarefasCalendario', {}, cache => {
-    // Remover de qualquer mês antes de inserir: suporta mover uma tarefa para outra data.
-    for (const chave of Object.keys(cache)) cache[chave] = cache[chave].filter(t => String(t.id) !== String(id));
-    cache[chaveMes(ano, mes)] = [...(cache[chaveMes(ano, mes)] || []), nova];
-    return cache;
-  });
-  return nova;
+async function salvar(d, editar) {
+  const campos = {
+    titulo: d.titulo || d.nome,
+    data_e_hora: `${d.data} ${d.horario || "14:00"}:00`,
+    descricao: d.descricao || "",
+    expectativa: d.expectativaTexto || "",
+    id_humor_antes: humores[d.nivelEstresse] || 2,
+  };
+  const imagem = d.imagem || d.icone;
+  const upload =
+    imagem &&
+    typeof imagem === "string" &&
+    imagem.startsWith("data:image/") &&
+    !imagem.startsWith("data:image/svg");
+  const iconeLocal =
+    typeof imagem === "string" &&
+    (imagem.startsWith("data:image/svg") ||
+      (/^https?:/.test(imagem) &&
+        !urlOriginal(imagem).includes("/v1/bloom/estudante/arquivos/")));
+  let c = (
+    await aluno(
+      editar ? `${caminho}/${d.id}` : caminho,
+      editar
+        ? patch(
+            upload ? await corpoComMidia(campos, { icone: imagem }) : campos,
+          )
+        : post(
+            upload ? await corpoComMidia(campos, { icone: imagem }) : campos,
+          ),
+    )
+  ).compromisso;
+  const id = c.id_compromisso;
+  const etapas = Array.isArray(c.etapas) ? [...c.etapas] : [];
+  const total = Math.max(0, Number(d.etapasTotais ?? d.partesTotais ?? 1));
+  const concluidas = Math.min(
+    total,
+    Math.max(0, Number(d.etapasConcluidas ?? d.partes ?? 0)),
+  );
+  while (etapas.length < total) {
+    const r = await aluno(`${caminho}/${id}/etapas`, post({}));
+    const etapa = r.etapa;
+    if (!etapa) throw new Error("A API não retornou a etapa criada.");
+    etapas.push(etapa);
+  }
+  while (etapas.length > total) {
+    const e = etapas.pop();
+    await aluno(`${caminho}/${id}/etapas/${e.id_etapa}`, del);
+  }
+  for (let i = 0; i < etapas.length; i++) {
+    const e = etapas[i];
+    if (Boolean(e.concluida) !== i < concluidas)
+      await aluno(
+        `${caminho}/${id}/etapas/${e.id_etapa}`,
+        patch({ concluida: i < concluidas }),
+      );
+  }
+  if (d.concluida && !c.concluido_em)
+    await aluno(
+      `${caminho}/${id}/concluir`,
+      post({
+        experiencia: d.reflexaoPosTarefa || "",
+        id_humor_depois: humores[d.humorPosTarefa] || null,
+      }),
+    );
+  if (upload)
+    alterar("iconesCalendario", {}, (m) => {
+      delete m[id];
+      return m;
+    });
+  else if (iconeLocal)
+    alterar("iconesCalendario", {}, (m) => ({ ...m, [id]: imagem }));
+  c = (await aluno(`${caminho}/${id}`)).compromisso;
+  return visual(c);
 }
-
-export async function atualizarTarefaCalendario(tarefaAtualizada) {
-  if (!tarefaAtualizada?.id) throw new Error('Informe o ID da tarefa a editar.');
-  return salvarTarefaCalendario(tarefaAtualizada);
-}
-
+export const salvarTarefaCalendario = (d) => salvar(d, !!d.id);
+export const atualizarTarefaCalendario = (d) => salvar(d, true);
 export async function excluirTarefaCalendario(id) {
-  let excluida = false;
-  alterar('tarefasCalendario', {}, cache => {
-    for (const chave of Object.keys(cache)) {
-      const antes = cache[chave].length;
-      cache[chave] = cache[chave].filter(t => String(t.id) !== String(id));
-      if (antes !== cache[chave].length) excluida = true;
-    }
-    return cache;
-  });
-  return excluida;
+  await aluno(`${caminho}/${id}`, del);
+  return true;
 }

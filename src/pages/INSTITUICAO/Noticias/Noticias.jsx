@@ -217,8 +217,17 @@ function Noticias() {
       termoBusca ? 250 : 0,
     );
 
-    const atualizacao=setInterval(async()=>{try{const lista=await obterFeedNoticias(termoBusca,instituicoesAplicadasRef.current);if(ativo)setNoticias(lista||[]);}catch{}},5000);
-    return () => {clearInterval(atualizacao);
+    const atualizacao = setInterval(async () => {
+      try {
+        const lista = await obterFeedNoticias(
+          termoBusca,
+          instituicoesAplicadasRef.current,
+        );
+        if (ativo) setNoticias(lista || []);
+      } catch {}
+    }, 5000);
+    return () => {
+      clearInterval(atualizacao);
       ativo = false;
       clearTimeout(timer);
     };
@@ -280,31 +289,23 @@ function Noticias() {
   };
 
   const handleCurtirNoticia = async (noticiaId) => {
-    setNoticias((prev) =>
-      prev.map((item) =>
-        item.id === noticiaId
-          ? {
-              ...item,
-              curtidaPeloUsuario: !item.curtidaPeloUsuario,
-              curtidas: item.curtidas + (item.curtidaPeloUsuario ? -1 : 1),
-            }
-          : item,
-      ),
-    );
-
-    const resposta = await alternarCurtidaNoticia(noticiaId);
-    if (resposta) {
-      setNoticias((prev) =>
-        prev.map((item) =>
-          item.id === noticiaId
-            ? {
-                ...item,
-                curtidas: resposta.curtidas,
-                curtidaPeloUsuario: resposta.curtidaPeloUsuario,
-              }
-            : item,
-        ),
-      );
+    try {
+      const resposta = await alternarCurtidaNoticia(noticiaId);
+      if (resposta) {
+        setNoticias((prev) =>
+          prev.map((item) =>
+            item.id === noticiaId
+              ? {
+                  ...item,
+                  curtidas: resposta.curtidas,
+                  curtidaPeloUsuario: resposta.curtidaPeloUsuario,
+                }
+              : item,
+          ),
+        );
+      }
+    } catch (e) {
+      window.alert(e.message);
     }
   };
 

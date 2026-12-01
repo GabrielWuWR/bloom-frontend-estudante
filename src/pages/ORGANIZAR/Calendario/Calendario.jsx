@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { useSearchParams } from 'react-router-dom';
-import { escutarDadosOffline } from '../../../js/_cache/storage.js';
+import { useSearchParams } from "react-router-dom";
+import { escutarDadosOffline } from "../../../js/_cache/storage.js";
 import { motion, AnimatePresence } from "framer-motion";
 import Cabecalho from "../../../components/Gerais/Cabecalho/Cabecalho";
 import CalendarioBase from "../../../components/Organizar/Calendario/CalendarioBase/CalendarioBase";
@@ -21,18 +21,18 @@ const transicaoPainelDireito = {
 
 function Calendario() {
   const [params] = useSearchParams();
-  const dataDaUrl = params.get('data');
+  const dataDaUrl = params.get("data");
   const [dataSelecionada, setDataSelecionada] = useState(() => {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(dataDaUrl || '')) {
-      const [ano,mes,dia] = dataDaUrl.split('-').map(Number);
-      return new Date(ano, mes-1, dia);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dataDaUrl || "")) {
+      const [ano, mes, dia] = dataDaUrl.split("-").map(Number);
+      return new Date(ano, mes - 1, dia);
     }
     return new Date();
   });
   useEffect(() => {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(dataDaUrl || '')) {
-      const [ano,mes,dia] = dataDaUrl.split('-').map(Number);
-      setDataSelecionada(new Date(ano,mes-1,dia));
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dataDaUrl || "")) {
+      const [ano, mes, dia] = dataDaUrl.split("-").map(Number);
+      setDataSelecionada(new Date(ano, mes - 1, dia));
     }
   }, [dataDaUrl]);
   const [tarefasMes, setTarefasMes] = useState([]);
@@ -63,14 +63,19 @@ function Calendario() {
 
   useEffect(() => {
     let ativo = true;
-    const parar = escutarDadosOffline(recurso => {
-      if(recurso !== 'tarefasCalendario' && recurso !== '*') return;
-      obterTarefasCalendarioMes(anoSelecionado,mesSelecionado).then(res => {
-        if(ativo) setTarefasMes(res?.tarefas || []);
-      }).catch(console.error);
+    const parar = escutarDadosOffline((recurso) => {
+      if (recurso !== "tarefasCalendario" && recurso !== "*") return;
+      obterTarefasCalendarioMes(anoSelecionado, mesSelecionado)
+        .then((res) => {
+          if (ativo) setTarefasMes(res?.tarefas || []);
+        })
+        .catch(console.error);
     });
-    return () => {ativo=false;parar();};
-  }, [anoSelecionado,mesSelecionado]);
+    return () => {
+      ativo = false;
+      parar();
+    };
+  }, [anoSelecionado, mesSelecionado]);
 
   const chaveDataSelecionada = useMemo(() => {
     const y = dataSelecionada.getFullYear();
@@ -94,7 +99,7 @@ function Calendario() {
   const lidarAtualizarTarefa = (tarefaAtualizada) => {
     const atualizarEstado = () => {
       setTarefasMes((prev) =>
-        prev.map((t) => (t.id === tarefaAtualizada.id ? tarefaAtualizada : t))
+        prev.map((t) => (t.id === tarefaAtualizada.id ? tarefaAtualizada : t)),
       );
     };
 
@@ -128,12 +133,12 @@ function Calendario() {
     const novaDataObj = new Date(
       Number(anoStr),
       Number(mesStr) - 1,
-      Number(diaStr)
+      Number(diaStr),
     );
 
     const res = await obterTarefasCalendarioMes(
       novaDataObj.getFullYear(),
-      novaDataObj.getMonth() + 1
+      novaDataObj.getMonth() + 1,
     );
     if (res) {
       setTarefasMes(res.tarefas || []);

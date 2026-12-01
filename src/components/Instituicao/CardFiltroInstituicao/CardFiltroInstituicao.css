@@ -9,7 +9,9 @@
   text-align: left;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.24s ease, filter 0.24s ease;
+  transition:
+    background-color 0.24s ease,
+    filter 0.24s ease;
 }
 
 .cardFiltroInstituicao--selecionada {

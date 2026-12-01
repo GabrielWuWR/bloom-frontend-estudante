@@ -22,6 +22,7 @@ import {
   buscarRegistrosDiario,
   obterInstituicoes,
   obterMarcaPaginas,
+  sincronizarMarcaPaginas,
   salvarMarcaPagina,
   excluirMarcaPagina,
   LISTA_HUMORES,
@@ -49,7 +50,12 @@ function VerRegistrosDiario() {
 
   const [carregandoRegistros, setCarregandoRegistros] = useState(true);
   const [todosRegistros, setTodosRegistros] = useState([]);
-  const [marcaPaginas, setMarcaPaginas] = useState(() => obterMarcaPaginas());
+  const [marcaPaginas, setMarcaPaginas] = useState([]);
+  useEffect(() => {
+    sincronizarMarcaPaginas()
+      .then(setMarcaPaginas)
+      .catch((e) => console.error(e));
+  }, []);
   const [alvoDropAtivo, setAlvoDropAtivo] = useState(null);
   const [marcaPaginaEmEdicao, setMarcaPaginaEmEdicao] = useState(null);
 
@@ -119,7 +125,12 @@ function VerRegistrosDiario() {
           if (pesquisaAtiva) aplicarFiltros();
         }
       }),
-    [pesquisaAtiva, aplicarFiltros, verificarRegistrosSalvos, carregarInstituicoes],
+    [
+      pesquisaAtiva,
+      aplicarFiltros,
+      verificarRegistrosSalvos,
+      carregarInstituicoes,
+    ],
   );
 
   const formatarParaInput = (data) => {
@@ -200,13 +211,13 @@ function VerRegistrosDiario() {
     return livroRef.current?.obterAlvoDrop?.(clientX, clientY) || null;
   }, []);
 
-  const lidarSalvarMarcaPagina = (dados) => {
-    salvarMarcaPagina(dados);
+  const lidarSalvarMarcaPagina = async (dados) => {
+    await salvarMarcaPagina(dados);
     setMarcaPaginas(obterMarcaPaginas());
   };
 
-  const lidarExcluirMarcaPagina = (registroIdOuId) => {
-    excluirMarcaPagina(registroIdOuId);
+  const lidarExcluirMarcaPagina = async (registroIdOuId) => {
+    await excluirMarcaPagina(registroIdOuId);
     setMarcaPaginas(obterMarcaPaginas());
   };
 

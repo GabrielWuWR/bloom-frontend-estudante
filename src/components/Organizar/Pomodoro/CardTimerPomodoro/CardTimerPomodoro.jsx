@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./CardTimerPomodoro.css";
-import { obterEstadoAtualPomodoro, atualizarEstadoAtualPomodoro } from '../../../../js/Rotas_ORGANIZAR/Rotas_POMODORO.js';
+import {
+  obterEstadoAtualPomodoro,
+  atualizarEstadoAtualPomodoro,
+} from "../../../../js/Rotas_ORGANIZAR/Rotas_POMODORO.js";
 import Icone from "../../../Gerais/Icone/Icone";
 import iconePomodoro from "../../../../img/icones/tomateIcone.svg";
 import iconeConfiguracao from "../../../../img/icones/configuracoesIcone.svg";
@@ -142,7 +145,12 @@ function CardTimerPomodoro({
     if (!novoModo) return;
     setModoId(novoModoId);
     setSegundosRestantes(novoModo.duracaoTotal);
-    atualizarEstadoAtualPomodoro({modoAtual:novoModoId, tempoRestante:novoModo.duracaoTotal,tempoTotal:novoModo.duracaoTotal,rodando:false});
+    atualizarEstadoAtualPomodoro({
+      modoAtual: novoModoId,
+      tempoRestante: novoModo.duracaoTotal,
+      tempoTotal: novoModo.duracaoTotal,
+      rodando: false,
+    });
     setRodandoInterno(false);
     if (onPausar) onPausar();
   };
@@ -166,16 +174,23 @@ function CardTimerPomodoro({
         setSegundosRestantes(estado.tempoRestante);
         setModoId(estado.modoAtual);
         if (estado.cicloAtual) setCicloAtual(estado.cicloAtual);
-      } catch (erro) { console.error('Falha ao sincronizar Pomodoro:',erro); }
+      } catch (erro) {
+        console.error("Falha ao sincronizar Pomodoro:", erro);
+      }
     };
     atualizarTela();
     const intervalo = setInterval(atualizarTela, 500);
-    return () => { ativo=false; clearInterval(intervalo); };
+    return () => {
+      ativo = false;
+      clearInterval(intervalo);
+    };
   }, []);
 
   const fracaoDecorrida =
-    (modoAtual.duracaoTotal - segundosRestantes) / Math.max(1,modoAtual.duracaoTotal);
-  const fracaoRestante = segundosRestantes / Math.max(1,modoAtual.duracaoTotal);
+    (modoAtual.duracaoTotal - segundosRestantes) /
+    Math.max(1, modoAtual.duracaoTotal);
+  const fracaoRestante =
+    segundosRestantes / Math.max(1, modoAtual.duracaoTotal);
 
   const progressoCircular = isFoco
     ? Math.min(100, Math.max(0, fracaoDecorrida * 100))

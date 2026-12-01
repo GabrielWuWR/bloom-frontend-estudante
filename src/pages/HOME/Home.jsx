@@ -35,31 +35,22 @@ function Home() {
   const location = useLocation();
   const navegar = useNavigate();
 
-  const animacaoJaTocou = sessionStorage.getItem("animacaoHomeTocou") === "true";
-  const dadosJaCarregados = sessionStorage.getItem("dadosHomeCarregados") === "true";
+  const animacaoJaTocou =
+    sessionStorage.getItem("animacaoHomeTocou") === "true";
+  const dadosJaCarregados =
+    sessionStorage.getItem("dadosHomeCarregados") === "true";
 
-  const usuarioSalvo = useMemo(() => {
-    try {
-      const salvo = localStorage.getItem("usuarioBloom");
-      return salvo ? JSON.parse(salvo) : null;
-    } catch {
-      return null;
-    }
-  }, []);
-
-  const usuarioBruto = obterUsuarioLogado() || location.state?.usuario || usuarioSalvo || {};
+  const usuarioBruto = obterUsuarioLogado() || {};
   const usuario = {
     apelido: usuarioBruto.apelido,
-    foto:
-      usuarioBruto.foto ||
-      usuarioBruto.imagem ||
-      usuarioBruto.avatar
+    foto: usuarioBruto.foto || usuarioBruto.imagem || usuarioBruto.avatar,
   };
 
   const textoCompleto = "Vamos conversar?";
   const [textoDigitado, setTextoDigitado] = useState("");
   const [estaComMouse, setEstaComMouse] = useState(false);
-  const [mostrarChuvaFolhasHome, setMostrarChuvaFolhasHome] = useState(!animacaoJaTocou);
+  const [mostrarChuvaFolhasHome, setMostrarChuvaFolhasHome] =
+    useState(!animacaoJaTocou);
 
   const [carregandoAPI, setCarregandoAPI] = useState(!dadosJaCarregados);
 
@@ -81,7 +72,7 @@ function Home() {
           blur: primeiroPlano ? "blur(3px)" : "none",
         };
       }),
-    []
+    [],
   );
 
   const bolhasChegada = useMemo(
@@ -93,7 +84,7 @@ function Home() {
         duracao: 2.0 + Math.random() * 1.3,
         atraso: Math.random() * 0.4,
       })),
-    []
+    [],
   );
 
   useEffect(() => {
@@ -286,7 +277,10 @@ function Home() {
             </div>
             <div className="ghostCorpoSimples">
               <div className="ghostBarraConteudoSimples" />
-              <div className="ghostBarraConteudoSimples" style={{ width: "65%" }} />
+              <div
+                className="ghostBarraConteudoSimples"
+                style={{ width: "65%" }}
+              />
             </div>
           </div>
           <div style={{ opacity: carregandoAPI ? 0 : 1, height: "100%" }}>
@@ -315,7 +309,10 @@ function Home() {
             </div>
             <div className="ghostCorpoSimples">
               <div className="ghostBarraConteudoSimples" />
-              <div className="ghostBarraConteudoSimples" style={{ width: "70%" }} />
+              <div
+                className="ghostBarraConteudoSimples"
+                style={{ width: "70%" }}
+              />
             </div>
           </div>
           <div style={{ opacity: carregandoAPI ? 0 : 1, height: "100%" }}>
@@ -346,7 +343,10 @@ function Home() {
               <div className="ghostBarraConteudoSimples" />
               <div className="ghostBarraConteudoSimples" />
               <div className="ghostBarraConteudoSimples" />
-              <div className="ghostBarraConteudoSimples" style={{ width: "55%" }} />
+              <div
+                className="ghostBarraConteudoSimples"
+                style={{ width: "55%" }}
+              />
             </div>
           </div>
           <div style={{ opacity: carregandoAPI ? 0 : 1, height: "100%" }}>
@@ -377,10 +377,19 @@ function Home() {
               </div>
               <div className="ghostCorpoSimples">
                 <div className="ghostBarraConteudoSimples" />
-                <div className="ghostBarraConteudoSimples" style={{ width: "80%" }} />
+                <div
+                  className="ghostBarraConteudoSimples"
+                  style={{ width: "80%" }}
+                />
               </div>
             </div>
-            <div style={{ opacity: carregandoAPI ? 0 : 1, height: "100%", width: "100%" }}>
+            <div
+              style={{
+                opacity: carregandoAPI ? 0 : 1,
+                height: "100%",
+                width: "100%",
+              }}
+            >
               <CardCalendarioTarefas />
             </div>
           </div>
@@ -413,10 +422,10 @@ function Home() {
                 </motion.div>
               )}
             </AnimatePresence>
-            <img 
-               src={fotoCapivara} 
-               alt="Mascote Capivara" 
-               onClick={() => navegar('/home/chatbot')}
+            <img
+              src={fotoCapivara}
+              alt="Mascote Capivara"
+              onClick={() => navegar("/home/chatbot")}
             />
           </div>
         </motion.div>

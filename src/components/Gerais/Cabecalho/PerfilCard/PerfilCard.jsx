@@ -1,5 +1,11 @@
-import { sairDaConta, obterUsuarioLogado } from '../../../../js/Rotas_LOGIN/rotas_LOGIN.js';
-import { iniciaisDoUsuario, fotoDoUsuario } from '../../../../js/_cache/perfil.js';
+import {
+  sairDaConta,
+  obterUsuarioLogado,
+} from "../../../../js/Rotas_LOGIN/rotas_LOGIN.js";
+import {
+  iniciaisDoUsuario,
+  fotoDoUsuario,
+} from "../../../../js/_cache/perfil.js";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./PerfilCard.css";
@@ -28,16 +34,25 @@ function Relogio() {
 
 function PerfilCard({ foto }) {
   const navigate = useNavigate();
-  const [usuarioSalvo, setUsuarioSalvo] = useState(() => obterUsuarioLogado() || {});
+  const [usuarioSalvo, setUsuarioSalvo] = useState(
+    () => obterUsuarioLogado() || {},
+  );
   const [fotoFalhou, setFotoFalhou] = useState(false);
   useEffect(() => {
     // Não usar a imagem de outra conta ao alternar usuários na mesma aba.
-    const carregar = () => { setUsuarioSalvo(obterUsuarioLogado() || {}); setFotoFalhou(false); };
-    const ouvir = (e) => { if (e.detail?.recurso === 'sessao' || e.detail?.recurso === '*') carregar(); };
-    window.addEventListener('dadosOfflineAtualizados', ouvir);
-    return () => window.removeEventListener('dadosOfflineAtualizados', ouvir);
+    const carregar = () => {
+      setUsuarioSalvo(obterUsuarioLogado() || {});
+      setFotoFalhou(false);
+    };
+    const ouvir = (e) => {
+      if (e.detail?.recurso === "sessao" || e.detail?.recurso === "*")
+        carregar();
+    };
+    window.addEventListener("dadosOfflineAtualizados", ouvir);
+    return () => window.removeEventListener("dadosOfflineAtualizados", ouvir);
   }, []);
-  const fotoFinal = fotoDoUsuario(usuarioSalvo) || (foto && !usuarioSalvo?.id ? foto : null);
+  const fotoFinal =
+    fotoDoUsuario(usuarioSalvo) || (foto && !usuarioSalvo?.id ? foto : null);
   const letrasPerfil = iniciaisDoUsuario(usuarioSalvo);
 
   const handleSair = () => {
@@ -52,17 +67,16 @@ function PerfilCard({ foto }) {
     const escutarTeclado = (e) => {
       const pressionouAltS = e.altKey && e.key.toLowerCase() === "s";
       const pressionouCmdS = e.metaKey && e.key.toLowerCase() === "s";
-  
+
       if (pressionouAltS || pressionouCmdS) {
         e.preventDefault();
         handleSair();
       }
     };
-  
+
     window.addEventListener("keydown", escutarTeclado);
     return () => window.removeEventListener("keydown", escutarTeclado);
   }, []);
-  
 
   const dataAtual = new Date();
   const dia = String(dataAtual.getDate()).padStart(2, "0");
@@ -101,10 +115,18 @@ function PerfilCard({ foto }) {
 
       <div className="iconeFotoPerfil liquid" style={{ position: "relative" }}>
         {fotoFinal && !fotoFalhou ? (
-          <img src={fotoFinal} alt="Foto do perfil" referrerPolicy="no-referrer"
-            onError={() => setFotoFalhou(true)} />
+          <img
+            src={fotoFinal}
+            alt="Foto do perfil"
+            referrerPolicy="no-referrer"
+            onError={() => setFotoFalhou(true)}
+          />
         ) : (
-          <span className="iniciaisFotoPerfil" role="img" aria-label={`Perfil de ${usuarioSalvo.nome || usuarioSalvo.apelido || 'usuário'}`}>
+          <span
+            className="iniciaisFotoPerfil"
+            role="img"
+            aria-label={`Perfil de ${usuarioSalvo.nome || usuarioSalvo.apelido || "usuário"}`}
+          >
             {letrasPerfil}
           </span>
         )}

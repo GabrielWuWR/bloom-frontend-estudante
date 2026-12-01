@@ -19,9 +19,9 @@ function CardMomentoBloom() {
     const dados = await obterFraseAleatoria();
 
     if (dados && dados.frase) {
-        setFraseCompleta(dados.frase);
+      setFraseCompleta(dados.frase);
     } else {
-        setFraseCompleta(
+      setFraseCompleta(
         "Se você mergulhar uma passa em um suco de uva ela vira uma uva?",
       );
     }

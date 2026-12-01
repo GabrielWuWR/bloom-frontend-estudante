@@ -642,3 +642,5 @@
   color: var(--verde);
   -webkit-text-stroke: 0.38px var(--verde);
 }
+.iniciaisDenunciaChat { width:100%; height:100%; border-radius:50% !important; display:grid; place-items:center; color:var(--branco); font-size:.85rem; }
+.erroDenunciaChat { margin:.5rem 0; padding:.65rem 1rem; border-radius:1rem !important; color:var(--textoEscuro); text-align:center; }

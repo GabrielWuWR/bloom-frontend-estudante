@@ -36,6 +36,7 @@ function CardComentario({
   onIrParaComentario,
 }) {
   const [expandido, setExpandido] = useState(false);
+  const [fotoCitacaoComErro, setFotoCitacaoComErro] = useState("");
   const [temMaisConteudo, setTemMaisConteudo] = useState(false);
   const [alturaTotal, setAlturaTotal] = useState(0);
   const [particulasCoracao, setParticulasCoracao] = useState([]);
@@ -155,18 +156,23 @@ function CardComentario({
               type="button"
               className="caixaCitacaoResposta liquid"
               onClick={() => onIrParaComentario?.(citacao.id)}
-              title="Ver comentário original"
+              disabled={citacao.disponivel === false}
+              title={citacao.disponivel === false ? "Comentário original indisponível" : "Ver comentário original"}
             >
               <div className="avatarCitacaoResposta">
-                {citacao.autorFoto ? (
-                  <img src={citacao.autorFoto} alt={citacao.autorNome} />
+                {citacao.autorFoto && fotoCitacaoComErro !== citacao.autorFoto ? (
+                  <img src={citacao.autorFoto} alt={citacao.autorNome}
+                    onError={() => setFotoCitacaoComErro(citacao.autorFoto)} />
                 ) : (
                   <span className="iniciaisCitacaoResposta containerVerde">
                     {obterIniciais(citacao.autorNome || "US")}
                   </span>
                 )}
               </div>
-              <p className="textoCitacaoResposta">{citacao.texto}</p>
+              <div className="conteudoCitacaoResposta">
+                {citacao.autorNome && <strong className="nomeCitacaoResposta">{citacao.autorNome}</strong>}
+                <p className="textoCitacaoResposta">{citacao.texto}</p>
+              </div>
             </button>
           </div>
         )}
@@ -225,13 +231,13 @@ function CardComentario({
         </div>
 
         <div className="rodapeComentarioNoticia">
-          <button
+          {onResponder && <button
             type="button"
             className="botaoResponderComentario"
             onClick={() => onResponder?.(comentario)}
           >
             Responder
-          </button>
+          </button>}
 
           <button
             type="button"

@@ -90,7 +90,7 @@ function CardCalendarioTarefas() {
 
     const atualizarEstado = () => {
       setListaTarefas((prev) =>
-        prev.map((t) => (t.id === normalizada.id ? normalizada : t))
+        prev.map((t) => (t.id === normalizada.id ? normalizada : t)),
       );
     };
 

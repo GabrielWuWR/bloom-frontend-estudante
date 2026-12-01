@@ -32,7 +32,6 @@ function CardCadastro({ irParaLogin }) {
     realizarCadastro,
   } = AutenticacaoCadastro(() => {
     // Após o cadastro, solicite login. Nunca coloque a senha digitada no perfil visual.
-    localStorage.removeItem("usuarioBloom");
   }, irParaLogin);
 
   return (
@@ -138,7 +137,7 @@ function CardCadastro({ irParaLogin }) {
                   nome || email || telefone || senha || repetirSenha;
                 if (temDados) {
                   const confirmar = window.confirm(
-                    "Se você sair agora, os dados preenchidos serão perdidos. Deseja continuar?"
+                    "Se você sair agora, os dados preenchidos serão perdidos. Deseja continuar?",
                   );
                   if (confirmar) irParaLogin();
                 } else {

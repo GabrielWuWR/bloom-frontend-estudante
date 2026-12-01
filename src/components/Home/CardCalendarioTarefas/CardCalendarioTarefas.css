@@ -149,7 +149,7 @@
 .gradeDias {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  grid-template-rows: repeat(auto-fit, minmax(0, 1fr)); 
+  grid-template-rows: repeat(auto-fit, minmax(0, 1fr));
   flex: 1;
   gap: 2px;
   text-align: center;
@@ -196,7 +196,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  aspect-ratio: 1/1; 
+  aspect-ratio: 1/1;
   margin: auto;
   border-radius: 50%;
   font-size: clamp(0.9rem, 2.5vh, 1.05rem);
@@ -204,7 +204,9 @@
   cursor: pointer;
   color: #21352a;
   -webkit-text-stroke: 0.3px #21352a;
-  transition: color 0.2s, background-color 0.2s;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
 }
 
 .diaCalendario::before {
@@ -333,13 +335,15 @@
   border-radius: 50%;
   background: linear-gradient(135deg, #ffe066 0%, #f59f00 100%);
   box-shadow: 0 0 5px rgba(245, 159, 0, 0.85);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .diaCalendario.selecionado .indicadorFeriado {
   background: #ffe066;
   box-shadow: 0 0 6px rgba(255, 224, 102, 1);
-  transform: translateX(-50%) scale(1.15); 
+  transform: translateX(-50%) scale(1.15);
 }
 
 .containerTarefas {
@@ -436,7 +440,9 @@
   gap: 0.5rem;
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform 0.2s ease, filter 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
 }
 
 .botaoNovaTarefa img {

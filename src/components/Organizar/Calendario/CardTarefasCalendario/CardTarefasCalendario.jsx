@@ -22,7 +22,10 @@ const MAPA_HUMORES = {
   bem: { img: humorBem, label: "Leve / Bem" },
   normal: { img: humorNormal, label: "Moderada / Normal" },
   naoMuitoBem: { img: humorNaoMuitoBem, label: "Cansativa / Não muito bem" },
-  sobrecarregado: { img: humorSobrecarregado, label: "Estressante / Sobrecarregado" },
+  sobrecarregado: {
+    img: humorSobrecarregado,
+    label: "Estressante / Sobrecarregado",
+  },
 };
 
 const DIAS_SEMANA_EXTENSO = [
@@ -52,7 +55,11 @@ const MESES_NOMES = [
 
 function obterTituloContextualDia(dataAlvo) {
   const hoje = new Date();
-  const dAlvo = new Date(dataAlvo.getFullYear(), dataAlvo.getMonth(), dataAlvo.getDate());
+  const dAlvo = new Date(
+    dataAlvo.getFullYear(),
+    dataAlvo.getMonth(),
+    dataAlvo.getDate(),
+  );
   const dHoje = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
   const diff = Math.round((dAlvo - dHoje) / (1000 * 60 * 60 * 24));
 
@@ -72,7 +79,7 @@ function ItemTarefaCalendario({
 }) {
   const [etapas, setEtapas] = useState(tarefa.etapasConcluidas);
   const [concluido, setConcluido] = useState(
-    tarefa.etapasConcluidas === tarefa.etapasTotais
+    tarefa.etapasConcluidas === tarefa.etapasTotais,
   );
   const [offsetY, setOffsetY] = useState(0);
 
@@ -239,7 +246,10 @@ function ItemTarefaCalendario({
                     onChange={handleToggleCheckbox}
                   />
                   <div className="boxCheckVirtualCalendario">
-                    <svg className="svgCheckDesenhadoCalendario" viewBox="0 0 24 24">
+                    <svg
+                      className="svgCheckDesenhadoCalendario"
+                      viewBox="0 0 24 24"
+                    >
                       <path d="M7 13 L10 16 L18 8" />
                     </svg>
                   </div>
@@ -261,7 +271,10 @@ function ItemTarefaCalendario({
                     onChange={handleToggleCheckbox}
                   />
                   <div className="boxCheckVirtualCalendario">
-                    <svg className="svgCheckDesenhadoCalendario" viewBox="0 0 24 24">
+                    <svg
+                      className="svgCheckDesenhadoCalendario"
+                      viewBox="0 0 24 24"
+                    >
                       <path d="M7 13 L10 16 L18 8" />
                     </svg>
                   </div>
@@ -273,7 +286,9 @@ function ItemTarefaCalendario({
         </div>
 
         <div className="linhaInferiorItemCalendario">
-          <div className={`pilulaStatusTarefaCalendario liquid ${statusInfo.classe}`}>
+          <div
+            className={`pilulaStatusTarefaCalendario liquid ${statusInfo.classe}`}
+          >
             <span className="pontoStatusTarefa" />
             <span>{statusInfo.texto}</span>
           </div>
@@ -316,7 +331,7 @@ function CardTarefasCalendario({
 }) {
   const tituloContextual = useMemo(
     () => obterTituloContextualDia(dataSelecionada),
-    [dataSelecionada]
+    [dataSelecionada],
   );
 
   const subtituloDataExtenso = useMemo(() => {
@@ -336,7 +351,7 @@ function CardTarefasCalendario({
       .find(
         (f) =>
           (f.type === "public" || f.type === "optional") &&
-          f.date.substring(0, 10) === `${ano}-${m}-${d}`
+          f.date.substring(0, 10) === `${ano}-${m}-${d}`,
       );
     return encontrado ? encontrado.name : null;
   }, [dataSelecionada]);

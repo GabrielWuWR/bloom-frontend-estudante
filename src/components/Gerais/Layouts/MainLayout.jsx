@@ -12,7 +12,9 @@ function MainLayout() {
   const location = useLocation();
   const currentOutlet = useOutlet();
 
-  useEffect(() => { registrarRotaVisitada(location.pathname); }, [location.pathname]);
+  useEffect(() => {
+    registrarRotaVisitada(location.pathname);
+  }, [location.pathname]);
 
   const rotaAtual = location.pathname.replace(/\/+$/, "");
   const ROTAS_TELA_CHEIA = [

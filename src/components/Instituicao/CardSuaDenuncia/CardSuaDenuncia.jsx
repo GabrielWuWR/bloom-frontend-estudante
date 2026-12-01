@@ -3,7 +3,13 @@ import "./CardSuaDenuncia.css";
 function IconeCaso({ concluida }) {
   if (concluida) {
     return (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path
           fillRule="evenodd"
           clipRule="evenodd"
@@ -14,7 +20,13 @@ function IconeCaso({ concluida }) {
   }
 
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="currentColor"
+      aria-hidden="true"
+    >
       <path d="M4.5 4.5A2.5 2.5 0 0 0 2 7v8.5A2.5 2.5 0 0 0 4.5 18H7v3l4.2-3h8.3a2.5 2.5 0 0 0 2.5-2.5V7a2.5 2.5 0 0 0-2.5-2.5h-15zm3.3 5h8.4v1.8H7.8V9.5zm0 3.4h5.6v1.8H7.8v-1.8z" />
     </svg>
   );
@@ -45,9 +57,7 @@ function CardSuaDenuncia({ denuncia, onClick }) {
 
   const subtituloEstado =
     denuncia.descricaoStatus ||
-    (concluida
-      ? "Atendimento encerrado"
-      : "Acompanhamento ativo com a equipe");
+    (concluida ? "Atendimento encerrado" : "Acompanhamento ativo com a equipe");
 
   return (
     <button
