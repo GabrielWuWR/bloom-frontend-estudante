@@ -1,16 +1,107 @@
-.containerAcessoRapido {
-  position: fixed;
-  bottom: 0;
-  right: 0;
-  z-index: 50; /* Z-index alto para ficar sobre tudo */
-}
-
 .overlayAcessoRapido {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.25); /* Escurece o fundo */
-  z-index: 40;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(24, 52, 42, 0.24) 0%,
+    rgba(14, 30, 24, 0.46) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 45;
+}
+
+.containerAcessoRapido {
+  position: fixed;
+  right: 1.8rem;
+  bottom: 1.8rem;
+  z-index: 50;
+}
+
+.camadaMenuCentral {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hubAcessoRapido {
+  position: relative;
+  width: 23rem;
+  height: 23rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.ondaAberturaHub {
+  position: absolute;
+  width: 17rem;
+  height: 17rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 36px rgba(176, 224, 152, 0.35);
+  pointer-events: none;
+}
+
+.anelOrbitaHub {
+  position: absolute;
+  width: 16.5rem;
+  height: 16.5rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 68%,
+    transparent 100%
+  );
+  box-shadow:
+    inset 0 0 28px rgba(255, 255, 255, 0.2),
+    0 18px 44px rgba(14, 32, 26, 0.16);
+  pointer-events: none;
+}
+
+.anelInternoHub {
+  position: absolute;
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.38);
+  pointer-events: none;
+}
+
+.botaoFecharHub {
+  position: relative;
+  z-index: 5;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0.42rem;
+  border: none;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.nucleoFecharHub {
+  width: 100%;
+  height: 100%;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--branco);
+}
+
+.nucleoFecharHub svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: block;
 }

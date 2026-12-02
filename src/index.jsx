@@ -5,6 +5,8 @@ import Conquistas from "./pages/GERAIS/Conquistas.jsx";
 import Notificacoes from "./pages/GERAIS/Notificacoes.jsx";
 import Configuracoes from "./pages/GERAIS/Configuracoes.jsx";
 import { createRoot } from "react-dom/client";
+import WidgetsAcessibilidade from "./components/Gerais/Acessibilidade/WidgetsAcessibilidade.jsx";
+
 import {
   BrowserRouter,
   Routes,
@@ -102,6 +104,7 @@ const RotaLogin = () => {
 createRoot(document.getElementById("root")).render(
   <GoogleOAuthProvider clientId={googleClientId}>
     <BrowserRouter>
+      <WidgetsAcessibilidade />
       <Routes>
         <Route path="/" element={<RotaInicial />} />
 

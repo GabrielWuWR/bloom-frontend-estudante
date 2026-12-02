@@ -1,23 +1,58 @@
 .containerBotaoAcessoRapido {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.1rem;
+  height: 4.1rem;
+  padding: 0.4rem;
+  border: none;
+  border-radius: 50% !important;
   cursor: pointer;
+  box-sizing: border-box;
+}
+
+.pulsoBotaoAcessoRapido {
   position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 4.5rem;
-  height: 4.5rem;
+  inset: 0.14rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(72, 134, 96, 0.4);
+  animation: pulsoAcessoRapido 3s ease-in-out infinite;
+  pointer-events: none;
+}
 
-  /* O pulo do gato: Arredonda o topo-esquerdo e deixa o inferior-direito zerado */
-  border-radius: 35px 0 0 0;
-  border-bottom-right-radius: 0;
+@keyframes pulsoAcessoRapido {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.75;
+  }
+}
 
+.nucleoBotaoAcessoRapido {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% !important;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 50; /* Acima de tudo */
-  padding-top: 0.8rem; /* Ajuste fino pra centralizar a seta no espaço não cortado */
-  padding-left: 0.8rem;
+  color: var(--branco);
 }
 
-.containerBotaoAcessoRapido img {
-  width: 1.5rem;
+.iconeBotaoAcessoRapido {
+  width: 1.45rem;
+  height: 1.45rem;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulsoBotaoAcessoRapido {
+    animation: none;
+  }
 }

@@ -1,39 +1,50 @@
 .containerOpcao {
   position: absolute;
-  bottom: 1rem; /* Ponto de origem próximo ao botão */
-  right: 1rem;
+  top: 50%;
+  left: 50%;
+  width: 6.2rem;
+  height: 6.2rem;
+  margin-left: -3.1rem;
+  margin-top: -3.1rem;
+  padding: 0.55rem 0.45rem;
+  border: none;
+  border-radius: 50% !important;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  justify-content: center;
+  gap: 0.32rem;
+  font-family: inherit;
   cursor: pointer;
-  z-index: 45;
-}
-
-.nomeOpcaoFlutuante {
-  padding: 0.5rem 1rem;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 500;
-  white-space: nowrap;
-  /* A classe 'liquid' que você já possui vai cuidar do fundo, blur e sombras aqui */
+  z-index: 4;
+  box-sizing: border-box;
 }
 
 .iconeOpcaoAcessoRapido {
-  background: var(--cor-tema); /* Usa a cor dinâmica mantendo o estilo liquid */
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 50%;
+  background: var(--cor-tema);
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  transition: transform 0.2s ease;
-}
-
-.containerOpcao:hover .iconeOpcaoAcessoRapido {
-  transform: scale(1.1); /* Um pequeno zoom no hover sempre vai bem */
+  flex-shrink: 0;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 2px 8px rgba(20, 42, 34, 0.08);
 }
 
 .iconeOpcaoAcessoRapido img {
-  width: 1.8rem;
+  width: 1.45rem;
+  height: 1.45rem;
   object-fit: contain;
+  display: block;
+}
+
+.nomeOpcaoFlutuante {
+  font-size: 0.78rem;
+  line-height: 1.1;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.45px var(--textoEscuro);
+  white-space: nowrap;
 }

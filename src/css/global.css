@@ -175,3 +175,7 @@ html {
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 1px transparent;
 }
+
+.asw-menu-btn {
+  z-index: 44 !important;
+}

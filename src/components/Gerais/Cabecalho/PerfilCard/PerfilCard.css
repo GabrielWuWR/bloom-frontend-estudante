@@ -38,7 +38,7 @@
 
 .iconeFotoPerfil {
   border-radius: 100%;
-  width: 8rem;
+  width: 90px;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
@@ -48,6 +48,8 @@
 
 .iconeFotoPerfil img {
   width: 85%;
+  aspect-ratio: 1;
+  object-fit: cover;
   border-radius: 100%;
   border: 2.5px solid var(--branco);
 }
@@ -76,7 +78,6 @@
     4px 22px 45px rgba(0, 0, 0, 0.1);
 }
 
-/* Avatar sem foto: duas iniciais do perfil conectado, sem imagens quebradas. */
 .iniciaisFotoPerfil {
   width: 85%;
   aspect-ratio: 1;
@@ -87,12 +88,535 @@
   background: linear-gradient(145deg, #497351, #254931);
   color: white;
   border: 2.5px solid var(--branco);
-  font-size: clamp(1.6rem, 2.2vw, 3rem);
+  font-size: clamp(1.6rem, 1.2vw, 3rem);
   font-weight: 800;
   letter-spacing: 0.04em;
   text-shadow: 0 1px 4px #13281b70;
 }
-.iconeFotoPerfil img {
-  aspect-ratio: 1;
+
+/* Janelas do perfil do aluno */
+.perfil-aluno-gatilho {
+  position: relative;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.perfil-aluno-gatilho:focus,
+.perfil-aluno-gatilho:focus-visible,
+.perfil-aluno-painel button:focus,
+.perfil-aluno-painel button:focus-visible,
+.perfil-aluno-form input:focus,
+.perfil-aluno-form input:focus-visible,
+.perfil-aluno-form textarea:focus,
+.perfil-aluno-form textarea:focus-visible,
+.perfil-aluno-upload-banner:focus-within,
+.perfil-aluno-upload-foto:focus-within {
+  outline: none;
+}
+
+.perfil-aluno-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--textoEscuro);
+  width: min(34rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: visible;
+  border-radius: 30px;
+}
+
+.perfil-aluno-dialog--menu {
+  width: min(21.5rem, calc(100vw - 2rem));
+  margin: 0;
+  inset: var(--perfil-menu-topo, 1rem) var(--perfil-menu-direita, 1rem) auto auto;
+  max-width: calc(100vw - var(--perfil-menu-direita, 1rem) - 1rem);
+}
+
+.perfil-aluno-dialog[open] {
+  animation: abrirJanelaPerfil 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes abrirJanelaPerfil {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.perfil-aluno-dialog::backdrop {
+  background: rgba(18, 38, 32, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.perfil-aluno-painel.liquid {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 1.5rem 1.6rem;
+  border-radius: 30px !important;
+  background: rgba(244, 246, 239, 0.86);
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+
+.perfil-aluno-painel.liquid::-webkit-scrollbar {
+  display: none;
+}
+
+.perfil-aluno-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.perfil-aluno-cabecalho-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.perfil-aluno-cabecalho h2 {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.75px var(--textoEscuro);
+}
+
+.perfil-aluno-cabecalho-textos p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--verde);
+  -webkit-text-stroke: 0.35px var(--verde);
+}
+
+.perfil-aluno-fechar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 50% !important;
+  color: var(--textoEscuro);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.perfil-aluno-fechar svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
+}
+
+/* Menu rápido */
+.perfil-aluno-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.perfil-aluno-menu-resumo {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 22px !important;
+}
+
+.perfil-aluno-menu-avatar {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.perfil-aluno-menu-avatar img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--branco);
+  box-sizing: border-box;
+}
+
+.perfil-aluno-menu-avatar .iniciaisFotoPerfil {
+  width: 100%;
+  font-size: 1.05rem;
+  border-width: 2px;
+}
+
+.perfil-aluno-menu-dados {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.perfil-aluno-menu-dados strong {
+  color: var(--textoEscuro);
+  font-size: 1.05rem;
+  font-weight: normal;
+  -webkit-text-stroke: 0.6px var(--textoEscuro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-aluno-menu-dados span {
+  color: var(--cinza);
+  font-size: 0.85rem;
+  -webkit-text-stroke: 0.3px var(--cinza);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-aluno-menu-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.perfil-aluno-menu-botao {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: none;
+  border-radius: 20px !important;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.perfil-aluno-menu-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: 50% !important;
+  color: var(--branco);
+  flex-shrink: 0;
+}
+
+.perfil-aluno-menu-icone svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
+}
+
+.perfil-aluno-menu-icone--sair {
+  background: linear-gradient(145deg, #d86552, #b13d2b);
+  box-shadow: 0 4px 12px rgba(177, 61, 43, 0.24);
+}
+
+.perfil-aluno-menu-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.perfil-aluno-menu-texto strong {
+  color: var(--textoEscuro);
+  font-size: 1rem;
+  font-weight: normal;
+  -webkit-text-stroke: 0.55px var(--textoEscuro);
+}
+
+.perfil-aluno-menu-texto small {
+  color: var(--verde);
+  font-size: 0.82rem;
+  -webkit-text-stroke: 0.3px var(--verde);
+}
+
+.perfil-aluno-menu-botao--sair .perfil-aluno-menu-texto strong {
+  color: #a83726;
+  -webkit-text-stroke: 0.55px #a83726;
+}
+
+.perfil-aluno-menu-botao--sair .perfil-aluno-menu-texto small {
+  color: #b46a5e;
+  -webkit-text-stroke: 0.3px #b46a5e;
+}
+
+/* Formulário de edição */
+.perfil-aluno-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.perfil-aluno-midia {
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px !important;
+  overflow: hidden;
+}
+
+.perfil-aluno-banner-caixa {
+  position: relative;
+  height: 7.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #d8e5d8 0%, #bfd6c4 100%);
+  overflow: hidden;
+}
+
+.perfil-aluno-banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.perfil-aluno-banner-placeholder {
+  color: var(--verde);
+  font-size: 0.9rem;
+  -webkit-text-stroke: 0.35px var(--verde);
+}
+
+.perfil-aluno-upload-banner {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px !important;
+  background: rgba(248, 249, 243, 0.88);
+  color: var(--textoEscuro);
+  font-size: 0.84rem;
+  -webkit-text-stroke: 0.45px var(--textoEscuro);
+  cursor: pointer;
+}
+
+.perfil-aluno-upload-banner svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  display: block;
+}
+
+.perfil-aluno-input-arquivo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.perfil-aluno-identidade {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.05rem 1rem;
+}
+
+.perfil-aluno-previa {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-top: -2.4rem;
+  padding: 0.25rem;
+  border-radius: 50% !important;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.perfil-aluno-previa img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--branco);
+  box-sizing: border-box;
+}
+
+.perfil-aluno-previa .iniciaisFotoPerfil {
+  width: 100%;
+  color: var(--branco);
+  font-size: 1.4rem;
+  border-width: 2px;
+}
+
+.perfil-aluno-identidade-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.perfil-aluno-identidade-texto strong {
+  color: var(--textoEscuro);
+  font-size: 1.05rem;
+  font-weight: normal;
+  -webkit-text-stroke: 0.65px var(--textoEscuro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-aluno-identidade-texto span {
+  color: var(--cinza);
+  font-size: 0.85rem;
+  -webkit-text-stroke: 0.3px var(--cinza);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-aluno-upload-foto {
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px !important;
+  color: var(--textoEscuro);
+  font-size: 0.86rem;
+  -webkit-text-stroke: 0.45px var(--textoEscuro);
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.perfil-aluno-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.perfil-aluno-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.perfil-aluno-campo > span {
+  font-size: 0.94rem;
+  color: var(--verde);
+  -webkit-text-stroke: 0.45px var(--verde);
+}
+
+.perfil-aluno-campo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.perfil-aluno-campo-topo small {
+  font-size: 0.8rem;
+  color: var(--cinza);
+  -webkit-text-stroke: 0.25px var(--cinza);
+  font-variant-numeric: tabular-nums;
+}
+
+.perfil-aluno-form input:not([type="file"]),
+.perfil-aluno-form textarea {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  border: none;
+  border-radius: 16px !important;
+  font-family: inherit;
+  font-size: 0.98rem;
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.35px var(--textoEscuro);
+  box-sizing: border-box;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.perfil-aluno-form input:not([type="file"])::placeholder,
+.perfil-aluno-form textarea::placeholder {
+  color: var(--cinza);
+  -webkit-text-stroke: 0.2px var(--cinza);
+}
+
+.perfil-aluno-form textarea {
+  resize: none;
+  line-height: 1.4;
+}
+
+.perfil-aluno-erro {
+  margin: 0;
+  padding: 0.72rem 1rem;
+  border-radius: 16px !important;
+  background: rgba(248, 224, 219, 0.85);
+  color: #9e3426;
+  font-size: 0.9rem;
+  -webkit-text-stroke: 0.35px #9e3426;
+  overflow-wrap: anywhere;
+}
+
+.perfil-aluno-acoes {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.25rem;
+}
+
+.perfil-aluno-botao-cancelar,
+.perfil-aluno-botao-salvar {
+  padding: 0.72rem 1.35rem;
+  border: none;
+  border-radius: 999px !important;
+  font-family: inherit;
+  font-size: 0.96rem;
+  cursor: pointer;
+}
+
+.perfil-aluno-botao-cancelar {
+  color: var(--textoEscuro);
+  -webkit-text-stroke: 0.45px var(--textoEscuro);
+}
+
+.perfil-aluno-botao-salvar {
+  color: var(--branco);
+  -webkit-text-stroke: 0.45px var(--branco);
+}
+
+.perfil-aluno-painel button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 540px) {
+  .perfil-aluno-grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perfil-aluno-dialog[open] {
+    animation: none;
+  }
 }
