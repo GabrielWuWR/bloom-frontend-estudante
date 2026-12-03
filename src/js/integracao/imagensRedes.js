@@ -1,14 +1,20 @@
-const foto = new URL("../../img/redesApoio/rede.png", import.meta.url).href;
-
 const arquivos = {
-  "../../img/redesApoio/mental-0.svg": foto,
-  "../../img/redesApoio/mental-1.svg": foto,
-  "../../img/redesApoio/saude-0.svg": foto,
-  "../../img/redesApoio/saude-1.svg": foto,
-  "../../img/redesApoio/social-0.svg": foto,
-  "../../img/redesApoio/social-1.svg": foto,
-  "../../img/redesApoio/protecao-0.svg": foto,
-  "../../img/redesApoio/protecao-1.svg": foto,
+  "../../img/redesApoio/mental-0.svg":
+    "https://picsum.photos/seed/bloom-mental-0/800/500",
+  "../../img/redesApoio/mental-1.svg":
+    "https://picsum.photos/seed/bloom-mental-1/800/500",
+  "../../img/redesApoio/saude-0.svg":
+    "https://picsum.photos/seed/bloom-saude-0/800/500",
+  "../../img/redesApoio/saude-1.svg":
+    "https://picsum.photos/seed/bloom-saude-1/800/500",
+  "../../img/redesApoio/social-0.svg":
+    "https://picsum.photos/seed/bloom-social-0/800/500",
+  "../../img/redesApoio/social-1.svg":
+    "https://picsum.photos/seed/bloom-social-1/800/500",
+  "../../img/redesApoio/protecao-0.svg":
+    "https://picsum.photos/seed/bloom-protecao-0/800/500",
+  "../../img/redesApoio/protecao-1.svg":
+    "https://picsum.photos/seed/bloom-protecao-1/800/500",
 };
 
 export function imagemRedeApoio(rede) {

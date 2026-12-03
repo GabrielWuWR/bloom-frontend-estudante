@@ -496,10 +496,7 @@ function CardInformacoesRedeApoio({
               </span>
             )}
           </div>
-
-          {organizacao.descricao && (
-            <p style={{ overflowWrap: "anywhere" }}>{organizacao.descricao}</p>
-          )}
+          
           <ul className="info-rede-campos">
             {campos.map((campo, indice) => (
               <li key={campo.chave} className="info-card liquid">
